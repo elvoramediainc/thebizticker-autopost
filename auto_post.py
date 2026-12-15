@@ -67,7 +67,7 @@ def check_gap_and_today_used() -> tuple[bool, list[str]]:
 
 def call_gemini(prompt: str) -> dict:
     api_key = bt_poster.need("GEMINI_API_KEY")
-    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
