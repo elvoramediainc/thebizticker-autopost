@@ -83,39 +83,48 @@ def history_context() -> dict:
 
 def call_gemini(prompt: str) -> dict:
     api_key = bt_poster.need("GEMINI_API_KEY")
-    model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+    primary = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
+    models = list(dict.fromkeys([primary, "gemini-2.5-flash", "gemini-2.5-flash-lite"]))
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.25, "responseMimeType": "application/json"},
     }
     body_bytes = json.dumps(payload).encode("utf-8")
-    delays = [5, 15, 30, 45]
+    delays = [3, 8, 15]
     last_err = None
-    for attempt in range(len(delays) + 1):
-        req = urllib.request.Request(url, data=body_bytes, method="POST", headers={"Content-Type": "application/json"})
-        try:
-            with urllib.request.urlopen(req, timeout=90) as r:
-                data = json.loads(r.read().decode("utf-8"))
-            return json.loads(data["candidates"][0]["content"]["parts"][0]["text"])
-        except urllib.error.HTTPError as e:
-            err_body = e.read().decode("utf-8", "replace")[:300]
-            last_err = bt_poster.redact(f"Gemini API error ({e.code}): {err_body}")
-            if e.code in (429, 500, 502, 503, 504) and attempt < len(delays):
-                wait = delays[attempt]
-                print(f"[call_gemini] {last_err} — retrying in {wait}s...", file=sys.stderr)
-                time.sleep(wait)
-                continue
-            raise RuntimeError(last_err)
-        except (urllib.error.URLError, TimeoutError) as e:
-            last_err = bt_poster.redact(f"Gemini connection error: {e}")
-            if attempt < len(delays):
-                wait = delays[attempt]
-                print(f"[call_gemini] {last_err} — retrying in {wait}s...", file=sys.stderr)
-                time.sleep(wait)
-                continue
-            raise RuntimeError(last_err)
-    raise RuntimeError(last_err or "Gemini API failed after retries")
+    for model in models:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+        for attempt in range(len(delays) + 1):
+            req = urllib.request.Request(url, data=body_bytes, method="POST", headers={"Content-Type": "application/json"})
+            try:
+                with urllib.request.urlopen(req, timeout=90) as r:
+                    data = json.loads(r.read().decode("utf-8"))
+                return json.loads(data["candidates"][0]["content"]["parts"][0]["text"])
+            except urllib.error.HTTPError as e:
+                err_body = e.read().decode("utf-8", "replace")[:300]
+                last_err = bt_poster.redact(f"Gemini API error ({model}, {e.code}): {err_body}")
+                if e.code == 404:
+                    print(f"[call_gemini] {last_err} — trying next model...", file=sys.stderr)
+                    break
+                if e.code in (429, 500, 502, 503, 504):
+                    if attempt < len(delays):
+                        wait = delays[attempt]
+                        print(f"[call_gemini] {last_err} — retrying in {wait}s...", file=sys.stderr)
+                        time.sleep(wait)
+                        continue
+                    print(f"[call_gemini] {model} exhausted retries — falling back to next model...", file=sys.stderr)
+                    break
+                raise RuntimeError(last_err)
+            except (urllib.error.URLError, TimeoutError) as e:
+                last_err = bt_poster.redact(f"Gemini connection error ({model}): {e}")
+                if attempt < len(delays):
+                    wait = delays[attempt]
+                    print(f"[call_gemini] {last_err} — retrying in {wait}s...", file=sys.stderr)
+                    time.sleep(wait)
+                    continue
+                print(f"[call_gemini] {model} connection failed — falling back to next model...", file=sys.stderr)
+                break
+    raise RuntimeError(last_err or "Gemini API failed across all models")
 
 
 def _common_reel_rules() -> str:
