@@ -150,9 +150,12 @@ const BUILD={
 };
 
 (SPEC.scenes||[]).forEach((s,i)=>{const d=s.duration||4;const box=H('div','scene');root.appendChild(box);
-  const sc={s,box,start:T,dur:d,fx:[],bg:s.bg||ORDER[i%ORDER.length]};(BUILD[s.visual?.type]||BUILD.text)(sc,s.visual||{});
+  const vis=(s.visual&&typeof s.visual==='object')?s.visual:{type:'text',sub:String(s.visual||'')};
+  const sc={s,box,start:T,dur:d,fx:[],bg:s.bg||ORDER[i%ORDER.length]};
+  try{(BUILD[vis.type]||BUILD.text)(sc,vis)}catch(err){console.error('BUILD err',i,err)}
   if(s.stamp){const st=H('div','stamp'+(s.stamp.color==='grn'?' grn':''),esc(s.stamp.text),s.stamp.top?'top:'+s.stamp.top:'');box.appendChild(st);sc.stamp=st;sc.stampAt=s.stamp.at??Math.max(1.4,d*.55)}
-  sc.capWords=(s.caption||[]).map(c=>{let on=false;return c.split(/\s+/).filter(Boolean).map(w=>{if(w.startsWith('*'))on=true;const h=on;if(w.replace(/[.,!?:;]+$/,'').endsWith('*'))on=false;return {w:w.replace(/\*/g,''),h}})});
+  const rawCaps=Array.isArray(s.caption)?s.caption:(s.caption?[String(s.caption)]:[]);
+  sc.capWords=rawCaps.map(c=>{let on=false;return String(c||'').split(/\s+/).filter(Boolean).map(w=>{if(w.startsWith('*'))on=true;const h=on;if(w.replace(/[.,!?:;]+$/,'').endsWith('*'))on=false;return {w:w.replace(/\*/g,''),h}})});
   scenes.push(sc);T+=d});
 window.TOTAL=T;
 

@@ -186,6 +186,12 @@ def build_html(spec: dict, out_dir: Path) -> Path:
                 embed(x)
 
     for sc in s.get("scenes", []):
+        if isinstance(sc.get("caption"), str):
+            sc["caption"] = [sc["caption"]]
+        elif not isinstance(sc.get("caption"), list):
+            sc["caption"] = []
+        if isinstance(sc.get("visual"), str):
+            sc["visual"] = {"type": "text", "sub": sc["visual"]}
         if sc.get("image_query") and not sc.get("image"):
             sc["image"] = bt_images.fetch_image_data_uri(sc["image_query"]) or ""
         embed(sc.get("visual") or {})
@@ -200,7 +206,8 @@ def build_html(spec: dict, out_dir: Path) -> Path:
     logo = HERE / "assets/bt-logo.png"
     if logo.exists():
         s["bt_logo"] = data_uri(logo)
-    html = (VIRAL_ENGINE if spec.get("style") == "viral" else ENGINE).read_text().replace("/*SPEC*/{}", json.dumps(s, ensure_ascii=False))
+    safe_json = json.dumps(s, ensure_ascii=False).replace("</", "<\\/")
+    html = (VIRAL_ENGINE if spec.get("style") == "viral" else ENGINE).read_text().replace("/*SPEC*/{}", safe_json)
     p = out_dir / "reel.html"
     p.write_text(html)
     return p

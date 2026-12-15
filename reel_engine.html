@@ -233,7 +233,7 @@ var BUILD={
  }
 };
 // build scenes
-for(const s of SPEC.scenes){
+for(const s of (SPEC.scenes||[])){
   const el=H('div','scene'); root.appendChild(el);
   const sc={s,el,start:T,dur:s.duration||3.6,parts:{}}; T+=sc.dur; scenes.push(sc);
   const bar=H('div',null,'<b></b>'); progEl.appendChild(bar); sc.bar=bar.firstChild;
@@ -242,17 +242,19 @@ for(const s of SPEC.scenes){
     const hd=H('div','head'); hd.style.setProperty('--hl',COL[s.hl_color||'yel']||s.hl_color);
     if(s.headline_size) hd.style.fontSize=s.headline_size+'px';
     sc.words=[]; let on=false; const dark=['red','grn','blu','dark'].includes(s.hl_color);
-    s.headline.split(/\s+/).forEach(w=>{ if(w.startsWith('*'))on=true; const isHl=on; if(w.replace(/[.,!?:]+$/,'').endsWith('*'))on=false;
+    String(s.headline).split(/\s+/).forEach(w=>{ if(w.startsWith('*'))on=true; const isHl=on; if(w.replace(/[.,!?:]+$/,'').endsWith('*'))on=false;
       const sp=H('span','w'+(isHl?' hl'+(dark?' on-dark':''):''),esc(w.replace(/\*/g,''))); hd.appendChild(sp); sc.words.push(sp)});
     el.appendChild(hd); sc.parts.h=hd;
   }
   const vis=H('div','vis'); el.appendChild(vis); sc.vis=vis; sc.v={};
-  BUILD[s.visual?.type||'none']?.(sc,s.visual||{},vis);
+  const vobj=(s.visual&&typeof s.visual==='object')?s.visual:{type:'none'};
+  try{BUILD[vobj.type||'none']?.(sc,vobj,vis)}catch(err){console.error('BUILD err',err)}
   if(s.stamp){const k=typeof s.stamp==='string'?{text:s.stamp}:s.stamp;sc.stamp=H('div','slam '+(k.color||''),esc(k.text),'top:'+(k.top??1050)+'px');sc.stamp_at=k.at;el.appendChild(sc.stamp)}
   if(XP&&s.kicker_color==='red'&&sc.parts.k)sc.parts.k.classList.add('red');
   const cap=H('div','cap','<span></span>'); el.appendChild(cap); sc.cap=cap.firstChild;
-  sc.capChunks=(s.caption||[]).map(mark);
-  sc.capWords=(s.caption||[]).map(c=>{let on=false;return c.split(/\s+/).filter(Boolean).map(w=>{if(w.startsWith('*'))on=true;const h=on;if(w.replace(/[.,!?:;]+$/,'').endsWith('*'))on=false;return {w:w.replace(/\*/g,''),h}})});
+  const rawCaps=Array.isArray(s.caption)?s.caption:(s.caption?[String(s.caption)]:[]);
+  sc.capChunks=rawCaps.map(mark);
+  sc.capWords=rawCaps.map(c=>{let on=false;return String(c||'').split(/\s+/).filter(Boolean).map(w=>{if(w.startsWith('*'))on=true;const h=on;if(w.replace(/[.,!?:;]+$/,'').endsWith('*'))on=false;return {w:w.replace(/\*/g,''),h}})});
 }
 window.TOTAL=T;
 
