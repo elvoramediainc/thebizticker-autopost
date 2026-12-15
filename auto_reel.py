@@ -121,7 +121,8 @@ def call_gemini(prompt: str) -> dict:
 def _common_reel_rules() -> str:
     return """LANGUAGE, ENERGY & VOICE RULES (STRICT):
 - "lang": "hi"
-- Every scene's "voice" MUST be HIGH-ENERGY, EXPRESSIVE, PUNCHY conversational Devanagari Hindi (like an excited top Indian finance creator—use exclamation marks '!' and questions '?', short energetic phrases, NEVER flat newsreader Hindi; write numbers as digits, e.g. 500, 75000).
+- Every scene's "voice" MUST be HIGH-ENERGY, EXPRESSIVE, PUNCHY conversational Devanagari Hindi (like an excited top Indian finance creator—use exclamation marks '!' and questions '?', short energetic phrases, NEVER flat newsreader Hindi; write numbers as digits, e.g. 500, 75000; ALWAYS write "The Biz Ticker" instead of "@thebizticker" in "voice" so TTS never reads "at the rate").
+- FINAL SCENE FOLLOW CTA (STRICT): End with an energetic, benefit-driven Follow CTA in "voice" (e.g. "Roz aise hi kaam ke market updates aur paise bachane ke tips chahiye? Toh abhi The Biz Ticker ko follow karo aur doston ke saath share karo!")—never a weak/generic closing!
 - Use "tone": "excited" or "urgent" on hooks and big numbers so the delivery is loud and energetic!
 - Every scene's "caption" (on-screen karaoke subtitles) MUST be an EXACT WORD-FOR-WORD Romanised Hinglish transcription of "voice" (every spoken word in the same order, split into 2-4 short chunks of 4-6 words each, wrap *key words* in stars—NEVER shorten or summarize the spoken sentence, so subtitles stay 100% in sync with the audio!).
 - Instagram "caption" MUST be Romanised Hinglish:
@@ -331,7 +332,7 @@ Recent India news: {json.dumps(news_items[:15], ensure_ascii=False)}
 STRICT STRUCTURE (EXACTLY 3 SCENES, TOTAL DURATION MUST BE ~18-20 SECONDS):
 - Scene 1 (~5s): Hook (stop-scroll Hindi hook + ask to watch till end / save)
 - Scene 2 (~10s): The core {'breaking news' if is_breaking else 'IPO gyan'} with a real internet photo ("image_query") + 2 crisp bullets in the SAME frame
-- Scene 3 (~5s): Strong CTA ("Save, Share aur @thebizticker ko Follow karo!")
+- Scene 3 (~5s): Punchy, benefit-driven Follow CTA ("Aise hi tez market aur IPO updates roz paane ke liye abhi The Biz Ticker ko Follow karo aur share karo!" — never put '@' in "voice")
 
 LANGUAGE, ENERGY & VOICE (STRICT):
 - "lang": "hi"

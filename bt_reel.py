@@ -117,6 +117,8 @@ def pick_music(spec: dict) -> Path | None:
 
 
 def speakable(line: str) -> str:
+    line = re.sub(r"@thebizticker\b", "The Biz Ticker", line, flags=re.I)
+    line = re.sub(r"@([A-Za-z0-9_.]+)", r"\1", line)
     for a in ACRONYMS:
         line = re.sub(r"\b" + r"\.\s*".join(list(a)) + r"\.(?!\.)(?=\s+[a-z])", a, line)
         line = re.sub(r"\b" + r"\.\s*".join(list(a)) + r"(?=\.)", a, line)
@@ -132,6 +134,8 @@ def speakable(line: str) -> str:
 
 
 def hindi_clean(line: str) -> str:
+    line = re.sub(r"@thebizticker\b", "The Biz Ticker", line, flags=re.I)
+    line = re.sub(r"@([A-Za-z0-9_.]+)", r"\1", line)
     line = re.sub(r"(?<=\d),(?=\d)", "", line)
     return re.sub(r"(?<=\d)-(?=\d)", " से ", line)
 
