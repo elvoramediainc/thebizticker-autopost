@@ -153,52 +153,75 @@ async def _tts_save(text: str, voice: str, rate: str, pitch: str, out_path: Path
     return word_times
 
 
+_LAST_GEMINI_TTS_TS = 0.0
+
+
 def _gemini_tts_save(text: str, voice_name: str, tone_key: str, out_path: Path) -> None:
+    global _LAST_GEMINI_TTS_TS
     api_key = b.ENV.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY")
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY not set")
+    gender = "female" if voice_name == GEMINI_FEMALE_VOICE else "male"
     if tone_key in ("excited", "urgent"):
-        style = "Speak in an energetic, expressive, engaging, fast-paced Indian Hindi creator voice with natural enthusiasm:"
+        style = (
+            f"Speak in a natural, energetic, expressive young Indian {gender} Hindi YouTuber voice with punchy pacing:"
+        )
     elif tone_key in ("serious", "calm"):
-        style = "Speak in a crisp, expressive, engaging Indian Hindi creator voice:"
+        style = f"Speak in a crisp, clear, expressive young Indian {gender} Hindi creator voice:"
     else:
-        style = "Speak in a warm, lively, expressive, conversational Indian Hindi creator voice:"
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key={api_key}"
+        style = f"Speak in a warm, lively, expressive young Indian {gender} Hindi creator voice:"
     payload = {
         "contents": [{"parts": [{"text": f"{style} {text}"}]}],
         "generationConfig": {
-            "temperature": 1.0,
+            "temperature": 0.75,
             "responseModalities": ["AUDIO"],
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}},
         },
     }
     body = json.dumps(payload).encode("utf-8")
-    delays = [2, 5, 10]
+    tts_models = ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts"]
     last_err = None
-    for attempt in range(len(delays) + 1):
-        req = urllib.request.Request(url, data=body, method="POST", headers={"Content-Type": "application/json"})
-        try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                res = json.loads(r.read().decode("utf-8"))
-            part = res["candidates"][0]["content"]["parts"][0]["inlineData"]
-            pcm = base64.b64decode(part["data"])
-            mime = part.get("mimeType", "audio/L16;rate=24000")
-            m = re.search(r"rate=(\d+)", mime)
-            sr = m.group(1) if m else "24000"
-            subprocess.run(
-                ["ffmpeg", "-y", "-f", "s16le", "-ar", sr, "-ac", "1", "-i", "pipe:0", "-c:a", "libmp3lame", "-q:a", "2", str(out_path)],
-                input=pcm,
-                check=True,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.PIPE,
-            )
-            return
-        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, KeyError, IndexError) as e:
-            last_err = b.redact(str(e))
-            if attempt < len(delays):
-                time.sleep(delays[attempt])
-                continue
-            raise RuntimeError(f"Gemini TTS failed: {last_err}")
+    for model in tts_models:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+        for attempt in range(2):
+            elapsed = time.time() - _LAST_GEMINI_TTS_TS
+            if _LAST_GEMINI_TTS_TS > 0 and elapsed < 6.2:
+                time.sleep(6.2 - elapsed)
+            _LAST_GEMINI_TTS_TS = time.time()
+            req = urllib.request.Request(url, data=body, method="POST", headers={"Content-Type": "application/json"})
+            try:
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    res = json.loads(r.read().decode("utf-8"))
+                part = res["candidates"][0]["content"]["parts"][0]["inlineData"]
+                pcm = base64.b64decode(part["data"])
+                mime = part.get("mimeType", "audio/L16;rate=24000")
+                m = re.search(r"rate=(\d+)", mime)
+                sr = m.group(1) if m else "24000"
+                subprocess.run(
+                    ["ffmpeg", "-y", "-f", "s16le", "-ar", sr, "-ac", "1", "-i", "pipe:0", "-c:a", "libmp3lame", "-q:a", "2", str(out_path)],
+                    input=pcm,
+                    check=True,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.PIPE,
+                )
+                return
+            except urllib.error.HTTPError as e:
+                last_err = b.redact(f"{model} HTTP {e.code}")
+                if e.code == 429 and attempt == 0:
+                    print(f"[gemini_tts] {last_err} (rate limit) — waiting 15s...", file=sys.stderr, flush=True)
+                    time.sleep(15)
+                    continue
+                if e.code in (404, 429, 500, 502, 503, 504):
+                    print(f"[gemini_tts] {last_err} — trying next TTS model...", file=sys.stderr, flush=True)
+                    break
+                raise RuntimeError(f"Gemini TTS failed: {last_err}")
+            except (urllib.error.URLError, TimeoutError, KeyError, IndexError) as e:
+                last_err = b.redact(f"{model}: {e}")
+                if attempt == 0:
+                    print(f"[gemini_tts] {last_err} — retrying in 3s...", file=sys.stderr, flush=True)
+                    time.sleep(3)
+                    continue
+                break
     raise RuntimeError(f"Gemini TTS failed: {last_err}")
 
 
@@ -225,6 +248,7 @@ def make_voices(spec: dict, out_dir: Path) -> list[dict]:
     for i, sc in enumerate(spec["scenes"]):
         line = (sc.get("voice") or "").strip()
         if line:
+            print(f"[make_voices] scene {i + 1}/{len(spec['scenes'])}...", file=sys.stderr, flush=True)
             vis = sc.get("visual")
             vis_type = vis.get("type") if isinstance(vis, dict) else str(vis or "")
             default = "friendly" if vis_type in ("outro", "question", "follow") else ("excited" if hindi else MOOD_TONE.get(spec.get("mood", "neutral"), "calm"))
@@ -251,7 +275,7 @@ def make_voices(spec: dict, out_dir: Path) -> list[dict]:
             sc["voice_at"], sc["voice_dur"] = 0.25, round(secs, 2)
             if word_times:
                 sc["word_times"] = word_times
-            tail = 0.22 if spec.get("style") in ("viral", "story") else 0.35
+            tail = 0.35
             sc["duration"] = round(max(sc.get("min_duration", 2.8), 0.25 + secs + tail), 2)
             clips.append({"file": str(f), "start": round(t + 0.25, 3)})
         t += sc.get("duration", 3.6)
@@ -302,29 +326,32 @@ def build_html(spec: dict, out_dir: Path) -> Path:
 
 
 def render_video(page_path: Path, mp4_path: Path, cover_path: Path, cover_t: float, voices: list[dict], track: Path | None, music_vol: float) -> float:
-    fps = 30
     video_only = mp4_path.with_name("video_only.mp4")
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
         page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
-        page.goto(f"file://{page_path}", wait_until="networkidle")
+        page.goto(f"file://{page_path}", wait_until="load")
         total = float(page.evaluate("window.ready()"))
+        fps = 24 if total > 45 else 30
         page.evaluate(f"window.render({cover_t})")
         page.screenshot(path=str(cover_path), type="jpeg", quality=92)
 
         total_frames = max(1, int(round(total * fps)))
+        print(f"[render_video] {total:.1f}s @ {fps}fps = {total_frames} frames", file=sys.stderr, flush=True)
         ff_cmd = [
             "ffmpeg", "-y", "-f", "image2pipe", "-vcodec", "mjpeg", "-framerate", str(fps), "-i", "-",
-            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "fast", "-crf", "22", "-r", str(fps), str(video_only),
+            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast", "-crf", "22", "-r", str(fps), str(video_only),
         ]
         proc = subprocess.Popen(ff_cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
         assert proc.stdin is not None
         for f_idx in range(total_frames):
             t = f_idx / fps
             page.evaluate(f"window.render({t:.4f})")
-            jpg = page.screenshot(type="jpeg", quality=90)
+            jpg = page.screenshot(type="jpeg", quality=82)
             proc.stdin.write(jpg)
+            if (f_idx + 1) % 200 == 0 or f_idx + 1 == total_frames:
+                print(f"[render_video] {f_idx + 1}/{total_frames} frames", file=sys.stderr, flush=True)
         proc.stdin.close()
         stderr = proc.stderr.read().decode("utf-8", "replace") if proc.stderr else ""
         if proc.wait() != 0:

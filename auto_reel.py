@@ -90,39 +90,40 @@ def call_gemini(prompt: str) -> dict:
         "generationConfig": {"temperature": 0.25, "responseMimeType": "application/json"},
     }
     body_bytes = json.dumps(payload).encode("utf-8")
-    delays = [3, 8, 15]
+    delays = [2, 5]
     last_err = None
     for model in models:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
         for attempt in range(len(delays) + 1):
+            print(f"[call_gemini] calling {model} (attempt {attempt + 1})...", file=sys.stderr, flush=True)
             req = urllib.request.Request(url, data=body_bytes, method="POST", headers={"Content-Type": "application/json"})
             try:
-                with urllib.request.urlopen(req, timeout=90) as r:
+                with urllib.request.urlopen(req, timeout=45) as r:
                     data = json.loads(r.read().decode("utf-8"))
                 return json.loads(data["candidates"][0]["content"]["parts"][0]["text"])
             except urllib.error.HTTPError as e:
                 err_body = e.read().decode("utf-8", "replace")[:300]
                 last_err = bt_poster.redact(f"Gemini API error ({model}, {e.code}): {err_body}")
                 if e.code == 404:
-                    print(f"[call_gemini] {last_err} — trying next model...", file=sys.stderr)
+                    print(f"[call_gemini] {last_err} — trying next model...", file=sys.stderr, flush=True)
                     break
                 if e.code in (429, 500, 502, 503, 504):
                     if attempt < len(delays):
                         wait = delays[attempt]
-                        print(f"[call_gemini] {last_err} — retrying in {wait}s...", file=sys.stderr)
+                        print(f"[call_gemini] {last_err} — retrying in {wait}s...", file=sys.stderr, flush=True)
                         time.sleep(wait)
                         continue
-                    print(f"[call_gemini] {model} exhausted retries — falling back to next model...", file=sys.stderr)
+                    print(f"[call_gemini] {model} exhausted retries — falling back to next model...", file=sys.stderr, flush=True)
                     break
                 raise RuntimeError(last_err)
             except (urllib.error.URLError, TimeoutError) as e:
                 last_err = bt_poster.redact(f"Gemini connection error ({model}): {e}")
                 if attempt < len(delays):
                     wait = delays[attempt]
-                    print(f"[call_gemini] {last_err} — retrying in {wait}s...", file=sys.stderr)
+                    print(f"[call_gemini] {last_err} — retrying in {wait}s...", file=sys.stderr, flush=True)
                     time.sleep(wait)
                     continue
-                print(f"[call_gemini] {model} connection failed — falling back to next model...", file=sys.stderr)
+                print(f"[call_gemini] {model} connection failed — falling back to next model...", file=sys.stderr, flush=True)
                 break
     raise RuntimeError(last_err or "Gemini API failed across all models")
 
@@ -255,11 +256,20 @@ Return JSON with:
   - "caption": array of 2-4 Roman Hinglish chunks (4-6 words each, *starred* key words) that is an EXACT WORD-FOR-WORD transcription of "voice"—NEVER shorten or summarize!
   - "visual": JSON object using viral_engine.html animated graphic types ONLY (title, day, tiko_intro, save, number, gauge, hbars, bars, stack, chips, flow, site, check, comment, follow, next) — crisp bold vector graphics & animated charts matching the viral reference style!
   REQUIRED SCENE FLOW (EXACTLY THIS ORDER):
-  - Scene 1: "title" (big, size 220, color "yel", sub, card "yel", badge "DAY {day_num}") — urgent question hook!
+  - Scene 1: "title" ({{"type":"title","badge":"DAY {day_num}","big":"3-4 WORDS MAX","size":170,"color":"yel","sub":"Urgent question hook?","card":"yel"}})
   - Scene 2: "day" ({{"type":"day","day":{day_num},"of":30,"sub":"Day {day_num} of making India's *youth* financially SMART"}})
   - Scene 3: "tiko_intro" ({{"type":"tiko_intro","badge":"THE BIZ TICKER","sub":"Hi! I am *Tiko* & you're watching The Biz Ticker"}}) with "voice": "Hi! I am Tiko and you are watching The Biz Ticker!"
   - Scene 4: "save" ({{"type":"save","sub":"Ye reel save kar lo, kaam aayegi!","tiko":false}}) — tied to a future need!
-  - Scenes 5 to 10/11: 5-point animated checklist (mix number, flow, hbars, bars, gauge, chips, stack, site, check — real Indian rules/numbers, fast cuts, zero fluff!)
+  - Scenes 5 to 9/10: 5-point animated checklist using ONLY these exact JSON schemas:
+    * number: {{"type":"number","n":"9","label":"MAX SIMs PER USER","sub":"DoT official limit"}}
+    * hbars: {{"type":"hbars","title":"Title","rows":[{{"label":"A","value":80,"text":"80%","color":"grn"}},{{"label":"B","value":20,"text":"20%","color":"red"}}]}}
+    * bars: {{"type":"bars","title":"Title","cols":[{{"label":"A","value":80,"text":"80","color":"blu"}},{{"label":"B","value":40,"text":"40","color":"red"}}]}}
+    * gauge: {{"type":"gauge","title":"Title","min":300,"max":900,"value":750,"min_label":"300","max_label":"900","pills":[{{"text":"750+ Safe","color":"grn"}}]}}
+    * flow: {{"type":"flow","label":"STEP 1","label_color":"blu","from":"📱","to":"🛡️","sub":"Short explanation"}}
+    * chips: {{"type":"chips","label":"PORTAL","label_color":"blu","items":[{{"text":"Point 1","color":"grn"}},{{"text":"Point 2","color":"pur"}}]}}
+    * site: {{"type":"site","url":"sancharsaathi.gov.in","title":"TAFCOP","value":"FREE","note":"Check active SIMs"}}
+    * stack: {{"type":"stack","big":"3 STEPS","size":150,"color":"yel","items":["Item 1","Item 2","Item 3"]}}
+    * check: {{"type":"check","sub":"Short summary","cross":false}}
   - Third-last: "comment" ({{"type":"comment","word":"{ep['keyword']}","list":{{"title":"5-POINT CHECKLIST","items":["...","...","...","...","..."]}}}})
   - Second-last: "follow" ({{"type":"follow","button":"Following","sub":"Roz ek naya *money rule* seekho!"}})
   - Last: "next" ({{"type":"next","badge":"DAY {day_num + 1} TOMORROW","icon":"🔥","sub":"{nxt['hook']}"}}) — strong cliffhanger teasing tomorrow's Day {day_num + 1}!
