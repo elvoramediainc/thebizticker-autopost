@@ -88,6 +88,17 @@ jobs:
           fi
           python3 auto_reel.py $ARGS
 
+      - name: Upload dry-run preview
+        if: ${{ inputs.dry_run == true }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-preview-${{ steps.slot.outputs.id }}
+          path: |
+            output/*/reel.mp4
+            output/*/cover.jpg
+            runs/*.json
+          retention-days: 7
+
       - name: Commit updated history, specs, and logs
         if: ${{ inputs.dry_run != true }}
         run: |
