@@ -1,0 +1,8 @@
+# Local secrets & temp outputs
+*.env
+.env*
+output/
+__pycache__/
+*.pyc
+.DS_Store
+bt-chrome-*/
