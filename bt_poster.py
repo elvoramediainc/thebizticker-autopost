@@ -812,6 +812,54 @@ def wait_for_raw_url(url: str, timeout_s: int = 45) -> None:
     raise RuntimeError(f"Timed out waiting for GitHub raw URL to become reachable: {url}")
 
 
+def upload_github_file(src_path: Path, rel_subdir: str, filename: str) -> dict:
+    """Copy any binary (mp4/jpg) under media/<date>/<rel_subdir>/<filename>, push to GitHub, and return raw URL."""
+    day = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).strftime("%Y-%m-%d")
+    dest = MEDIA_DIR / day / rel_subdir / filename
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if src_path.resolve() != dest.resolve():
+        shutil.copy2(src_path, dest)
+    rel_path = dest.relative_to(REPO_ROOT).as_posix()
+
+    if ENV.get("SKIP_GIT_PUSH") != "1":
+        _git(["add", rel_path])
+        st = _git(["status", "--porcelain", rel_path])
+        if st.stdout.strip():
+            commit = _git(["commit", "-m", f"media: {rel_path}"])
+            if commit.returncode != 0:
+                raise RuntimeError(f"git commit failed: {commit.stderr.strip()}")
+            for attempt in range(3):
+                push = _git(["push", "origin", github_branch()])
+                if push.returncode == 0:
+                    break
+                _git(["pull", "--rebase", "origin", github_branch()])
+                if attempt == 2:
+                    raise RuntimeError(f"git push failed: {push.stderr.strip()}")
+
+    raw_url = f"https://raw.githubusercontent.com/{github_repo()}/{github_branch()}/{urllib.parse.quote(rel_path)}"
+    if ENV.get("SKIP_GIT_PUSH") != "1":
+        wait_for_raw_url(raw_url)
+    return {"file": str(dest), "secure_url": raw_url, "rel_path": rel_path}
+
+
+def publish_reel(spec: dict, video_url: str, cover_url: str | None = None) -> dict:
+    def run():
+        tok = token()
+        q = {
+            "media_type": "REELS",
+            "video_url": video_url,
+            "caption": spec.get("caption", ""),
+            "share_to_feed": "true" if spec.get("share_to_feed", True) else "false",
+        }
+        if cover_url:
+            q["cover_url"] = cover_url
+        c = create_container(q, tok)
+        wait_for_container(c["id"], tok, max_wait=600)
+        return publish_container(c["id"], tok)
+
+    return guarded_publish("publish_reel", "reel", spec, run)
+
+
 def upload_github(png_path: Path, rel_subdir: str, fmt: str) -> dict:
     """Convert PNG -> JPEG, save under media/<date>/<slug>-<fmt>.jpg, push to GitHub, and return raw URL."""
     day = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).strftime("%Y-%m-%d")

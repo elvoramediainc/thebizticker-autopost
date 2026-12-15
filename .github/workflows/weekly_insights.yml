@@ -1,0 +1,43 @@
+name: The Biz Ticker - Weekly Insights
+
+on:
+  schedule:
+    # Mondays 10:00 IST (04:30 UTC)
+    - cron: "30 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  insights:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Configure Git identity
+        run: |
+          git config user.name "thebizticker-bot"
+          git config user.email "bot@thebizticker.local"
+
+      - name: Generate weekly insights report
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+        run: python3 bt_insights.py weekly
+
+      - name: Commit insights report
+        run: |
+          git add insights_reports/ data/insights-latest.json data/insights-log.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: weekly insights report [skip ci]"
+            git pull --rebase origin main || true
+            git push origin main
+          fi

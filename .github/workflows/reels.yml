@@ -1,0 +1,91 @@
+name: The Biz Ticker - Reels Auto-Post
+
+on:
+  schedule:
+    # 11:00 IST (05:30 UTC) - Viral Hinglish "Paisa Smart" Reel (script enforces every 2 days)
+    - cron: "30 5 * * *"
+    # 17:00 IST (11:30 UTC) - Daily Explainer Reel
+    - cron: "30 11 * * *"
+    # 19:00 IST (13:30 UTC) - Daily News Reel
+    - cron: "30 13 * * *"
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "Reel slot to run"
+        required: true
+        default: "1700"
+        type: choice
+        options:
+          - "1100"
+          - "1700"
+          - "1900"
+      dry_run:
+        description: "Dry run (render only, do not post)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies & ffmpeg
+        run: |
+          pip install -r requirements.txt
+          playwright install chromium
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-inter fonts-noto-core fonts-noto-color-emoji
+
+      - name: Determine slot
+        id: slot
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "id=${{ inputs.slot }}" >> "$GITHUB_OUTPUT"
+          else
+            case "${{ github.event.schedule }}" in
+              "30 5 * * *") echo "id=1100" >> "$GITHUB_OUTPUT" ;;
+              "30 11 * * *") echo "id=1700" >> "$GITHUB_OUTPUT" ;;
+              "30 13 * * *") echo "id=1900" >> "$GITHUB_OUTPUT" ;;
+              *) echo "id=1700" >> "$GITHUB_OUTPUT" ;;
+            esac
+          fi
+
+      - name: Configure Git identity
+        run: |
+          git config user.name "thebizticker-bot"
+          git config user.email "bot@thebizticker.local"
+
+      - name: Run auto_reel.py
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_BRANCH: main
+        run: |
+          ARGS="--slot ${{ steps.slot.outputs.id }}"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          python3 auto_reel.py $ARGS
+
+      - name: Commit updated history, specs, and logs
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git add data/ runs/ media/
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update reel history & specs [skip ci]"
+            git pull --rebase origin main || true
+            git push origin main
+          fi

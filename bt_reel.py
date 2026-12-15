@@ -1,0 +1,327 @@
+#!/usr/bin/env python3
+"""The Biz Ticker – cloud Reel renderer & publisher (Playwright + ffmpeg + edge-tts + GitHub).
+
+Commands:
+  python3 bt_reel.py render SPEC.json [--no-upload]
+  python3 bt_reel.py publish SPEC.json
+"""
+from __future__ import annotations
+
+import asyncio
+import base64
+import datetime as dt
+import hashlib
+import json
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import edge_tts
+from playwright.sync_api import sync_playwright
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import bt_poster as b  # noqa: E402
+
+ENGINE = HERE / "reel_engine.html"
+VIRAL_ENGINE = HERE / "viral_engine.html"
+TIKO = HERE / "assets/tiko"
+MUSIC = HERE / "assets/music"
+MUSIC_LOG = HERE / "data/music-log.json"
+
+MOOD_MUSIC = {
+    "bullish": ["06_Motivational_Corporate", "02_Energetic_Workout", "01_Upbeat_Happy"],
+    "bearish": ["07_Cinematic_Dramatic", "03_HipHop_Beats", "05_Electronic_EDM"],
+    "neutral": ["03_HipHop_Beats", "09_Funk_Groovy", "05_Electronic_EDM"],
+}
+TIKO_BY_MOOD = {
+    "bullish": "Tiko - Market up bullish posts.png",
+    "bearish": "Tiko - Market down bearish posts.png",
+    "neutral": "Tiko - Explainer and beginner guide posts.png",
+}
+
+EN_VOICE = "en-IN-NeerjaNeural"
+HI_VOICE = "hi-IN-SwaraNeural"
+
+TONES = {
+    "excited": {"rate": "+12%", "pitch": "+4Hz"},
+    "serious": {"rate": "-4%", "pitch": "-3Hz"},
+    "urgent": {"rate": "+8%", "pitch": "+0Hz"},
+    "curious": {"rate": "+2%", "pitch": "+2Hz"},
+    "calm": {"rate": "+0%", "pitch": "+0Hz"},
+    "friendly": {"rate": "+6%", "pitch": "+3Hz"},
+}
+MOOD_TONE = {"bullish": "excited", "bearish": "serious", "neutral": "curious"}
+
+ACRONYMS = ["AI", "IPO", "OTP", "RBI", "GDP", "UPI", "EV", "GST", "SEBI", "PIN", "CEO", "IT", "FD", "EMI", "NSE", "BSE"]
+SPOKEN = {
+    "AI": "Ae Eye",
+    "OTP": "one time password",
+    "RBI": "the Reserve Bank",
+    "SEBI": "SEBI, the market regulator,",
+    "GDP": "the economy's G D P",
+    "EMI": "monthly loan instalment",
+    "FD": "fixed deposit",
+    "GST": "G S T",
+    "UPI": "U P I",
+}
+
+
+def data_uri(p: Path) -> str:
+    return "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode()
+
+
+def audio_seconds(p: Path) -> float:
+    out = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(p)],
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+    try:
+        return float(out)
+    except ValueError:
+        return 0.0
+
+
+def pick_music(spec: dict) -> Path | None:
+    if spec.get("music"):
+        p = Path(spec["music"]).expanduser()
+        return p if p.exists() else None
+    if not MUSIC.exists():
+        return None
+    log = json.loads(MUSIC_LOG.read_text()) if MUSIC_LOG.exists() else []
+    recent = set(log[-8:])
+    folders = (
+        ["04_LoFi_Chill", "10_Acoustic_Calm"]
+        if spec.get("style") == "explainer"
+        else ["01_Upbeat_Happy", "09_Funk_Groovy"]
+        if spec.get("style") == "viral"
+        else MOOD_MUSIC.get(spec.get("mood", "neutral"), MOOD_MUSIC["neutral"])
+    )
+    tracks = [t for f in folders for t in sorted((MUSIC / f).glob("*.mp3"))]
+    fresh = [t for t in tracks if str(t) not in recent] or tracks
+    if not fresh:
+        return None
+    h = int(hashlib.md5((spec.get("topic", "") + time.strftime("%Y-%m-%d")).encode()).hexdigest(), 16)
+    return fresh[h % len(fresh)]
+
+
+def speakable(line: str) -> str:
+    for a in ACRONYMS:
+        line = re.sub(r"\b" + r"\.\s*".join(list(a)) + r"\.(?!\.)(?=\s+[a-z])", a, line)
+        line = re.sub(r"\b" + r"\.\s*".join(list(a)) + r"(?=\.)", a, line)
+        line = re.sub(r"\b" + r"\s+".join(list(a)) + r"\b", a, line)
+    for a, said in SPOKEN.items():
+        line = re.sub(rf"\b{a}s\b", said + "s", line)
+        line = re.sub(rf"\b{a}\b", said, line)
+    line = re.sub(r"\bthe the\b", "the", line, flags=re.I)
+    line = re.sub(r"\b([Aa])n (?=one time|monthly|fixed)", r"\1 ", line)
+    line = re.sub(r"(?<=\d),(?=\d)", "", line)
+    line = re.sub(r"(?<=\d)-(?=\d)", " to ", line)
+    return line
+
+
+def hindi_clean(line: str) -> str:
+    line = re.sub(r"(?<=\d),(?=\d)", "", line)
+    return re.sub(r"(?<=\d)-(?=\d)", " से ", line)
+
+
+async def _tts_save(text: str, voice: str, rate: str, pitch: str, out_path: Path) -> None:
+    comm = edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch=pitch)
+    await comm.save(str(out_path))
+
+
+def make_voices(spec: dict, out_dir: Path) -> list[dict]:
+    hindi = spec.get("lang") == "hi"
+    voice = HI_VOICE if hindi else EN_VOICE
+    spec["voice_used"] = voice
+    clips, t = [], 0.0
+    for i, sc in enumerate(spec["scenes"]):
+        line = (sc.get("voice") or "").strip()
+        if line:
+            default = "friendly" if (sc.get("visual") or {}).get("type") == "outro" else MOOD_TONE.get(spec.get("mood", "neutral"), "calm")
+            tone = TONES.get(sc.get("tone") or default, TONES["calm"])
+            rate = "+18%" if hindi else tone["rate"]
+            text = hindi_clean(line) if hindi else speakable(line)
+            f = out_dir / f"voice-{i + 1}.mp3"
+            asyncio.run(_tts_save(text, voice, rate, tone["pitch"], f))
+            secs = audio_seconds(f)
+            sc["voice_at"], sc["voice_dur"] = 0.3, round(secs, 2)
+            tail = 0.3 if spec.get("style") == "viral" else 0.55
+            sc["duration"] = round(max(sc.get("min_duration", 3.2), 0.3 + secs + tail), 2)
+            clips.append({"file": str(f), "start": round(t + 0.3, 3)})
+        t += sc.get("duration", 3.6)
+    return clips
+
+
+def build_html(spec: dict, out_dir: Path) -> Path:
+    mood = spec.get("mood", "neutral")
+    s = dict(spec)
+    s["tiko"] = data_uri(TIKO / TIKO_BY_MOOD.get(mood, TIKO_BY_MOOD["neutral"]))
+    s["tiko_outro"] = data_uri(TIKO / "Tiko - Welcome and daily news intro posts.png")
+
+    def embed(v):
+        if isinstance(v, dict):
+            if v.get("logo_url") and not v.get("logo"):
+                v["logo"] = b.url_data_uri(v["logo_url"]) or ""
+            for x in v.values():
+                embed(x)
+
+    for sc in s.get("scenes", []):
+        embed(sc.get("visual") or {})
+    pal = b.make_palette({"mood": mood, "sector": spec.get("sector"), "brand_color": spec.get("brand_color")})
+    s["theme"] = {
+        "bg": pal["ground"],
+        "brand": pal["brand"],
+        "muted": pal["muted"],
+        "pilltext": pal["pillText"],
+        "accent": b.mix(pal["brand"], "#000000", 0.25),
+    }
+    logo = HERE / "assets/bt-logo.png"
+    if logo.exists():
+        s["bt_logo"] = data_uri(logo)
+    html = (VIRAL_ENGINE if spec.get("style") == "viral" else ENGINE).read_text().replace("/*SPEC*/{}", json.dumps(s, ensure_ascii=False))
+    p = out_dir / "reel.html"
+    p.write_text(html)
+    return p
+
+
+def render_video(page_path: Path, mp4_path: Path, cover_path: Path, cover_t: float, voices: list[dict], track: Path | None, music_vol: float) -> float:
+    fps = 30
+    video_only = mp4_path.with_name("video_only.mp4")
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
+        page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
+        page.goto(f"file://{page_path}", wait_until="networkidle")
+        total = float(page.evaluate("window.ready()"))
+        page.evaluate(f"window.render({cover_t})")
+        page.screenshot(path=str(cover_path), type="jpeg", quality=92)
+
+        total_frames = max(1, int(round(total * fps)))
+        ff_cmd = [
+            "ffmpeg", "-y", "-f", "image2pipe", "-vcodec", "mjpeg", "-framerate", str(fps), "-i", "-",
+            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "fast", "-crf", "22", "-r", str(fps), str(video_only),
+        ]
+        proc = subprocess.Popen(ff_cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+        assert proc.stdin is not None
+        for f_idx in range(total_frames):
+            t = f_idx / fps
+            page.evaluate(f"window.render({t:.4f})")
+            jpg = page.screenshot(type="jpeg", quality=90)
+            proc.stdin.write(jpg)
+        proc.stdin.close()
+        stderr = proc.stderr.read().decode("utf-8", "replace") if proc.stderr else ""
+        if proc.wait() != 0:
+            raise RuntimeError(f"ffmpeg video encode failed: {stderr[-400:]}")
+        browser.close()
+
+    # Mix voice clips + optional background music
+    inputs = ["-i", str(video_only)]
+    filters = []
+    audio_labels = []
+    idx = 1
+
+    for c in voices:
+        inputs += ["-i", c["file"]]
+        delay_ms = int(round(c["start"] * 1000))
+        lbl = f"v{idx}"
+        filters.append(f"[{idx}:a]adelay={delay_ms}|{delay_ms},volume=1.0[{lbl}]")
+        audio_labels.append(f"[{lbl}]")
+        idx += 1
+
+    if track and track.exists():
+        inputs += ["-stream_loop", "-1", "-i", str(track)]
+        lbl = f"m{idx}"
+        fade_out_start = max(0.0, total - 1.5)
+        filters.append(
+            f"[{idx}:a]atrim=start=12:duration={total + 1:.2f},asetpts=PTS-STARTPTS,"
+            f"volume={music_vol},afade=t=out:st={fade_out_start:.2f}:d=1.5[{lbl}]"
+        )
+        audio_labels.append(f"[{lbl}]")
+        idx += 1
+
+    if audio_labels:
+        mix_in = "".join(audio_labels)
+        filters.append(f"{mix_in}amix=inputs={len(audio_labels)}:duration=longest:dropout_transition=0,atrim=duration={total:.2f}[aout]")
+        cmd = [
+            "ffmpeg", "-y", *inputs, "-filter_complex", ";".join(filters),
+            "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+            "-shortest", "-movflags", "+faststart", str(mp4_path),
+        ]
+        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    else:
+        subprocess.run(["ffmpeg", "-y", "-i", str(video_only), "-c:v", "copy", "-movflags", "+faststart", str(mp4_path)], check=True)
+
+    video_only.unlink(missing_ok=True)
+    return total
+
+
+def render(spec: dict, upload: bool = True) -> dict:
+    scenes = spec.get("scenes") or []
+    viral = spec.get("style") == "viral"
+    max_sc, max_s = (16, 90) if viral else (9, 60)
+    if not 4 <= len(scenes) <= max_sc:
+        raise RuntimeError(f"A Reel needs 4-{max_sc} scenes")
+
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H-%M-%S")
+    slug = f"{stamp}-reel-{b.slugify(spec.get('story_title') or spec.get('topic') or 'reel')}"
+    out_dir = b.OUTPUT_DIR / slug
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    voices = make_voices(spec, out_dir)
+    dur = sum(sc.get("duration", 3.6) for sc in scenes)
+    if dur > 90:
+        raise RuntimeError(f"With voice the Reel is {dur:.1f}s – keep under 90s")
+    if dur < 12:
+        raise RuntimeError(f"Reel length {dur:.1f}s – keep 12-{max_s}s")
+
+    page = build_html(spec, out_dir)
+    mp4, cover = out_dir / "reel.mp4", out_dir / "cover.jpg"
+    cover_t = float(spec.get("cover_time", min(2.2, scenes[0].get("duration", 3.6) - 0.4)))
+    track = pick_music(spec)
+    music_vol = float(spec.get("music_volume", 0.16 if voices else 0.6))
+
+    render_video(page, mp4, cover, cover_t, voices, track, music_vol)
+
+    out = {
+        "ok": True,
+        "video": str(mp4),
+        "cover": str(cover),
+        "seconds": round(dur, 1),
+        "music": track.name if track else None,
+        "voice": spec.get("voice_used"),
+        "size_mb": round(mp4.stat().st_size / 1e6, 2),
+    }
+
+    if upload:
+        v_up = b.upload_github_file(mp4, slug, "reel.mp4")
+        c_up = b.upload_github_file(cover, slug, "cover.jpg")
+        out["video_url"] = v_up["secure_url"]
+        out["cover_url"] = c_up["secure_url"]
+
+    if track:
+        MUSIC_LOG.parent.mkdir(parents=True, exist_ok=True)
+        log = json.loads(MUSIC_LOG.read_text()) if MUSIC_LOG.exists() else []
+        MUSIC_LOG.write_text(json.dumps((log + [str(track)])[-40:], indent=1))
+    return out
+
+
+def main() -> None:
+    if len(sys.argv) < 3 or sys.argv[1] not in ("render", "publish"):
+        print(__doc__)
+        sys.exit(2)
+    b.load_secrets()
+    spec = json.loads(Path(sys.argv[2]).read_text())
+    if sys.argv[1] == "render":
+        print(json.dumps(render(spec, upload="--no-upload" not in sys.argv), indent=1, ensure_ascii=False))
+    else:
+        r = render(spec, upload=True)
+        r["publish"] = b.publish_reel(spec, r["video_url"], r.get("cover_url"))
+        print(json.dumps(r, indent=1, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

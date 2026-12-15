@@ -1,1 +1,788 @@
-[]
+[
+  {
+    "at": "2026-12-11T20:04:23.509Z",
+    "kind": "feed",
+    "tool": "publish_photo",
+    "status": "published",
+    "keys": [],
+    "ig_media_id": "17896054785624661",
+    "permalink": "https://www.instagram.com/p/Dg0i1IuE0fD/",
+    "facebook": {
+      "id": "122097592047582208",
+      "post_id": "1438789699328676_122097592095582208"
+    }
+  },
+  {
+    "at": "2026-12-11T20:04:23.567Z",
+    "kind": "story",
+    "tool": "publish_story",
+    "status": "published",
+    "keys": [],
+    "ig_media_id": "18031282808933224",
+    "permalink": "https://www.instagram.com/stories/thebizticker/4050015155324668019",
+    "facebook": {
+      "id": "122097591969582208",
+      "post_id": "1438789699328676_122097592089582208"
+    }
+  },
+  {
+    "at": "2026-12-12T03:35:57.902Z",
+    "kind": "feed",
+    "tool": "publish_photo",
+    "status": "published",
+    "keys": [
+      "t:d23a6983a59e4602",
+      "l:da0063981a85db98"
+    ],
+    "title": "NSE market value crosses ₹6 lakh crore after share rally",
+    "link": "https://www.thehindu.com/business/markets/nses-market-value-tops-6-lakh-crore-on-record-rally/article71799241.ece",
+    "ig_media_id": "18386238664239307",
+    "permalink": "https://www.instagram.com/p/Dg1WgdgEYJ4/",
+    "facebook": {
+      "id": "122097780543582208",
+      "post_id": "1438789699328676_122097780567582208"
+    }
+  },
+  {
+    "at": "2026-12-12T03:36:09.906Z",
+    "kind": "story",
+    "tool": "publish_story",
+    "status": "published",
+    "keys": [
+      "t:d23a6983a59e4602",
+      "l:da0063981a85db98"
+    ],
+    "title": "NSE market value crosses ₹6 lakh crore after share rally",
+    "link": "https://www.thehindu.com/business/markets/nses-market-value-tops-6-lakh-crore-on-record-rally/article71799241.ece",
+    "ig_media_id": "18125675435057078",
+    "permalink": "https://www.instagram.com/stories/thebizticker/4050242567719177145"
+  },
+  {
+    "at": "2026-12-12T08:34:06.484Z",
+    "kind": "feed",
+    "tool": "publish_photo",
+    "status": "failed",
+    "keys": [
+      "t:2542df41e9306ba4",
+      "l:d8ac7289ade2bdb7"
+    ],
+    "title": "Sun Pharma completes $11.75 billion Organon acquisition",
+    "link": "https://www.business-standard.com/markets/capital-market-news/sun-pharma-completes-acquisition-of-organon-11617816618331_1.html",
+    "error": "Network error calling Graph API: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()"
+  },
+  {
+    "at": "2026-12-12T08:35:41.465Z",
+    "kind": "feed",
+    "tool": "publish_photo",
+    "status": "failed",
+    "keys": [
+      "t:2542df41e9306ba4",
+      "l:d8ac7289ade2bdb7"
+    ],
+    "title": "Sun Pharma completes $11.75 billion Organon acquisition",
+    "link": "https://www.business-standard.com/markets/capital-market-news/sun-pharma-completes-acquisition-of-organon-11617816618331_1.html",
+    "error": "Network error calling Graph API: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()"
+  },
+  {
+    "at": "2026-12-12T08:37:28.075Z",
+    "kind": "feed",
+    "tool": "publish_photo",
+    "status": "failed",
+    "keys": [
+      "t:2542df41e9306ba4",
+      "l:d8ac7289ade2bdb7"
+    ],
+    "title": "Sun Pharma completes $11.75 billion Organon acquisition",
+    "link": "https://www.business-standard.com/markets/capital-market-news/sun-pharma-completes-acquisition-of-organon-11617816618331_1.html",
+    "error": "Network error calling Graph API: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()"
+  },
+  {
+    "at": "2026-12-12T08:42:40.287Z",
+    "kind": "feed",
+    "tool": "publish_photo",
+    "status": "failed",
+    "keys": [
+      "t:2542df41e9306ba4",
+      "l:d8ac7289ade2bdb7"
+    ],
+    "title": "Sun Pharma completes $11.75 billion Organon acquisition",
+    "link": "https://www.business-standard.com/markets/capital-market-news/sun-pharma-completes-acquisition-of-organon-11617816618331_1.html",
+    "error": "Network error calling Graph API: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()"
+  },
+  {
+    "at": "2026-12-12T08:44:15.240Z",
+    "kind": "feed",
+    "tool": "publish_photo",
+    "status": "failed",
+    "keys": [
+      "t:2542df41e9306ba4",
+      "l:d8ac7289ade2bdb7"
+    ],
+    "title": "Sun Pharma completes $11.75 billion Organon acquisition",
+    "link": "https://www.business-standard.com/markets/capital-market-news/sun-pharma-completes-acquisition-of-organon-11617816618331_1.html",
+    "error": "Network error calling Graph API: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()"
+  },
+  {
+    "at": "2026-12-12T08:46:39.849Z",
+    "kind": "feed",
+    "tool": "publish_photo",
+    "status": "failed",
+    "keys": [
+      "t:2542df41e9306ba4",
+      "l:d8ac7289ade2bdb7"
+    ],
+    "title": "Sun Pharma completes $11.75 billion Organon acquisition",
+    "link": "https://www.business-standard.com/markets/capital-market-news/sun-pharma-completes-acquisition-of-organon-11617816618331_1.html",
+    "error": "Network error calling Graph API: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()"
+  },
+  {
+    "at": "2026-12-12T08:46:39.851Z",
+    "kind": "feed",
+    "tool": "publish_photo",
+    "status": "failed",
+    "keys": [
+      "t:2542df41e9306ba4",
+      "l:d8ac7289ade2bdb7"
+    ],
+    "title": "Sun Pharma completes $11.75 billion Organon acquisition",
+    "link": "https://www.business-standard.com/markets/capital-market-news/sun-pharma-completes-acquisition-of-organon-11617816618331_1.html",
+    "error": "Network error calling Graph API: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()"
+  },
+  {
+    "at": "2026-12-12T08:48:14.752Z",
+    "kind": "feed",
+    "tool": "publish_photo",
+    "status": "failed",
+    "keys": [
+      "t:2542df41e9306ba4",
+      "l:d8ac7289ade2bdb7"
+    ],
+    "title": "Sun Pharma completes $11.75 billion Organon acquisition",
+    "link": "https://www.business-standard.com/markets/capital-market-news/sun-pharma-completes-acquisition-of-organon-11617816618331_1.html",
+    "error": "Network error calling Graph API: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()"
+  },
+  {
+    "at": "2026-12-12T08:48:14.752Z",
+    "kind": "feed",
+    "tool": "publish_photo",
+    "status": "failed",
+    "keys": [
+      "t:2542df41e9306ba4",
+      "l:d8ac7289ade2bdb7"
+    ],
+    "title": "Sun Pharma completes $11.75 billion Organon acquisition",
+    "link": "https://www.business-standard.com/markets/capital-market-news/sun-pharma-completes-acquisition-of-organon-11617816618331_1.html",
+    "error": "Network error calling Graph API: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()"
+  },
+  {
+    "at": "2026-12-12T08:50:45.957Z",
+    "kind": "feed",
+    "tool": "publish_photo",
+    "status": "published",
+    "keys": [
+      "t:2542df41e9306ba4",
+      "l:d8ac7289ade2bdb7"
+    ],
+    "title": "Sun Pharma completes $11.75 billion Organon acquisition",
+    "link": "https://www.business-standard.com/markets/capital-market-news/sun-pharma-completes-acquisition-of-organon-11617816618331_1.html",
+    "ig_media_id": "18138162895752725",
+    "permalink": "https://www.instagram.com/p/Dg16iGJjdfZ/",
+    "facebook": {
+      "id": "122097960915582208",
+      "post_id": "1438789699328676_122097960939582208"
+    }
+  },
+  {
+    "at": "2026-12-12T08:50:57.558Z",
+    "kind": "story",
+    "tool": "publish_story",
+    "status": "published",
+    "keys": [
+      "t:2542df41e9306ba4",
+      "l:d8ac7289ade2bdb7"
+    ],
+    "title": "Sun Pharma completes $11.75 billion Organon acquisition",
+    "link": "https://www.business-standard.com/markets/capital-market-news/sun-pharma-completes-acquisition-of-organon-11617816618331_1.html",
+    "ig_media_id": "18146322121721796",
+    "permalink": "https://www.instagram.com/stories/thebizticker/4050401006227140149"
+  },
+  {
+    "at": "2026-12-12T13:39:49.921Z",
+    "kind": "feed",
+    "tool": "publish_photo",
+    "status": "published",
+    "keys": [
+      "t:1ca280d526428ab2",
+      "l:94f9f3fa55dbf861"
+    ],
+    "title": "Indian markets post weekly gains as auto stocks lead",
+    "link": "https://theindianawaaz.com/indian-stock-market-weekly-round-up-december-7-11-2026/",
+    "ig_media_id": "18205920055380679",
+    "permalink": "https://www.instagram.com/p/Dg2bm9wCVdk/",
+    "facebook": {
+      "id": "122098138731582208",
+      "post_id": "1438789699328676_122098138779582208"
+    }
+  },
+  {
+    "at": "2026-12-12T13:40:01.907Z",
+    "kind": "story",
+    "tool": "publish_story",
+    "status": "published",
+    "keys": [
+      "t:1ca280d526428ab2",
+      "l:94f9f3fa55dbf861"
+    ],
+    "title": "Indian markets post weekly gains as auto stocks lead",
+    "link": "https://theindianawaaz.com/indian-stock-market-weekly-round-up-december-7-11-2026/",
+    "ig_media_id": "18103397555092693",
+    "permalink": "https://www.instagram.com/stories/thebizticker/4050546498965671378"
+  },
+  {
+    "at": "2026-12-12T15:24:57.929Z",
+    "kind": "feed",
+    "tool": "publish_photo",
+    "status": "published",
+    "keys": [],
+    "ig_media_id": "18111367730530094",
+    "permalink": "https://www.instagram.com/p/Dg2npCujtLV/",
+    "facebook": {
+      "id": "122098218825582208",
+      "post_id": "1438789699328676_122098218855582208"
+    }
+  },
+  {
+    "at": "2026-12-12T15:25:24.937Z",
+    "kind": "story",
+    "tool": "publish_story",
+    "status": "published",
+    "keys": [],
+    "ig_media_id": "18512327209098439",
+    "permalink": "https://www.instagram.com/stories/thebizticker/4050599540099660532"
+  },
+  {
+    "at": "2026-12-12T16:46:39.317Z",
+    "kind": "feed",
+    "tool": "publish_photo",
+    "status": "published",
+    "keys": [],
+    "ig_media_id": "18346757341262669",
+    "permalink": "https://www.instagram.com/p/Dg2w_Tsj3p5/",
+    "facebook": {
+      "id": "122098269885582208",
+      "post_id": "1438789699328676_122098269927582208"
+    }
+  },
+  {
+    "at": "2026-12-12T16:46:51.968Z",
+    "kind": "story",
+    "tool": "publish_story",
+    "status": "published",
+    "keys": [],
+    "ig_media_id": "17992111652883251",
+    "permalink": "https://www.instagram.com/stories/thebizticker/4050640529876049275"
+  },
+  {
+    "at": "2026-12-12T18:15:12.501Z",
+    "kind": "feed",
+    "tool": "publish_photo",
+    "status": "published",
+    "keys": [
+      "t:f75c87d4eaabb6be",
+      "l:8888e84eaea43e57"
+    ],
+    "title": "Citi injects record $2.4 billion into India operations",
+    "link": "https://economictimes.indiatimes.com/industry/banking/finance/banking/citi-injects-record-2-4-billion-into-india-business/articleshow/136651526.cms",
+    "ig_media_id": "18113505899361387",
+    "permalink": "https://www.instagram.com/p/Dg27IBIk523/",
+    "facebook": {
+      "id": "122098335201582208",
+      "post_id": "1438789699328676_122098335255582208"
+    }
+  },
+  {
+    "at": "2026-12-12T18:15:26.418Z",
+    "kind": "story",
+    "tool": "publish_story",
+    "status": "published",
+    "keys": [
+      "t:f75c87d4eaabb6be",
+      "l:8888e84eaea43e57"
+    ],
+    "title": "Citi injects record $2.4 billion into India operations",
+    "link": "https://economictimes.indiatimes.com/industry/banking/finance/banking/citi-injects-record-2-4-billion-into-india-business/articleshow/136651526.cms",
+    "ig_media_id": "18108362630358994",
+    "permalink": "https://www.instagram.com/stories/thebizticker/4050685125251277175"
+  },
+  {
+    "at": "2026-12-12T18:27:56.084Z",
+    "kind": "feed",
+    "tool": "publish_photo",
+    "status": "published",
+    "keys": [
+      "t:fd3b397f48507b72",
+      "l:8888e84eaea43e57"
+    ],
+    "title": "Citi injects record $2.4 billion into India operations (corrected template)",
+    "link": "https://economictimes.indiatimes.com/industry/banking/finance/banking/citi-injects-record-2-4-billion-into-india-business/articleshow/136651526.cms",
+    "ig_media_id": "17973864185964474",
+    "permalink": "https://www.instagram.com/p/Dg28lHdD3Ul/",
+    "facebook": {
+      "id": "122098342053582208",
+      "post_id": "1438789699328676_122098342119582208"
+    }
+  },
+  {
+    "at": "2026-12-12T18:28:18.932Z",
+    "kind": "story",
+    "tool": "publish_story",
+    "status": "published",
+    "keys": [
+      "t:fd3b397f48507b72",
+      "l:8888e84eaea43e57"
+    ],
+    "title": "Citi injects record $2.4 billion into India operations (corrected template)",
+    "link": "https://economictimes.indiatimes.com/industry/banking/finance/banking/citi-injects-record-2-4-billion-into-india-business/articleshow/136651526.cms",
+    "ig_media_id": "18234313465332998",
+    "permalink": "https://www.instagram.com/stories/thebizticker/4050691583892234701"
+  },
+  {
+    "at": "2026-12-13T03:34:54.626Z",
+    "kind": "feed",
+    "tool": "publish_photo",
+    "status": "published",
+    "keys": [
+      "t:2e40228fdce2cc1e",
+      "l:3d96c77f1dfe0b9d"
+    ],
+    "title": "Vedanta Iron & Steel to merge three subsidiaries into one listed company",
+    "link": "https://www.thehindubusinessline.com/companies/vedanta-iron-and-steel-board-approves-amalgamation-of-esl-sesa-resources-sesa-mining-corp/article71805271.ece",
+    "ig_media_id": "18093444263701979",
+    "permalink": "https://www.instagram.com/p/Dg37K2_iKe2/",
+    "facebook": {
+      "id": "122098606347582208",
+      "post_id": "1438789699328676_122098606383582208"
+    }
+  },
+  {
+    "at": "2026-12-13T03:35:12.191Z",
+    "kind": "story",
+    "tool": "publish_story",
+    "status": "published",
+    "keys": [
+      "t:2e40228fdce2cc1e",
+      "l:3d96c77f1dfe0b9d"
+    ],
+    "title": "Vedanta Iron & Steel to merge three subsidiaries into one listed company",
+    "link": "https://www.thehindubusinessline.com/companies/vedanta-iron-and-steel-board-approves-amalgamation-of-esl-sesa-resources-sesa-mining-corp/article71805271.ece",
+    "ig_media_id": "18117904952156866",
+    "permalink": "https://www.instagram.com/stories/thebizticker/4050966832550001170"
+  },
+  {
+    "at": "2026-12-13T08:31:56.067Z",
+    "kind": "feed",
+    "tool": "publish_photo",
+    "status": "published",
+    "keys": [
+      "t:8a954edcc5acd575",
+      "l:b1a74a14f9aed11c"
+    ],
+    "title": "PepsiCo aims to double India business in five years, plans ₹5,700 crore investment",
+    "link": "https://www.thehindubusinessline.com/companies/pepsico-aims-to-double-india-business-in-five-years-commits-5700-crore-investment-by-2030/article71810031.ece",
+    "ig_media_id": "18010562348793211",
+    "permalink": "https://www.instagram.com/p/Dg4dK8WDPsF/",
+    "facebook": {
+      "id": "122098766607582208",
+      "post_id": "1438789699328676_122098766637582208"
+    }
+  },
+  {
+    "at": "2026-12-13T08:32:10.919Z",
+    "kind": "story",
+    "tool": "publish_story",
+    "status": "published",
+    "keys": [
+      "t:8a954edcc5acd575",
+      "l:b1a74a14f9aed11c"
+    ],
+    "title": "PepsiCo aims to double India business in five years, plans ₹5,700 crore investment",
+    "link": "https://www.thehindubusinessline.com/companies/pepsico-aims-to-double-india-business-in-five-years-commits-5700-crore-investment-by-2030/article71810031.ece",
+    "ig_media_id": "18351762883260681",
+    "permalink": "https://www.instagram.com/stories/thebizticker/4051116331386079986"
+  },
+  {
+    "at": "2026-12-13T13:39:00.460Z",
+    "kind": "feed",
+    "tool": "publish_photo",
+    "status": "published",
+    "keys": [
+      "t:0bd573bf93915c45",
+      "l:87f299d3857eac5f"
+    ],
+    "title": "Eight IPOs line up on Dalal Street next week",
+    "link": "https://www.moneycontrol.com/news/business/ipo/eight-ipos-to-open-next-week-led-by-carlsberg-india-and-svatantra-microfin-14102678.html",
+    "ig_media_id": "18134288590857525",
+    "permalink": "https://www.instagram.com/p/Dg5AUFBDUuL/",
+    "facebook": {
+      "id": "122098970847582208",
+      "post_id": "1438789699328676_122098970871582208"
+    }
+  },
+  {
+    "at": "2026-12-13T13:39:12.721Z",
+    "kind": "story",
+    "tool": "publish_story",
+    "status": "published",
+    "keys": [
+      "t:0bd573bf93915c45",
+      "l:87f299d3857eac5f"
+    ],
+    "title": "Eight IPOs line up on Dalal Street next week",
+    "link": "https://www.moneycontrol.com/news/business/ipo/eight-ipos-to-open-next-week-led-by-carlsberg-india-and-svatantra-microfin-14102678.html",
+    "ig_media_id": "18174973564515962",
+    "permalink": "https://www.instagram.com/stories/thebizticker/4051270865852895386"
+  },
+  {
+    "at": "2026-12-14T06:39:00.792Z",
+    "status": "published",
+    "ig_media_id": "17884676397554599",
+    "permalink": "https://www.instagram.com/p/Dg61ApGCAM-/",
+    "facebook": {
+      "id": "122099680053582208",
+      "post_id": "1438789699328676_122099680095582208"
+    },
+    "via": "bt-poster",
+    "kind": "feed",
+    "tool": "publish_photo",
+    "keys": [
+      "t:1a90d7d9567b28b6",
+      "l:ff2acfa31d13748c"
+    ],
+    "title": "SpiceJet names SRGA & Co as new auditor in race to file results, raise cash - Business Standard",
+    "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNak9DbGVKUUFwc0I2b3NiUXVEdTZBa3RRb2VtTFk1Ym4wNkliSVgzNDRTcVJJVUFlS3lkVjh3VHhhbFlMU3RiOGMxWlJfOXhxR1RYTy1IeDhWSHdWRmZXNWgxc3RZOXlQVTNJdFhpR0k2VmFyQW9uZU4xcDZHYmotdGtwODFWSlg3bHlzVDM2ek9ZNnVOZHVhQkRDZ3h0OFhBcFRDQTg3WWgxRXB4QWl2TzdtNzJIeTNtVkpDekx3c093ajlnWTkzbWRxLUFjNUxWVUNpX0RvMEFpSEdJeDhLWWVJUdIB6AFBVV95cUxOeFBEaWJLNmJQVTdDdmpXS3hNZDFVOWhQbkd5bmxpV0sydEZETDRFc2FUYnd1TkdKMHZJaWt3YmYweG52T1R1OHVVU2xJNU1XOG83QW8tcFhaWG5jNXZYODV4M0d0ZFRwX3A2Q0hvSFFrU2V3TnlCLVJPamxVTFQ1Vl9uRHZrUlgxX3FTTTdYMDZXRnBQV1FDMll2bC10M1dCVGNwRGNSUGdFY0p6MGtINm1HQ1RwbFlqYjV5d2M3YXRjb25uaXhOWW9TZW1EZ3BmYnB1VFYxeENvSHlmbTRCSHZSS3FMZV9I?oc=5"
+  },
+  {
+    "at": "2026-12-14T06:39:25.553Z",
+    "status": "published",
+    "ig_media_id": "18134440874477276",
+    "permalink": "https://www.instagram.com/stories/thebizticker/4051784250247652586",
+    "via": "bt-poster",
+    "kind": "story",
+    "tool": "publish_story",
+    "keys": [
+      "t:1a90d7d9567b28b6",
+      "l:ff2acfa31d13748c"
+    ],
+    "title": "SpiceJet names SRGA & Co as new auditor in race to file results, raise cash - Business Standard",
+    "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNak9DbGVKUUFwc0I2b3NiUXVEdTZBa3RRb2VtTFk1Ym4wNkliSVgzNDRTcVJJVUFlS3lkVjh3VHhhbFlMU3RiOGMxWlJfOXhxR1RYTy1IeDhWSHdWRmZXNWgxc3RZOXlQVTNJdFhpR0k2VmFyQW9uZU4xcDZHYmotdGtwODFWSlg3bHlzVDM2ek9ZNnVOZHVhQkRDZ3h0OFhBcFRDQTg3WWgxRXB4QWl2TzdtNzJIeTNtVkpDekx3c093ajlnWTkzbWRxLUFjNUxWVUNpX0RvMEFpSEdJeDhLWWVJUdIB6AFBVV95cUxOeFBEaWJLNmJQVTdDdmpXS3hNZDFVOWhQbkd5bmxpV0sydEZETDRFc2FUYnd1TkdKMHZJaWt3YmYweG52T1R1OHVVU2xJNU1XOG83QW8tcFhaWG5jNXZYODV4M0d0ZFRwX3A2Q0hvSFFrU2V3TnlCLVJPamxVTFQ1Vl9uRHZrUlgxX3FTTTdYMDZXRnBQV1FDMll2bC10M1dCVGNwRGNSUGdFY0p6MGtINm1HQ1RwbFlqYjV5d2M3YXRjb25uaXhOWW9TZW1EZ3BmYnB1VFYxeENvSHlmbTRCSHZSS3FMZV9I?oc=5"
+  },
+  {
+    "at": "2026-12-14T06:49:26.643Z",
+    "status": "published",
+    "ig_media_id": "17907170592375639",
+    "permalink": "https://www.instagram.com/p/Dg62PVVG3L_/",
+    "facebook": {
+      "id": "122099688591582208",
+      "post_id": "1438789699328676_122099688663582208"
+    },
+    "via": "bt-poster",
+    "kind": "feed",
+    "tool": "publish_photo",
+    "keys": [
+      "t:1a90d7d9567b28b6",
+      "l:ff2acfa31d13748c"
+    ],
+    "title": "SpiceJet names SRGA & Co as new auditor in race to file results, raise cash - Business Standard",
+    "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNak9DbGVKUUFwc0I2b3NiUXVEdTZBa3RRb2VtTFk1Ym4wNkliSVgzNDRTcVJJVUFlS3lkVjh3VHhhbFlMU3RiOGMxWlJfOXhxR1RYTy1IeDhWSHdWRmZXNWgxc3RZOXlQVTNJdFhpR0k2VmFyQW9uZU4xcDZHYmotdGtwODFWSlg3bHlzVDM2ek9ZNnVOZHVhQkRDZ3h0OFhBcFRDQTg3WWgxRXB4QWl2TzdtNzJIeTNtVkpDekx3c093ajlnWTkzbWRxLUFjNUxWVUNpX0RvMEFpSEdJeDhLWWVJUdIB6AFBVV95cUxOeFBEaWJLNmJQVTdDdmpXS3hNZDFVOWhQbkd5bmxpV0sydEZETDRFc2FUYnd1TkdKMHZJaWt3YmYweG52T1R1OHVVU2xJNU1XOG83QW8tcFhaWG5jNXZYODV4M0d0ZFRwX3A2Q0hvSFFrU2V3TnlCLVJPamxVTFQ1Vl9uRHZrUlgxX3FTTTdYMDZXRnBQV1FDMll2bC10M1dCVGNwRGNSUGdFY0p6MGtINm1HQ1RwbFlqYjV5d2M3YXRjb25uaXhOWW9TZW1EZ3BmYnB1VFYxeENvSHlmbTRCSHZSS3FMZV9I?oc=5"
+  },
+  {
+    "at": "2026-12-14T06:49:36.587Z",
+    "status": "published",
+    "ig_media_id": "18085232432754610",
+    "permalink": "https://www.instagram.com/stories/thebizticker/4051789492709484429",
+    "via": "bt-poster",
+    "kind": "story",
+    "tool": "publish_story",
+    "keys": [
+      "t:1a90d7d9567b28b6",
+      "l:ff2acfa31d13748c"
+    ],
+    "title": "SpiceJet names SRGA & Co as new auditor in race to file results, raise cash - Business Standard",
+    "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNak9DbGVKUUFwc0I2b3NiUXVEdTZBa3RRb2VtTFk1Ym4wNkliSVgzNDRTcVJJVUFlS3lkVjh3VHhhbFlMU3RiOGMxWlJfOXhxR1RYTy1IeDhWSHdWRmZXNWgxc3RZOXlQVTNJdFhpR0k2VmFyQW9uZU4xcDZHYmotdGtwODFWSlg3bHlzVDM2ek9ZNnVOZHVhQkRDZ3h0OFhBcFRDQTg3WWgxRXB4QWl2TzdtNzJIeTNtVkpDekx3c093ajlnWTkzbWRxLUFjNUxWVUNpX0RvMEFpSEdJeDhLWWVJUdIB6AFBVV95cUxOeFBEaWJLNmJQVTdDdmpXS3hNZDFVOWhQbkd5bmxpV0sydEZETDRFc2FUYnd1TkdKMHZJaWt3YmYweG52T1R1OHVVU2xJNU1XOG83QW8tcFhaWG5jNXZYODV4M0d0ZFRwX3A2Q0hvSFFrU2V3TnlCLVJPamxVTFQ1Vl9uRHZrUlgxX3FTTTdYMDZXRnBQV1FDMll2bC10M1dCVGNwRGNSUGdFY0p6MGtINm1HQ1RwbFlqYjV5d2M3YXRjb25uaXhOWW9TZW1EZ3BmYnB1VFYxeENvSHlmbTRCSHZSS3FMZV9I?oc=5"
+  },
+  {
+    "at": "2026-12-14T06:59:51.283Z",
+    "status": "published",
+    "ig_media_id": "18122664587088817",
+    "permalink": "https://www.instagram.com/p/Dg63buwmwzd/",
+    "facebook": {
+      "id": "122099697195582208",
+      "post_id": "1438789699328676_122099697237582208"
+    },
+    "via": "bt-poster",
+    "kind": "feed",
+    "tool": "publish_photo",
+    "keys": [
+      "t:1a90d7d9567b28b6",
+      "l:ff2acfa31d13748c"
+    ],
+    "title": "SpiceJet names SRGA & Co as new auditor in race to file results, raise cash - Business Standard",
+    "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNak9DbGVKUUFwc0I2b3NiUXVEdTZBa3RRb2VtTFk1Ym4wNkliSVgzNDRTcVJJVUFlS3lkVjh3VHhhbFlMU3RiOGMxWlJfOXhxR1RYTy1IeDhWSHdWRmZXNWgxc3RZOXlQVTNJdFhpR0k2VmFyQW9uZU4xcDZHYmotdGtwODFWSlg3bHlzVDM2ek9ZNnVOZHVhQkRDZ3h0OFhBcFRDQTg3WWgxRXB4QWl2TzdtNzJIeTNtVkpDekx3c093ajlnWTkzbWRxLUFjNUxWVUNpX0RvMEFpSEdJeDhLWWVJUdIB6AFBVV95cUxOeFBEaWJLNmJQVTdDdmpXS3hNZDFVOWhQbkd5bmxpV0sydEZETDRFc2FUYnd1TkdKMHZJaWt3YmYweG52T1R1OHVVU2xJNU1XOG83QW8tcFhaWG5jNXZYODV4M0d0ZFRwX3A2Q0hvSFFrU2V3TnlCLVJPamxVTFQ1Vl9uRHZrUlgxX3FTTTdYMDZXRnBQV1FDMll2bC10M1dCVGNwRGNSUGdFY0p6MGtINm1HQ1RwbFlqYjV5d2M3YXRjb25uaXhOWW9TZW1EZ3BmYnB1VFYxeENvSHlmbTRCSHZSS3FMZV9I?oc=5"
+  },
+  {
+    "at": "2026-12-14T07:00:01.211Z",
+    "status": "published",
+    "ig_media_id": "17903826438396066",
+    "permalink": "https://www.instagram.com/stories/thebizticker/4051794731655218709",
+    "via": "bt-poster",
+    "kind": "story",
+    "tool": "publish_story",
+    "keys": [
+      "t:1a90d7d9567b28b6",
+      "l:ff2acfa31d13748c"
+    ],
+    "title": "SpiceJet names SRGA & Co as new auditor in race to file results, raise cash - Business Standard",
+    "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNak9DbGVKUUFwc0I2b3NiUXVEdTZBa3RRb2VtTFk1Ym4wNkliSVgzNDRTcVJJVUFlS3lkVjh3VHhhbFlMU3RiOGMxWlJfOXhxR1RYTy1IeDhWSHdWRmZXNWgxc3RZOXlQVTNJdFhpR0k2VmFyQW9uZU4xcDZHYmotdGtwODFWSlg3bHlzVDM2ek9ZNnVOZHVhQkRDZ3h0OFhBcFRDQTg3WWgxRXB4QWl2TzdtNzJIeTNtVkpDekx3c093ajlnWTkzbWRxLUFjNUxWVUNpX0RvMEFpSEdJeDhLWWVJUdIB6AFBVV95cUxOeFBEaWJLNmJQVTdDdmpXS3hNZDFVOWhQbkd5bmxpV0sydEZETDRFc2FUYnd1TkdKMHZJaWt3YmYweG52T1R1OHVVU2xJNU1XOG83QW8tcFhaWG5jNXZYODV4M0d0ZFRwX3A2Q0hvSFFrU2V3TnlCLVJPamxVTFQ1Vl9uRHZrUlgxX3FTTTdYMDZXRnBQV1FDMll2bC10M1dCVGNwRGNSUGdFY0p6MGtINm1HQ1RwbFlqYjV5d2M3YXRjb25uaXhOWW9TZW1EZ3BmYnB1VFYxeENvSHlmbTRCSHZSS3FMZV9I?oc=5"
+  },
+  {
+    "at": "2026-12-14T08:35:56.292Z",
+    "status": "published",
+    "ig_media_id": "17981635566137593",
+    "permalink": "https://www.instagram.com/p/Dg7CbNFnISl/",
+    "facebook": {
+      "id": "122099767101582208",
+      "post_id": "1438789699328676_122099767125582208"
+    },
+    "via": "bt-poster",
+    "kind": "feed",
+    "tool": "publish_photo",
+    "keys": [
+      "t:96ef9f5c1a42ce46",
+      "l:d58f6b6d4c85b0ab"
+    ],
+    "title": "India’s banks battle cyber attacks and online scams - BBC",
+    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9mNzFFOVRvLXB1X1ZSeDBjYndOcmZ2cXM5cmdqemxzaG9zR21CNmFfazZuRkFKeVhZeU9RX3N2N2lPalBLMngzaUJXMnBDaS1jcmt4cFdMWjdDR1U?oc=5"
+  },
+  {
+    "at": "2026-12-14T08:36:11.733Z",
+    "status": "published",
+    "ig_media_id": "17914436616604994",
+    "permalink": "https://www.instagram.com/stories/thebizticker/4051843096644471956",
+    "via": "bt-poster",
+    "kind": "story",
+    "tool": "publish_story",
+    "keys": [
+      "t:96ef9f5c1a42ce46",
+      "l:d58f6b6d4c85b0ab"
+    ],
+    "title": "India’s banks battle cyber attacks and online scams - BBC",
+    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9mNzFFOVRvLXB1X1ZSeDBjYndOcmZ2cXM5cmdqemxzaG9zR21CNmFfazZuRkFKeVhZeU9RX3N2N2lPalBLMngzaUJXMnBDaS1jcmt4cFdMWjdDR1U?oc=5"
+  },
+  {
+    "at": "2026-12-14T09:31:19.613Z",
+    "status": "published",
+    "ig_media_id": "18137384776839913",
+    "permalink": "https://www.instagram.com/p/Dg7Iw8GnFJ7/",
+    "facebook": {
+      "id": "122099810871582208",
+      "post_id": "1438789699328676_122099810919582208"
+    },
+    "via": "bt-poster",
+    "kind": "feed",
+    "tool": "publish_photo",
+    "keys": [
+      "t:2e14514ae7849627",
+      "l:4924eb3e620305b1"
+    ],
+    "title": "IndiGo cancels 268 flights across India, revises schedule as Microsoft Azure outage disrupts services | India News",
+    "link": "https://www.hindustantimes.com/india-news/indigo-cancels-flights-revises-schedule-as-microsoft-azure-outage-disrupts-services-airline-aviation-ministry-101797210271051.html"
+  },
+  {
+    "at": "2026-12-14T09:31:31.673Z",
+    "status": "published",
+    "ig_media_id": "18123533030054248",
+    "permalink": "https://www.instagram.com/stories/thebizticker/4051870969824582813",
+    "via": "bt-poster",
+    "kind": "story",
+    "tool": "publish_story",
+    "keys": [
+      "t:2e14514ae7849627",
+      "l:4924eb3e620305b1"
+    ],
+    "title": "IndiGo cancels 268 flights across India, revises schedule as Microsoft Azure outage disrupts services | India News",
+    "link": "https://www.hindustantimes.com/india-news/indigo-cancels-flights-revises-schedule-as-microsoft-azure-outage-disrupts-services-airline-aviation-ministry-101797210271051.html"
+  },
+  {
+    "at": "2026-12-14T09:38:03.725Z",
+    "status": "published",
+    "ig_media_id": "18119742101109589",
+    "permalink": "https://www.instagram.com/reel/Dg7JcR-tXUJ/",
+    "via": "bt-poster",
+    "kind": "reel",
+    "tool": "publish_reel",
+    "keys": [
+      "t:2296203d49e4b713"
+    ],
+    "title": "Carlsberg India IPO price band 404-425"
+  },
+  {
+    "at": "2026-12-14T09:45:28.172Z",
+    "status": "published",
+    "ig_media_id": "18142721032654443",
+    "permalink": "https://www.instagram.com/reel/Dg7KSz9Qu0X/",
+    "via": "bt-poster",
+    "kind": "reel",
+    "tool": "publish_reel",
+    "keys": [
+      "t:65af1cd1111e1d0c"
+    ],
+    "title": "Carlsberg India IPO price band 404-425 (safe-zone repost)"
+  },
+  {
+    "at": "2026-12-14T10:28:00.439Z",
+    "status": "published",
+    "ig_media_id": "18131917709491233",
+    "permalink": "https://www.instagram.com/reel/Dg7PKH6vc3C/",
+    "via": "bt-poster",
+    "kind": "reel",
+    "tool": "publish_reel",
+    "keys": [
+      "t:247f95dcb7f5f6ff"
+    ],
+    "title": "The Biz Ticker introduction Reel (Claude version)"
+  },
+  {
+    "at": "2026-12-14T11:42:13.436Z",
+    "status": "published",
+    "ig_media_id": "17920196982520459",
+    "permalink": "https://www.instagram.com/reel/Dg7XqH5heRi/",
+    "via": "bt-poster",
+    "kind": "reel",
+    "tool": "publish_reel",
+    "keys": [
+      "t:99ddbe3227126ded",
+      "l:cfa93627c5553c84"
+    ],
+    "title": "Explainer: a company buying its own shares (Patanjali Foods, 14 Dec 2026)",
+    "link": "https://economictimes.indiatimes.com/markets/stocks/news/patanjali-foods-board-to-consider-share-buyback-proposal-on-december-16/articleshow/136718366.cms"
+  },
+  {
+    "at": "2026-12-14T13:40:39.793Z",
+    "status": "published",
+    "ig_media_id": "18104554832415149",
+    "permalink": "https://www.instagram.com/reel/Dg7lQvrB4jI/",
+    "via": "bt-poster",
+    "kind": "reel",
+    "tool": "publish_reel",
+    "keys": [
+      "t:96ef9f5c1a42ce46",
+      "l:d58f6b6d4c85b0ab"
+    ],
+    "title": "India's banks battle cyber attacks and online scams - BBC (Reel)",
+    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9mNzFFOVRvLXB1X1ZSeDBjYndOcmZ2cXM5cmdqemxzaG9zR21CNmFfazZuRkFKeVhZeU9RX3N2N2lPalBLMngzaUJXMnBDaS1jcmt4cFdMWjdDR1U?oc=5"
+  },
+  {
+    "at": "2026-12-15T03:44:57.315Z",
+    "status": "failed",
+    "error": "Graph API error (400, code 190): Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page.",
+    "kind": "feed",
+    "tool": "publish_photo",
+    "keys": [
+      "t:27b16831a1ff1ee3",
+      "l:17c111a24446c116"
+    ],
+    "title": "Pharma, textiles, leather to gain from India-US trade deal: Piyush Goyal - Business Standard",
+    "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNVzlvVUVIOVpRZjBYa29nZWpWX3IwUk4tQUlRdVBDMlJwbl9HVzJCZ3dXVjd6aDJtSDJqeWRLS25PTjc2dWtfdnlGclFiM2FEMUFWR3JtdzRqYXpkM05aR043Y1NWd2FfSFV1SGNIUDg4b09UbnNGQ3NadGc4dS1McGowa3FWLXJ4MjdHNlRqalFCaG5keDU1NHUzbV9CWkpWREZxcENucFh1MHNpZnRxN3JHWGV5YjRGZGdzLUNhQS1NOUNOU1B1Mk40aHkxeDZVNHfSAdcBQVVfeXFMUHpPLUN6clBNbmF3c1BMQXBQWlN2TjVXT1BoazE4Q0M1TG1QaU9aRDN1MHQzWkdqZWJvck9yY3NoTjVVQWd2cDhWaXdGRnJFNHVmcEtLUDBLWnZGbWs1eUQ4ZExvRUk4N1pGQV9TQ1JVWXAtVVc5M1NXQ0MyYzAxY19xdkR5Zm9Jdk11T3JqQ01YS2hXMXd0WENwZHVzckI2OXJTa3pNX0NMVUtxVG9XSUJPS25abmJEUG9nXzhXUGFwbTVGUDdhcENUOHduakJhZXJpeC01aTQ?oc=5"
+  },
+  {
+    "at": "2026-12-15T03:56:42.832Z",
+    "status": "published",
+    "permalink": "https://www.instagram.com/p/Dg9HOEkuZup/",
+    "via": "browser-manual",
+    "kind": "feed",
+    "tool": "instagram_web",
+    "keys": [
+      "t:27b16831a1ff1ee3",
+      "l:17c111a24446c116"
+    ],
+    "title": "Pharma, textiles, leather to gain from India-US trade deal: Piyush Goyal - Business Standard",
+    "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNVzlvVUVIOVpRZjBYa29nZWpWX3IwUk4tQUlRdVBDMlJwbl9HVzJCZ3dXVjd6aDJtSDJqeWRLS25PTjc2dWtfdnlGclFiM2FEMUFWR3JtdzRqYXpkM05aR043Y1NWd2FfSFV1SGNIUDg4b09UbnNGQ3NadGc4dS1McGowa3FWLXJ4MjdHNlRqalFCaG5keDU1NHUzbV9CWkpWREZxcENucFh1MHNpZnRxN3JHWGV5YjRGZGdzLUNhQS1NOUNOU1B1Mk40aHkxeDZVNHfSAdcBQVVfeXFMUHpPLUN6clBNbmF3c1BMQXBQWlN2TjVXT1BoazE4Q0M1TG1QaU9aRDN1MHQzWkdqZWJvck9yY3NoTjVVQWd2cDhWaXdGRnJFNHVmcEtLUDBLWnZGbWs1eUQ4ZExvRUk4N1pGQV9TQ1JVWXAtVVc5M1NXQ0MyYzAxY19xdkR5Zm9Jdk11T3JqQ01YS2hXMXd0WENwZHVzckI2OXJTa3pNX0NMVUtxVG9XSUJPS25abmJEUG9nXzhXUGFwbTVGUDdhcENUOHduakJhZXJpeC01aTQ?oc=5"
+  },
+  {
+    "at": "2026-12-15T05:32:54.224Z",
+    "status": "published",
+    "ig_media_id": "18073262204790130",
+    "permalink": "https://www.instagram.com/reel/Dg9SMSLMbj6/",
+    "via": "bt-poster",
+    "kind": "reel",
+    "tool": "publish_reel",
+    "keys": [
+      "t:4f27d8825c2d80b2"
+    ],
+    "title": "Viral: CIBIL score ki 4 galtiyan (Paisa Smart Day 1)"
+  },
+  {
+    "at": "2026-12-15T08:39:40.361Z",
+    "status": "published",
+    "ig_media_id": "18350656342277381",
+    "permalink": "https://www.instagram.com/p/Dg9no9uF1ve/",
+    "facebook": {
+      "id": "122100892725582208",
+      "post_id": "1438789699328676_122100892755582208"
+    },
+    "via": "bt-poster",
+    "kind": "feed",
+    "tool": "publish_photo",
+    "keys": [
+      "t:d4b81fb6d1ffee1d",
+      "l:bc659cc53a50cd80"
+    ],
+    "title": "TVS Motor to acquire stake in RCB via ₹500 cr investment in Times Cricket - Business Standard",
+    "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPUWliNkQ2QUFQM1RPRnVSbTNsUlNJblpyeExNdTlTV2RYeURKZFFNYVFGTHpGU2hNcmg5Rnc3dUFsRE82cWFZbjAxYi1EODZzUE9ucVNSYmhCdml4RmNoSWZTWU1UTERnX0pYWXZUQWRqR0tOMmdtVnNremVfc1ZFMjZIbFNERDNtUl82ZWlpTlo0ald4bGkwa3FZZVNmdWNBRzJTWENiOVhqZ1FtaHpBOXZqSkVpRHhfeXZDVXlRb1DSAcYBQVVfeXFMT09NLXMxQ2dKZlBpZWFIcWFZTmN1QjZIV0tMRzcyNEZoa24tNy1LTlZNblVkSU9qVFlmNzkzY3pncElRSTdIQ3hNM21tYVNNUHdHN09lcjBMMHJtbEpFRzJDUjQzNzJfazlYbzF3S1ZBWkVTOWVVRVlvUUt6d2Q3Tlp3UTZvZkVDVmF1Q3JSRmhwM2JFSlFSTS1TLUFRN3oyZWhzaHpoTXh1a2p1VnQ3MjA5ejV4QkZJbE1HdzBFTHhKQ2hsV19B?oc=5"
+  },
+  {
+    "at": "2026-12-15T08:39:54.305Z",
+    "status": "published",
+    "ig_media_id": "18001685202060218",
+    "permalink": "https://www.instagram.com/stories/thebizticker/4052569759408802923",
+    "via": "bt-poster",
+    "kind": "story",
+    "tool": "publish_story",
+    "keys": [
+      "t:d4b81fb6d1ffee1d",
+      "l:bc659cc53a50cd80"
+    ],
+    "title": "TVS Motor to acquire stake in RCB via ₹500 cr investment in Times Cricket - Business Standard",
+    "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPUWliNkQ2QUFQM1RPRnVSbTNsUlNJblpyeExNdTlTV2RYeURKZFFNYVFGTHpGU2hNcmg5Rnc3dUFsRE82cWFZbjAxYi1EODZzUE9ucVNSYmhCdml4RmNoSWZTWU1UTERnX0pYWXZUQWRqR0tOMmdtVnNremVfc1ZFMjZIbFNERDNtUl82ZWlpTlo0ald4bGkwa3FZZVNmdWNBRzJTWENiOVhqZ1FtaHpBOXZqSkVpRHhfeXZDVXlRb1DSAcYBQVVfeXFMT09NLXMxQ2dKZlBpZWFIcWFZTmN1QjZIV0tMRzcyNEZoa24tNy1LTlZNblVkSU9qVFlmNzkzY3pncElRSTdIQ3hNM21tYVNNUHdHN09lcjBMMHJtbEpFRzJDUjQzNzJfazlYbzF3S1ZBWkVTOWVVRVlvUUt6d2Q3Tlp3UTZvZkVDVmF1Q3JSRmhwM2JFSlFSTS1TLUFRN3oyZWhzaHpoTXh1a2p1VnQ3MjA5ejV4QkZJbE1HdzBFTHhKQ2hsV19B?oc=5"
+  },
+  {
+    "at": "2026-12-15T11:51:59.975Z",
+    "status": "published",
+    "ig_media_id": "18134786263831897",
+    "permalink": "https://www.instagram.com/reel/Dg99lCVhRgf/",
+    "via": "bt-poster",
+    "kind": "reel",
+    "tool": "publish_reel",
+    "keys": [
+      "t:d28dea84e0b52f1f",
+      "l:184a2d54eaf5cd2d"
+    ],
+    "title": "Explainer: same EMI, longer loan - how a repo rate hike reaches your home loan (15 Dec 2026)",
+    "link": "https://www.business-standard.com/finance/personal-finance/rbi-policy-a-50-lakh-home-loan-could-cost-up-to-11-lakh-more-in-interest-126120400469_1.html"
+  },
+  {
+    "at": "2026-12-15T13:45:23.119Z",
+    "status": "published",
+    "ig_media_id": "18182532682480425",
+    "permalink": "https://www.instagram.com/reel/Dg-Kjd5KtAF/",
+    "via": "bt-poster",
+    "kind": "reel",
+    "tool": "publish_reel",
+    "keys": [
+      "t:ba6611971c727095",
+      "l:f2ca865446b6cba4"
+    ],
+    "title": "List: Which everyday expenses are hitting your pocket harder as CPI rises to 6.17%, food inflation hits 9% in Nov 2026 - Livemint",
+    "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxPaVJvcHl3bFpxaUd3OXBqaWNWb3dKLWxfcTlyMzhfTVpwSnJhdWpaSzZsbEdDNk5PUjYybTM5OHR2bXpUOXdlWUhRUDVUTU1SdFJVN2ctcDlvOVNxSnljQ2txTVR6ZlQzQ1pfMl9CWTZpbkt1bnFRM0d2bHFkSlMyQ2Q0a0pvTzN0T3czMVVSX0JybEZzS01uN0lScHU3QmxmTElhYV9RX2VlajJfMmRhS09oZjBSYkg1VU9rLS1pMUE3N3dUckxiMFllYlJIdkpkd2p4MzAyX1pxd3l1cG4yblQ3Zll3SGpjMGZ3WkNxUnJMSlJFTmh3bWJaaWt6aExfa1ZQUzFaV1BmRHh2LXlV0gGUAkFVX3lxTE9UbS05M01DYjc4bTgwSjJlekt4V1g2c0RDdjRHU2g3OURzWnVMb1NvcGtNZHJnbEpSejBTeFM2SmF3VzAtclB0ZEpLdWpQdF9oYU4wSUp6di1lVGxuZ3U5eTk5T2Y0QmJkUzdWd0RISU5CUGNYS3JmUUowUGwyeVpDYkZ4ZFJuZklyN3Bmc1RDd2dycjlUblBZOWVDT1VCRVp1UjBqX0EyNi1jSldLSUYzT3BBcGxJLWZjeTQtR3RUZ3k2OUl5cUo0dGxmSjNYb0sxY3d3NUVQUDRYZEkyYkhoZW1KRVU1RTNwaGNPR0pzMU5scklZYy1lbTVsTEdWOS1pVHZEb3NtWjFNZ2pSZXlMWTVJSg?oc=5"
+  }
+]
