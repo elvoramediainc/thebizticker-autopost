@@ -157,7 +157,8 @@ var BUILD={
   if(v.sticker){const k=v.sticker;sc.v.stk=H('div','stk '+(k.color||'dark'),(k.small?'<small>'+esc(k.small)+'</small>':'')+'<span style="font-size:'+(k.size||58)+'px">'+esc(k.text)+'</span>','left:50%;top:640px');el.appendChild(sc.v.stk)}
  },
  list(sc,v,el){
-  sc.v.items=v.items.map((it,i)=>{const e=H('div','item','<div class="ic" style="background:'+(COL[it.color]||'var(--yel)')+'">'+esc(it.icon||'•')+'</div><div>'+mark(it.text)+'</div>','top:'+(40+i*(v.step||370))+'px');el.appendChild(e);return e});
+  const icons=['📈','💡','⚡','🔥'];
+  sc.v.items=(v.items||[]).slice(0,3).map((raw,i)=>{const it=(typeof raw==='string')?{text:raw,icon:icons[i%icons.length]}:(raw||{});const e=H('div','item','<div class="ic" style="background:'+(COL[it.color]||'var(--yel)')+'">'+esc(it.icon||icons[i%icons.length])+'</div><div>'+mark(it.text||it.label||'')+'</div>','top:'+(40+i*(v.step||260))+'px');el.appendChild(e);return e});
  },
  phone(sc,v,el){
   const ph=H('div','card',null,'left:250px;top:0;width:580px;height:830px;border-radius:66px;background:#05070C;border:4px solid rgba(255,255,255,.25);box-shadow:16px 16px 0 var(--brand)');
@@ -273,9 +274,13 @@ const ANIM={
  },
  counter(sc,v,lt,d){
   const pc=pop(lt,.2,.35);tf(sc.v.card,`scale(${pc})`);op(sc.v.card,clamp(pc*3));
-  const p=eInOut(prog(lt,.45,1.75)); const val=(v.from||0)+(v.to-(v.from||0))*p;
-  sc.v.big.textContent=(v.prefix||'')+fmtIN(val,v.dec||0)+(v.suffix||''); op(sc.v.big,clamp(prog(lt,.35,.5)));
-  if(!sc.v.fit){const c=sc.v.big.textContent;sc.v.big.innerHTML='<span>'+esc((v.prefix||'')+fmtIN(v.to,v.dec||0)+(v.suffix||''))+'</span>';const sp=sc.v.big.firstChild;let fs=170;sc.v.big.style.fontSize=fs+'px';while(sp.offsetWidth>880&&fs>70){fs-=4;sc.v.big.style.fontSize=fs+'px'}sc.v.fit=fs;sc.v.big.textContent=c}
+  let toVal=Number(v.to), pre=v.prefix||'', suf=v.suffix||'', dec=v.dec||0;
+  if(Number.isNaN(toVal)&&v.value!=null){const m=String(v.value).match(/^([^0-9.-]*)([0-9][0-9,]*(?:\.[0-9]+)?)(.*)$/);if(m){pre=pre||m[1].trim();toVal=parseFloat(m[2].replace(/,/g,''));if(!dec&&m[2].includes('.'))dec=m[2].split('.')[1].length;suf=suf||(m[3]?' '+m[3].trim():'')}}
+  const hasNum=!Number.isNaN(toVal);
+  const p=eInOut(prog(lt,.45,1.75)); const val=hasNum?((v.from||0)+(toVal-(v.from||0))*p):0;
+  const finalTxt=hasNum?(pre+fmtIN(toVal,dec)+suf):String(v.value||'');
+  sc.v.big.textContent=hasNum?(pre+fmtIN(val,dec)+suf):finalTxt; op(sc.v.big,clamp(prog(lt,.35,.5)));
+  if(!sc.v.fit){const c=sc.v.big.textContent;sc.v.big.innerHTML='<span>'+esc(finalTxt)+'</span>';const sp=sc.v.big.firstChild;let fs=170;sc.v.big.style.fontSize=fs+'px';while(sp.offsetWidth>880&&fs>60){fs-=4;sc.v.big.style.fontSize=fs+'px'}sc.v.fit=fs;sc.v.big.textContent=c}
   tf(sc.v.big,`scale(${1+.06*Math.max(0,1-Math.abs(lt-1.8)*4)})`);
   op(sc.v.lab,clamp(prog(lt,.5,.7)));
   if(sc.v.arrow){const pa=prog(lt,1.6,1.9);op(sc.v.arrow,pa);tf(sc.v.arrow,`translateY(${(v.arrow==='up'?1:-1)*(1-eOut(pa))*40}px)`)}
@@ -346,23 +351,34 @@ window.render=function(t){
   tf(sc.el,`translateX(${(1-pin)*140-pout*160}px)`); op(sc.el,clamp(pin*1.5)*(1-pout));
   document.getElementById('flash').style.opacity=cur>0?.18*(1-prog(lt,0,.16)):0;
   if(sc.parts.k){const p=pop(lt,.02,.28);tf(sc.parts.k,`scale(${p})`);op(sc.parts.k,clamp(p*3))}
-  if(sc.parts.h&&!sc.hfit){let fs=parseFloat(getComputedStyle(sc.parts.h).fontSize);while(sc.parts.h.offsetHeight>196&&fs>50){fs-=3;sc.parts.h.style.fontSize=fs+'px'}sc.hfit=1}
+  if(sc.parts.h&&!sc.hfit){let fs=parseFloat(getComputedStyle(sc.parts.h).fontSize);while(sc.parts.h.offsetHeight>180&&fs>44){fs-=3;sc.parts.h.style.fontSize=fs+'px'}sc.hfit=1}
   if(sc.words){sc.words.forEach((w,i)=>{const a=.08+i*.055,p=eOut(prog(lt,a,a+.3));tf(w,`translateY(${(1-p)*70}px)`);op(w,p);
     if(w.classList.contains('hl'))w.style.setProperty('--wipe',eOut(prog(lt,.08+sc.words.length*.055+.15,.08+sc.words.length*.055+.45)))})}
   if(sc.vis){const pv=prog(lt,0,d),k=XP&&BIGV.includes(s.visual?.type)?.8:VS;tf(sc.vis,`scale(${k*(1+.03*pv)})`)}
   ANIM[s.visual?.type||'none']?.(sc,s.visual||{},lt,d);
   // captions: evenly timed chunks
   const n=sc.capChunks.length;
-  if(n){ // chunks spread over the voice line (or the scene), weighted by length
+  if(n){ // chunks spread over the voice line using real TTS word_times when available
     const a=s.voice_at??.25, b=s.voice_dur?a+s.voice_dur:d-.3;
-    if(!sc.capT){const L=(s.caption||[]).map(c=>c.replace(/\*/g,'').length+6),tot=L.reduce((x,y)=>x+y,0);let acc=a;sc.capT=L.map(l=>{const st=acc;acc+=(b-a)*l/tot;return st})}
+    if(!sc.capT){
+      const wt=Array.isArray(s.word_times)?s.word_times:[];
+      const flat=sc.capWords?sc.capWords.flat():[];
+      if(wt.length&&flat.length){
+        const allT=flat.map((_,k)=>{const wi=Math.min(wt.length-1,Math.floor(k*wt.length/flat.length));return a+wt[wi]});
+        let off=0; sc.capT=[]; sc.wordT=[];
+        sc.capWords.forEach(cw=>{sc.capT.push(allT[off]??a);sc.wordT.push(cw.map((_,j)=>allT[off+j]??a));off+=cw.length});
+      } else {
+        const L=(s.caption||[]).map(c=>String(c).replace(/\*/g,'').length+6),tot=L.reduce((x,y)=>x+y,0);let acc=a;sc.capT=L.map(l=>{const st=acc;acc+=(b-a)*l/tot;return st});
+      }
+    }
     let idx=0;for(let i=0;i<n;i++)if(lt>=sc.capT[i])idx=i;const cs=sc.capT[idx];
     if(sc.capWords){ // karaoke: the word being spoken is highlighted, upcoming words are grey
-      const ce=idx+1<n?sc.capT[idx+1]:b, ws=sc.capWords[idx], L=ws.map(w=>w.w.length+2), tot=L.reduce((x,y)=>x+y,0);
-      let acc=cs,wi=-1;for(let i=0;i<ws.length;i++){if(lt>=acc)wi=i;acc+=(ce-cs)*L[i]/tot}
+      const ws=sc.capWords[idx]; let wi=-1;
+      if(sc.wordT&&sc.wordT[idx]){const ts=sc.wordT[idx];for(let i=0;i<ts.length;i++)if(lt>=ts[i])wi=i;}
+      else{const ce=idx+1<n?sc.capT[idx+1]:b, L=ws.map(w=>w.w.length+2), tot=L.reduce((x,y)=>x+y,0);let acc=cs;for(let i=0;i<ws.length;i++){if(lt>=acc)wi=i;acc+=(ce-cs)*L[i]/tot}}
       const key=idx+':'+wi; if(sc.cap.dataset.k!==key){sc.cap.dataset.k=key;
         sc.cap.innerHTML=ws.map((w,i)=>'<span class="kw '+(i===wi||(w.h&&i<wi)?'now':i>wi?'fut':'')+'">'+esc(w.w)+'</span>').join('')}
-      op(sc.cap,lt<sc.capT[0]?0:1);tf(sc.cap,'none');return}
+      op(sc.cap,lt<sc.capT[0]-.05?0:1);tf(sc.cap,'none');return}
     if(sc.cap.dataset.i!=idx){sc.cap.innerHTML=sc.capChunks[idx];sc.cap.dataset.i=idx}
     const p=pop(lt,cs,.18);tf(sc.cap,`scale(${.85+.15*p})`);op(sc.cap,lt<sc.capT[0]?0:clamp(p*3))}
   else sc.cap.style.display='none';

@@ -131,9 +131,27 @@ def hindi_clean(line: str) -> str:
     return re.sub(r"(?<=\d)-(?=\d)", " से ", line)
 
 
-async def _tts_save(text: str, voice: str, rate: str, pitch: str, out_path: Path) -> None:
+async def _tts_save(text: str, voice: str, rate: str, pitch: str, out_path: Path) -> list[float]:
     comm = edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch=pitch)
-    await comm.save(str(out_path))
+    word_times: list[float] = []
+    with open(out_path, "wb") as fp:
+        async for chunk in comm.stream():
+            ctype = chunk.get("type")
+            if ctype == "audio":
+                fp.write(chunk["data"])
+            elif ctype == "WordBoundary":
+                word_times.append(round(chunk["offset"] / 10_000_000.0, 3))
+    return word_times
+
+
+HI_TONES = {
+    "excited": {"rate": "+20%", "pitch": "+12Hz"},
+    "urgent": {"rate": "+20%", "pitch": "+12Hz"},
+    "curious": {"rate": "+17%", "pitch": "+8Hz"},
+    "friendly": {"rate": "+17%", "pitch": "+9Hz"},
+    "serious": {"rate": "+14%", "pitch": "+4Hz"},
+    "calm": {"rate": "+15%", "pitch": "+6Hz"},
+}
 
 
 def make_voices(spec: dict, out_dir: Path) -> list[dict]:
@@ -155,15 +173,22 @@ def make_voices(spec: dict, out_dir: Path) -> list[dict]:
         if line:
             vis = sc.get("visual")
             vis_type = vis.get("type") if isinstance(vis, dict) else str(vis or "")
-            default = "friendly" if vis_type in ("outro", "question", "follow") else MOOD_TONE.get(spec.get("mood", "neutral"), "calm")
-            tone = TONES.get(sc.get("tone") or default, TONES["calm"])
-            rate = "+15%" if (hindi and spec.get("style") == "story") else "+12%" if hindi else tone["rate"]
+            default = "friendly" if vis_type in ("outro", "question", "follow") else ("excited" if hindi else MOOD_TONE.get(spec.get("mood", "neutral"), "calm"))
+            tone_key = sc.get("tone") or default
+            if hindi:
+                ht = HI_TONES.get(tone_key, HI_TONES["excited"])
+                rate, pitch = ht["rate"], ht["pitch"]
+            else:
+                tone = TONES.get(tone_key, TONES["calm"])
+                rate, pitch = tone["rate"], tone["pitch"]
             text = hindi_clean(line) if hindi else speakable(line)
             f = out_dir / f"voice-{i + 1}.mp3"
-            asyncio.run(_tts_save(text, voice, rate, tone["pitch"], f))
+            word_times = asyncio.run(_tts_save(text, voice, rate, pitch, f))
             secs = audio_seconds(f)
             sc["voice_at"], sc["voice_dur"] = 0.25, round(secs, 2)
-            tail = 0.25 if spec.get("style") in ("viral", "story") else 0.45
+            if word_times:
+                sc["word_times"] = word_times
+            tail = 0.22 if spec.get("style") in ("viral", "story") else 0.35
             sc["duration"] = round(max(sc.get("min_duration", 2.8), 0.25 + secs + tail), 2)
             clips.append({"file": str(f), "start": round(t + 0.25, 3)})
         t += sc.get("duration", 3.6)
@@ -253,7 +278,7 @@ def render_video(page_path: Path, mp4_path: Path, cover_path: Path, cover_t: flo
         inputs += ["-i", c["file"]]
         delay_ms = int(round(c["start"] * 1000))
         lbl = f"v{idx}"
-        filters.append(f"[{idx}:a]adelay={delay_ms}|{delay_ms},volume=1.0[{lbl}]")
+        filters.append(f"[{idx}:a]adelay={delay_ms}|{delay_ms},volume=1.65[{lbl}]")
         audio_labels.append(f"[{lbl}]")
         idx += 1
 
@@ -270,7 +295,7 @@ def render_video(page_path: Path, mp4_path: Path, cover_path: Path, cover_t: flo
 
     if audio_labels:
         mix_in = "".join(audio_labels)
-        filters.append(f"{mix_in}amix=inputs={len(audio_labels)}:duration=longest:dropout_transition=0,atrim=duration={total:.2f}[aout]")
+        filters.append(f"{mix_in}amix=inputs={len(audio_labels)}:duration=longest:dropout_transition=0:normalize=0,atrim=duration={total:.2f}[aout]")
         cmd = [
             "ffmpeg", "-y", *inputs, "-filter_complex", ";".join(filters),
             "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",

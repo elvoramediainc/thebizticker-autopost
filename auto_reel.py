@@ -119,10 +119,11 @@ def call_gemini(prompt: str) -> dict:
 
 
 def _common_reel_rules() -> str:
-    return """LANGUAGE & VOICE RULES (STRICT):
+    return """LANGUAGE, ENERGY & VOICE RULES (STRICT):
 - "lang": "hi"
-- Every scene's "voice" MUST be natural conversational Devanagari Hindi (write numbers as digits, e.g. 500, 75000).
-- Every scene's "caption" (on-screen karaoke subtitles) MUST be Romanised Hinglish (2 short chunks, <=36 chars each, wrap *key words* in stars).
+- Every scene's "voice" MUST be HIGH-ENERGY, EXPRESSIVE, PUNCHY conversational Devanagari Hindi (like an excited top Indian finance creator—use exclamation marks '!' and questions '?', short energetic phrases, NEVER flat newsreader Hindi; write numbers as digits, e.g. 500, 75000).
+- Use "tone": "excited" or "urgent" on hooks and big numbers so the delivery is loud and energetic!
+- Every scene's "caption" (on-screen karaoke subtitles) MUST be an EXACT WORD-FOR-WORD Romanised Hinglish transcription of "voice" (every spoken word in the same order, split into 2-4 short chunks of 4-6 words each, wrap *key words* in stars—NEVER shorten or summarize the spoken sentence, so subtitles stay 100% in sync with the audio!).
 - Instagram "caption" MUST be Romanised Hinglish:
   1. Hook line (<=90 chars, 1 emoji)
   2. 2-4 crisp Hinglish lines with searchable facts/numbers (no buy/sell advice)
@@ -165,9 +166,9 @@ Return JSON with:
 - "caption": Hinglish caption
 - "scenes": 5-6 scenes (35-50s total). Each scene has: "kicker", "headline" (<=7 words, *stars* for highlight), "tone" (excited/serious/urgent/calm/friendly), "min_duration": 3.5, "voice" (Devanagari Hindi), "caption" (2 Roman Hinglish chunks), optional "image_query", and "visual" (JSON object, NEVER string), choosing from:
   - {{"type":"photo","stat":"78,500","note":"Sensex opening cue","bullets":["Key driver 1","Key driver 2"]}}
-  - {{"type":"counter","value":"₹1,200 Cr","label":"FII / DII flow","sub":"short note"}}
-  - {{"type":"bars","items":[{{"label":"A","value":100,"text":"100"}},{{"label":"B","value":40,"text":"40"}}]}}
-  - {{"type":"list","items":["Point 1","Point 2","Point 3"]}}
+  - {{"type":"counter","to":26000,"prefix":"","suffix":"","label":"Nifty 50 level"}}
+  - {{"type":"bars","items":[{{"label":"A","value":100,"prefix":"₹","suffix":" Cr"}},{{"label":"B","value":40,"prefix":"₹","suffix":" Cr"}}]}}
+  - {{"type":"list","items":[{{"icon":"📈","text":"Point 1"}},{{"icon":"💡","text":"Point 2"}},{{"icon":"🔥","text":"Point 3"}}]}}
   - {{"type":"outro","cta":"Save, Share & Follow @thebizticker"}} (final scene)
 """
 
@@ -195,7 +196,12 @@ Return JSON with:
 - "sector": sector key
 - "share_to_feed": true
 - "caption": Hinglish caption
-- "scenes": 5-6 scenes (35-50s total). Each scene has: "kicker", "headline" (<=7 words, *stars*), "tone", "min_duration": 3.5, "voice" (Devanagari Hindi), "caption" (2 Roman Hinglish chunks), optional "image_query", and "visual" (JSON object, NEVER string) using photo, counter, bars, list, or outro (final scene).
+- "scenes": 5-6 scenes (35-50s total). Prefer "photo" (with "image_query"), "counter", and "bars" over plain "list" so every scene has strong graphics! Each scene has: "kicker", "headline" (<=7 words, *stars*), "tone" ("excited" or "urgent"), "min_duration": 3.5, "voice" (high-energy Devanagari Hindi), "caption" (exact word-for-word Roman Hinglish chunks), optional "image_query", and "visual" (JSON object, NEVER string), choosing from:
+  - {{"type":"photo","stat":"₹500 Cr","note":"Short Hinglish note","bullets":["Point 1","Point 2"]}}
+  - {{"type":"counter","to":500,"prefix":"₹","suffix":" Cr","label":"Key metric"}}
+  - {{"type":"bars","items":[{{"label":"A","value":100,"prefix":"₹","suffix":" Cr"}},{{"label":"B","value":40,"prefix":"₹","suffix":" Cr"}}]}}
+  - {{"type":"list","items":[{{"icon":"📈","text":"Point 1"}},{{"icon":"💡","text":"Point 2"}},{{"icon":"🔥","text":"Point 3"}}]}}
+  - {{"type":"outro","cta":"Save, Share & Follow @thebizticker"}} (final scene)
 """
 
 
@@ -224,9 +230,10 @@ Return JSON with:
   Scene 1 MUST hook viewers and ask them to save & share.
   Each scene has:
   - "bg": color
-  - "voice": Devanagari Hindi, 1-2 short punchy sentences (write numbers as digits like 300, 750)
-  - "caption": array of 2 Roman Hinglish chunks (<=38 chars each, *starred* key words)
-  - optional "image_query": 2-4 English words for a real editorial photo on 2-3 scenes (paired with "visual": {{"type": "photo", "big": "...", "sub": "..."}})
+  - "tone": "excited" or "urgent"
+  - "voice": HIGH-ENERGY, EXPRESSIVE, PUNCHY Devanagari Hindi with '!' and '?' (1-2 short sentences, write numbers as digits like 300, 750)
+  - "caption": array of 2-4 Roman Hinglish chunks (4-6 words each, *starred* key words) that is an EXACT WORD-FOR-WORD transcription of "voice"—NEVER shorten or summarize!
+  - optional "image_query": 2-4 English words for a real editorial photo on 3-4 scenes (paired with "visual": {{"type": "photo", "big": "...", "sub": "..."}})
   - "visual": JSON object using viral_engine.html types (title, save, number, gauge, hbars, bars, stack, chips, flow, site, check, photo, comment, follow).
   - Scene 1: title (big, size 230, color "yel", sub, card "yel", icon, badge, badge_red)
   - Scene 2: save (sub, tiko: true)
@@ -258,7 +265,12 @@ Return JSON with:
 - "sector": "ipo"
 - "share_to_feed": true
 - "caption": Hinglish caption
-- "scenes": 5-6 scenes (35-50s total) with "kicker", "headline", "tone", "min_duration": 3.5, "voice" (Devanagari Hindi), "caption" (2 Roman Hinglish chunks), optional "image_query", and "visual" (photo, counter, bars, list, outro).
+- "scenes": 5-6 scenes (35-50s total). Prefer "photo" (with "image_query"), "counter", and "bars" over plain "list" so every scene has strong graphics! Each scene has: "kicker", "headline" (<=7 words, *stars*), "tone" ("excited" or "urgent"), "min_duration": 3.5, "voice" (high-energy Devanagari Hindi), "caption" (exact word-for-word Roman Hinglish chunks), optional "image_query", and "visual" (JSON object, NEVER string) using:
+  - {{"type":"photo","stat":"₹500 Cr","note":"Short Hinglish note","bullets":["Point 1","Point 2"]}}
+  - {{"type":"counter","to":500,"prefix":"₹","suffix":" Cr","label":"Issue size / Funding"}}
+  - {{"type":"bars","items":[{{"label":"A","value":100,"prefix":"₹","suffix":" Cr"}},{{"label":"B","value":40,"prefix":"₹","suffix":" Cr"}}]}}
+  - {{"type":"list","items":[{{"icon":"🚀","text":"Point 1"}},{{"icon":"💰","text":"Point 2"}},{{"icon":"📊","text":"Point 3"}}]}}
+  - {{"type":"outro","cta":"Save, Share & Follow @thebizticker"}} (final scene)
 """
 
 
@@ -290,11 +302,11 @@ Return JSON with:
 - "share_to_feed": true
 - "caption": Hinglish caption
 - "scenes": 6 or 7 scenes (45-58s total). First and last scenes MUST have "bg": "black".
-  Each scene has: "bg" (black/paper/blue), "kicker", "headline" (<=7 words, *stars* for highlight), "source", "tone" (curious/calm/serious/friendly), "min_duration": 5.0, "voice" (Devanagari Hindi), "caption" (2-3 Roman Hinglish chunks <=32 chars each), optional "image_query", and "visual" MUST be a JSON object (NEVER a string), one of:
+  Each scene has: "bg" (black/paper/blue), "kicker", "headline" (<=7 words, *stars* for highlight), "source", "tone" ("excited"/"curious"/"urgent"), "min_duration": 5.0, "voice" (high-energy Devanagari Hindi), "caption" (exact word-for-word Roman Hinglish chunks, 4-6 words each), optional "image_query", and "visual" MUST be a JSON object (NEVER a string), one of:
   - {{"type":"photo","stat":"₹100 Cr","note":"Hinglish note","bullets":["Point 1","Point 2"]}}
   - {{"type":"versus","left":{{"name":"A","label":"Metric","value":"₹100 Cr","color":"yel"}},"right":{{"name":"B","label":"Metric","value":"₹50 Cr","color":"dark"}}}}
   - {{"type":"formula","parts":["Price","Shares","Value"],"ops":["×","="],"result":"₹100 Cr","result_label":"Market value","note":"optional note"}}
-  - {{"type":"bars","items":[{{"label":"A","value":100,"text":"₹100 Cr"}},{{"label":"B","value":20,"text":"₹20 Cr"}}]}}
+  - {{"type":"bars","items":[{{"label":"A","value":100,"prefix":"₹","suffix":" Cr"}},{{"label":"B","value":20,"prefix":"₹","suffix":" Cr"}}]}}
   - {{"type":"strike","not":"Wrong idea","but":"Real reason","highlight":1,"reveal_at":2.2}}
   - {{"type":"question","text":"Open *Hinglish question* here?","recap":["Point 1","Point 2"],"disclaimer":"Not investment advice."}} (final scene)
 """
@@ -321,11 +333,11 @@ STRICT STRUCTURE (EXACTLY 3 SCENES, TOTAL DURATION MUST BE ~18-20 SECONDS):
 - Scene 2 (~10s): The core {'breaking news' if is_breaking else 'IPO gyan'} with a real internet photo ("image_query") + 2 crisp bullets in the SAME frame
 - Scene 3 (~5s): Strong CTA ("Save, Share aur @thebizticker ko Follow karo!")
 
-LANGUAGE & VOICE (STRICT):
+LANGUAGE, ENERGY & VOICE (STRICT):
 - "lang": "hi"
 - "voice": "swara"
-- "voice" in each scene: SHORT Devanagari Hindi (1 sentence for Scene 1 & 3, 2 short sentences for Scene 2 so total audio is 17-20 seconds!)
-- "caption" in each scene: 2 short Romanised Hinglish karaoke chunks (<=32 chars each, *starred* key words)
+- "voice" in each scene: HIGH-ENERGY, EXPRESSIVE, SHORT Devanagari Hindi with '!' and '?' (1 punchy sentence for Scene 1 & 3, 2 short sentences for Scene 2 so total audio is 17-20 seconds!)
+- "caption" in each scene: EXACT WORD-FOR-WORD Romanised Hinglish transcription of "voice" split into 2-3 short chunks of 4-6 words each (*starred* key words)—NEVER shorten or summarize!
 
 Return JSON with:
 - "skip": false

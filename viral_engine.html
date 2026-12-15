@@ -186,13 +186,24 @@ window.render=function(t){
      case 'type':{const n=Math.floor(clamp((lt-f.at)/.08,0,f.text.length));e.textContent=f.text.slice(0,n);break}
     }});
   if(sc.stamp){const q=prog(lt,sc.stampAt,sc.stampAt+.2);sc.stamp.style.transform=`translate(-50%,-50%) rotate(-8deg) scale(${2.4-1.4*eOut(q)})`;sc.stamp.style.opacity=q>0?1:0}
-  // karaoke captions spread over the voice line
+  // karaoke captions synced to real TTS word_times when available
   const ws=sc.capWords,n=ws.length;if(!n){capEl.parentNode.style.display='none';return}capEl.parentNode.style.display='flex';
   const a=s.voice_at??.25,b=s.voice_dur?a+s.voice_dur:d-.3;
-  if(!sc.capT){const L=ws.map(c=>c.reduce((x,w)=>x+w.w.length+2,0)),tot=L.reduce((x,y)=>x+y,0);let acc=a;sc.capT=L.map(l=>{const st=acc;acc+=(b-a)*l/tot;return st})}
+  if(!sc.capT){
+    const wt=Array.isArray(s.word_times)?s.word_times:[];
+    const flat=ws.flat();
+    if(wt.length&&flat.length){
+      const allT=flat.map((_,k)=>{const wi=Math.min(wt.length-1,Math.floor(k*wt.length/flat.length));return a+wt[wi]});
+      let off=0; sc.capT=[]; sc.wordT=[];
+      ws.forEach(cw=>{sc.capT.push(allT[off]??a);sc.wordT.push(cw.map((_,j)=>allT[off+j]??a));off+=cw.length});
+    } else {
+      const L=ws.map(c=>c.reduce((x,w)=>x+w.w.length+2,0)),tot=L.reduce((x,y)=>x+y,0);let acc=a;sc.capT=L.map(l=>{const st=acc;acc+=(b-a)*l/tot;return st});
+    }
+  }
   let idx=0;for(let i=0;i<n;i++)if(lt>=sc.capT[i])idx=i;
-  const cs=sc.capT[idx],ce=idx+1<n?sc.capT[idx+1]:b,w=ws[idx],L=w.map(x=>x.w.length+2),tot=L.reduce((x,y)=>x+y,0);
-  let acc=cs,wi=-1;for(let i=0;i<w.length;i++){if(lt>=acc)wi=i;acc+=(ce-cs)*L[i]/tot}
+  const w=ws[idx]; let wi=-1;
+  if(sc.wordT&&sc.wordT[idx]){const ts=sc.wordT[idx];for(let i=0;i<ts.length;i++)if(lt>=ts[i])wi=i;}
+  else{const cs=sc.capT[idx],ce=idx+1<n?sc.capT[idx+1]:b,L=w.map(x=>x.w.length+2),tot=L.reduce((x,y)=>x+y,0);let acc=cs;for(let i=0;i<w.length;i++){if(lt>=acc)wi=i;acc+=(ce-cs)*L[i]/tot}}
   const key=idx+':'+wi;if(capEl.dataset.k!==key){capEl.dataset.k=key;
     capEl.innerHTML=w.map((x,i)=>'<span class="kw '+(i<=wi?(x.h?'hl':'now'):'')+'">'+esc(x.w)+'</span>').join('')}
   capEl.parentNode.style.opacity=lt<sc.capT[0]-.05?0:1;
