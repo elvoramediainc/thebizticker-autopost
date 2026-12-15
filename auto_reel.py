@@ -7,6 +7,7 @@ import datetime as dt
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -90,13 +91,33 @@ def call_gemini(prompt: str) -> dict:
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.25, "responseMimeType": "application/json"},
     }
-    req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), method="POST", headers={"Content-Type": "application/json"})
-    try:
-        with urllib.request.urlopen(req, timeout=90) as r:
-            data = json.loads(r.read().decode("utf-8"))
-    except urllib.error.HTTPError as e:
-        raise RuntimeError(bt_poster.redact(f"Gemini API error ({e.code}): {e.read().decode('utf-8', 'replace')[:300]}"))
-    return json.loads(data["candidates"][0]["content"]["parts"][0]["text"])
+    body_bytes = json.dumps(payload).encode("utf-8")
+    delays = [5, 15, 30, 45]
+    last_err = None
+    for attempt in range(len(delays) + 1):
+        req = urllib.request.Request(url, data=body_bytes, method="POST", headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=90) as r:
+                data = json.loads(r.read().decode("utf-8"))
+            return json.loads(data["candidates"][0]["content"]["parts"][0]["text"])
+        except urllib.error.HTTPError as e:
+            err_body = e.read().decode("utf-8", "replace")[:300]
+            last_err = bt_poster.redact(f"Gemini API error ({e.code}): {err_body}")
+            if e.code in (429, 500, 502, 503, 504) and attempt < len(delays):
+                wait = delays[attempt]
+                print(f"[call_gemini] {last_err} — retrying in {wait}s...", file=sys.stderr)
+                time.sleep(wait)
+                continue
+            raise RuntimeError(last_err)
+        except (urllib.error.URLError, TimeoutError) as e:
+            last_err = bt_poster.redact(f"Gemini connection error: {e}")
+            if attempt < len(delays):
+                wait = delays[attempt]
+                print(f"[call_gemini] {last_err} — retrying in {wait}s...", file=sys.stderr)
+                time.sleep(wait)
+                continue
+            raise RuntimeError(last_err)
+    raise RuntimeError(last_err or "Gemini API failed after retries")
 
 
 def prompt_viral(ctx: dict) -> str:
