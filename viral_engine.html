@@ -15,9 +15,11 @@ html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;backgrou
 #bar{position:absolute;left:120px;right:120px;top:246px;height:10px;border-radius:10px;background:rgba(0,0,0,.85)}
 #bar b{display:block;height:100%;width:0;border-radius:10px;background:var(--org)}
 #chip{position:absolute;left:120px;top:270px;background:var(--navy);color:var(--yel);font-weight:800;font-size:22px;letter-spacing:1.5px;padding:7px 16px;border-radius:8px;white-space:nowrap}
-#foot{position:absolute;left:120px;right:140px;top:1446px;font-size:21px;font-weight:600;color:rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#foot{position:absolute;left:120px;right:140px;top:1512px;font-size:21px;font-weight:600;color:rgba(0,0,0,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 #stage.dark #foot{color:rgba(255,255,255,.7)}
-.scene{position:absolute;left:120px;right:140px;top:330px;height:850px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center}
+.scene{position:absolute;left:120px;right:140px;top:320px;height:840px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center}
+#tiko-narrator{position:absolute;left:50%;top:1296px;width:200px;height:200px;transform:translateX(-50%);border:5px solid var(--ink);border-radius:32px;background:#FFF3DE;box-shadow:8px 8px 0 var(--ink);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;z-index:4}
+#tiko-narrator img{width:92%;height:92%;object-fit:contain}
 .row{display:flex;align-items:center;justify-content:center;gap:30px}
 .card{background:#fff;border:5px solid var(--ink);border-radius:24px;box-shadow:9px 9px 0 var(--ink);padding:22px 34px;font-weight:700;font-size:44px;line-height:1.22;max-width:820px}
 .card b{font-weight:900}
@@ -66,12 +68,12 @@ html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;backgrou
 .tiko{width:300px;height:300px;border:5px solid var(--ink);border-radius:40px;background:#FFF3DE;box-shadow:9px 9px 0 var(--ink);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
 .tiko img{width:92%;height:92%;object-fit:contain}
 .bm{width:150px;height:190px;background:var(--yel);border:6px solid var(--ink);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);position:relative}
-.cap{position:absolute;left:120px;right:140px;top:1258px;display:flex;justify-content:center}
+.cap{position:absolute;left:120px;right:140px;top:1184px;display:flex;justify-content:center}
 .cap>div{background:#fff;border:5px solid var(--ink);border-radius:18px;box-shadow:7px 7px 0 var(--ink);padding:12px 28px;font-weight:800;font-size:44px;line-height:1.2;max-width:820px;text-align:center}
 .kw{color:#A8A8B8;margin:0 6px;display:inline-block}.kw.now{color:var(--violet)}.kw.hl{color:var(--ink);background:var(--yel);border-radius:8px;padding:0 6px}
 </style></head>
 <body><div id="stage"><div id="bg"></div><div id="dots"></div>
-<div id="bar"><b></b></div><div id="chip"></div><div id="scenes"></div><div class="cap"><div id="cap"></div></div><div id="foot"></div></div>
+<div id="bar"><b></b></div><div id="chip"></div><div id="scenes"></div><div class="cap"><div id="cap"></div></div><div id="tiko-narrator"><img id="tiko-nar-img"></div><div id="foot"></div></div>
 <script>
 const SPEC = /*SPEC*/{};
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), prog=(t,a,b)=>clamp((t-a)/(b-a));
@@ -85,7 +87,8 @@ const BG={ // sunburst colours [a,b]; paper / dark are flat with dots
   yellow:['#FFC83D','#FFD45E'],red:['#F2545B','#F46A70'],purple:['#6C5CE7','#7A6BF0'],green:['#2E9E5B','#37AB66'],blue:['#2F6FE4','#4580EC'],orange:['#FF8A1F','#FF9C3D'],
   paper:null,dark:null};
 const ORDER=['yellow','paper','red','dark','paper','purple','paper','green','paper','blue','paper','orange'];
-const stage=document.getElementById('stage'),bgEl=document.getElementById('bg'),root=document.getElementById('scenes'),capEl=document.getElementById('cap');
+const stage=document.getElementById('stage'),bgEl=document.getElementById('bg'),root=document.getElementById('scenes'),capEl=document.getElementById('cap'),tikoNar=document.getElementById('tiko-narrator');
+if(SPEC.tiko){document.getElementById('tiko-nar-img').src=SPEC.tiko}else{tikoNar.style.display='none'}
 document.getElementById('chip').textContent=(SPEC.chip||('THE BIZ TICKER  •  '+(SPEC.series||'PAISA SMART')+'  •  DAY '+(SPEC.day||1))).toUpperCase();
 const scenes=[];let T=0;
 
@@ -99,8 +102,8 @@ const BUILD={
    add(sc,big(v.big,v.size||230,v.color||''),.1,'slam');
    if(v.sub)add(sc,H('div','card'+(v.card?' '+v.card:''),mk(v.sub)),.55);
    if(v.icon)add(sc,H('div','tile',esc(v.icon)),.8)},
- day(sc,v){ add(sc,big('DAY',150,'yel'),.05,'pop');add(sc,big(String(v.day||SPEC.day||1),300),.2,'slam');
-   const d=add(sc,H('div','dots'),.5,'none');const n=v.of||30;for(let i=0;i<n;i++)sub(sc,d,H('i',i<(v.day||SPEC.day||1)?'on':''),.5+i*.025,'pop');
+ day(sc,v){ const dy=v.day||SPEC.day||1; add(sc,big('DAY',150,'yel'),.05,'pop');add(sc,big(String(dy),300),.2,'slam');
+   const d=add(sc,H('div','dots'),.5,'none');const n=v.of||30, lit=((dy-1)%n)+1;for(let i=0;i<n;i++)sub(sc,d,H('i',i<lit?'on':''),.5+i*.025,'pop');
    if(v.sub)add(sc,H('div','card yel',mk(v.sub)),1.1)},
  save(sc,v){ const r=add(sc,H('div','row'),.05,'none');sub(sc,r,H('div','bm'),.05,'drop');
    sub(sc,r,H('div','','<div class="big ink" style="font-size:150px;text-align:left">SAVE</div><div style="font-size:64px;font-weight:900;color:var(--red);text-align:left">kar lo!</div>'),.2);
@@ -142,6 +145,9 @@ const BUILD={
  follow(sc,v){ add(sc,H('div','follow',esc(v.button||'Follow')),.1,'slam');
    if(SPEC.tiko_outro)add(sc,H('div','tiko','<img src="'+SPEC.tiko_outro+'">'),.5,'up');
    if(v.sub)add(sc,H('div','card',mk(v.sub)),.9)},
+ tiko_intro(sc,v){ if(v.badge)add(sc,H('div','badge',esc(v.badge||'THE BIZ TICKER')),.05);
+   if(SPEC.tiko_outro||SPEC.tiko)add(sc,H('div','tiko','<img src="'+(SPEC.tiko_outro||SPEC.tiko)+'">','width:340px;height:340px'),.15,'up');
+   if(v.sub)add(sc,H('div','card yel',mk(v.sub)),.45)},
  next(sc,v){ add(sc,H('div','badge',esc(v.badge||'NEXT VIDEO')),.05);const r=add(sc,H('div','row'),.25,'none');
    sub(sc,r,H('div','tile',esc(v.icon||'🤔')),.25);sub(sc,r,H('div','big yel','?','font-size:200px'),.45,'slam');
    if(v.sub)add(sc,H('div','card',mk(v.sub)),.75)},
@@ -167,8 +173,10 @@ window.render=function(t){
   let cur=scenes.length-1;for(let i=0;i<scenes.length;i++){if(t<scenes[i].start+scenes[i].dur){cur=i;break}}
   const sc=scenes[cur],lt=t-sc.start,d=sc.dur,s=sc.s;
   if(stage.dataset.cur!=cur){stage.dataset.cur=cur;scenes.forEach((x,i)=>x.box.style.display=i===cur?'flex':'none');setBg(sc.bg);
+    const vt=s.visual?.type; if(SPEC.tiko)tikoNar.style.display=(vt==='tiko_intro'||vt==='follow'||(vt==='save'&&s.visual?.tiko))?'none':'flex';
     if(!sc.fit){sc.box.querySelectorAll('.big,.pill,.card').forEach(e=>{let fs=parseFloat(getComputedStyle(e).fontSize);while(e.offsetWidth>800&&fs>40){fs-=4;e.style.fontSize=fs+'px'}});sc.fit=1}
     document.getElementById('foot').textContent=(s.source||SPEC.source_line||'')+'  •  Education only  •  Not financial advice'}
+  if(tikoNar.style.display!=='none'){tikoNar.style.transform=`translateX(-50%) translateY(${Math.sin(t*4)*5}px)`}
   bgEl.style.transform=`rotate(${t*4}deg)`;
   document.querySelector('#bar b').style.width=(100*clamp(t/T))+'%';
   const pin=eOut(prog(lt,0,.18));sc.box.style.transform=`scale(${.94+.06*pin})`;

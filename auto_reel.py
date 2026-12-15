@@ -45,7 +45,7 @@ def history_context() -> dict:
             continue
         title = entry.get("title") or ""
         ts = parse_iso(entry.get("at", ""))
-        if title.startswith("Viral:"):
+        if title.startswith("Viral:") or title.startswith("Paisa Smart:"):
             viral_count += 1
         if not ts:
             continue
@@ -207,11 +207,22 @@ Return JSON with:
 
 
 def prompt_viral(ctx: dict) -> str:
-    return f"""Create a 5:00 PM "Paisa Smart" Viral Hinglish Checklist Reel spec for @thebizticker (Day {ctx['viral_day']}).
-Past concepts (DO NOT repeat): {json.dumps(ctx['past_virals'])}
+    plan_path = bt_poster.REPO_ROOT / "data" / "financially_smart_100.json"
+    plan = json.loads(plan_path.read_text()) if plan_path.exists() else []
+    day_num = ctx["viral_day"]
+    ep = plan[(day_num - 1) % len(plan)] if plan else {"day": day_num, "pillar": "Personal Finance", "title": "Smart Money Checklist", "hook": "Ye 5 money rules har Indian youth ko pata hone chahiye!", "keyword": "SMART", "sources": "RBI / SEBI"}
+    nxt = plan[day_num % len(plan)] if plan else {"day": day_num + 1, "title": "Next Money Tip", "hook": "Agle video mein ek aur smart money hack!"}
+    return f"""Create Day {day_num} of our 100-Day "Paisa Smart" Viral Hinglish Series Reel for @thebizticker (5:00 PM IST).
+TODAY'S ASSIGNED EPISODE (DAY {day_num} OF 100):
+- Pillar: {ep['pillar']}
+- Title: {ep['title']}
+- Hook idea: {ep['hook']}
+- Comment keyword: {ep['keyword']}
+- Sources: {ep['sources']}
+TOMORROW'S EPISODE (FOR THE FINAL 'next' CLIFFHANGER SCENE):
+- Day {day_num + 1}: {nxt['title']} — "{nxt['hook']}"
 
-Pick one high-search-intent Indian personal-finance/credit/investing/tax/scam-safety checklist topic people actively search for (e.g. CIBIL score rules, credit card traps, UPI scam signs, SIP vs lump sum, emergency fund rule, old vs new tax regime, term vs ULIP, IPO allotment checks, Section 80C/80D limits).
-Use ONLY accurate official RBI/SEBI/NPCI/Income Tax/credit-bureau facts. No investment advice.
+Use ONLY accurate official Indian rules/numbers ({ep['sources']}). No investment advice.
 
 Return JSON with:
 - "skip": false
@@ -219,27 +230,30 @@ Return JSON with:
 - "lang": "hi"
 - "voice": "male"
 - "series": "PAISA SMART"
-- "day": {ctx['viral_day']}
-- "concept": short concept name
-- "topic": "PAISA SMART · DAY {ctx['viral_day']}"
-- "story_title": "Viral: <short title> ({now_ist().strftime('%d %b %Y')})"
-- "story_link": "https://thebizticker.local/viral/{now_ist().strftime('%Y-%m-%d')}"
-- "source_line": "Sources: RBI / SEBI / Official guidelines"
+- "day": {day_num}
+- "concept": "{ep['title']}"
+- "topic": "PAISA SMART · DAY {day_num}"
+- "story_title": "Paisa Smart: Day {day_num} — {ep['title']}"
+- "story_link": "https://thebizticker.local/paisa-smart/day-{day_num}"
+- "source_line": "Sources: {ep['sources']}"
 - "mood": "neutral"
-- "caption": Hinglish caption (Hook + 👇, 01-05 checklist, Save/Share/Comment CTA, "Paisa Smart • Day {ctx['viral_day']} | Education only, not financial advice.", 6-8 hashtags including #PaisaSmart #TheBizTicker #FinanceInHindi)
-- "scenes": 11-13 scenes (50-80s total). Never repeat the same "bg" twice in a row (choose from yellow, red, purple, green, blue, orange, paper, dark).
-  Scene 1 MUST hook viewers and ask them to save & share.
+- "caption": Hinglish caption (Hook + 👇, 01-05 checklist, "Comment {ep['keyword']} & Share with a friend!", "Paisa Smart • Day {day_num}/100 | Education only, not financial advice.", 6-8 hashtags including #PaisaSmart #Day{day_num} #TheBizTicker #FinanceInHindi)
+- "scenes": 12-14 scenes (60-74s total). Never repeat the same "bg" twice in a row (choose from yellow, red, dark, paper, purple, green, blue, orange).
   Each scene has:
   - "bg": color
   - "tone": "excited" or "urgent"
-  - "voice": HIGH-ENERGY, EXPRESSIVE, PUNCHY Devanagari Hindi with '!' and '?' (1-2 short sentences, write numbers as digits like 300, 750)
+  - "voice": HIGH-ENERGY, EXPRESSIVE, PUNCHY Devanagari Hindi with '!' and '?' (1-2 short sentences; write numbers as digits like 300, 750; NEVER put '@' in "voice", say "The Biz Ticker")
   - "caption": array of 2-4 Roman Hinglish chunks (4-6 words each, *starred* key words) that is an EXACT WORD-FOR-WORD transcription of "voice"—NEVER shorten or summarize!
-  - optional "image_query": 2-4 English words for a real editorial photo on 3-4 scenes (paired with "visual": {{"type": "photo", "big": "...", "sub": "..."}})
-  - "visual": JSON object using viral_engine.html types (title, save, number, gauge, hbars, bars, stack, chips, flow, site, check, photo, comment, follow).
-  - Scene 1: title (big, size 230, color "yel", sub, card "yel", icon, badge, badge_red)
-  - Scene 2: save (sub, tiko: true)
-  - Second-last: comment (word, list {{title, items}})
-  - Last: follow (button "Following", sub)
+  - "visual": JSON object using viral_engine.html animated graphic types ONLY (title, day, tiko_intro, save, number, gauge, hbars, bars, stack, chips, flow, site, check, comment, follow, next) — crisp bold vector graphics & animated charts matching the viral reference style!
+  REQUIRED SCENE FLOW (EXACTLY THIS ORDER):
+  - Scene 1: "title" (big, size 220, color "yel", sub, card "yel", badge "DAY {day_num}") — urgent question hook!
+  - Scene 2: "day" ({{"type":"day","day":{day_num},"of":30,"sub":"Day {day_num} of making India's *youth* financially SMART"}})
+  - Scene 3: "tiko_intro" ({{"type":"tiko_intro","badge":"THE BIZ TICKER","sub":"Hi! I am *Tiko* & you're watching The Biz Ticker"}}) with "voice": "Hi! I am Tiko and you are watching The Biz Ticker!"
+  - Scene 4: "save" ({{"type":"save","sub":"Ye reel save kar lo, kaam aayegi!","tiko":false}}) — tied to a future need!
+  - Scenes 5 to 10/11: 5-point animated checklist (mix number, flow, hbars, bars, gauge, chips, stack, site, check — real Indian rules/numbers, fast cuts, zero fluff!)
+  - Third-last: "comment" ({{"type":"comment","word":"{ep['keyword']}","list":{{"title":"5-POINT CHECKLIST","items":["...","...","...","...","..."]}}}})
+  - Second-last: "follow" ({{"type":"follow","button":"Following","sub":"Roz ek naya *money rule* seekho!"}})
+  - Last: "next" ({{"type":"next","badge":"DAY {day_num + 1} TOMORROW","icon":"🔥","sub":"{nxt['hook']}"}}) — strong cliffhanger teasing tomorrow's Day {day_num + 1}!
 """
 
 
