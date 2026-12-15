@@ -207,31 +207,34 @@ def _gemini_tts_save(text: str, voice_name: str, tone_key: str, out_path: Path) 
                 return
             except urllib.error.HTTPError as e:
                 last_err = b.redact(f"{model} HTTP {e.code}")
-                if e.code == 429 and attempt == 0:
-                    print(f"[gemini_tts] {last_err} (rate limit) — waiting 15s...", file=sys.stderr, flush=True)
-                    time.sleep(15)
-                    continue
-                if e.code in (404, 429, 500, 502, 503, 504):
+                if e.code == 429:
+                    if attempt == 0 and model == tts_models[0]:
+                        print(f"[gemini_tts] {last_err} (rate limit) — waiting 6s...", file=sys.stderr, flush=True)
+                        time.sleep(6)
+                        continue
+                    print(f"[gemini_tts] {last_err} — skipping...", file=sys.stderr, flush=True)
+                    break
+                if e.code in (404, 500, 502, 503, 504):
                     print(f"[gemini_tts] {last_err} — trying next TTS model...", file=sys.stderr, flush=True)
                     break
                 raise RuntimeError(f"Gemini TTS failed: {last_err}")
             except (urllib.error.URLError, TimeoutError, KeyError, IndexError) as e:
                 last_err = b.redact(f"{model}: {e}")
                 if attempt == 0:
-                    print(f"[gemini_tts] {last_err} — retrying in 3s...", file=sys.stderr, flush=True)
-                    time.sleep(3)
+                    print(f"[gemini_tts] {last_err} — retrying in 2s...", file=sys.stderr, flush=True)
+                    time.sleep(2)
                     continue
                 break
     raise RuntimeError(f"Gemini TTS failed: {last_err}")
 
 
 HI_TONES = {
-    "excited": {"rate": "+20%", "pitch": "+12Hz"},
-    "urgent": {"rate": "+20%", "pitch": "+12Hz"},
-    "curious": {"rate": "+17%", "pitch": "+8Hz"},
-    "friendly": {"rate": "+17%", "pitch": "+9Hz"},
-    "serious": {"rate": "+14%", "pitch": "+4Hz"},
-    "calm": {"rate": "+15%", "pitch": "+6Hz"},
+    "excited": {"rate": "+10%", "pitch": "+4Hz"},
+    "urgent": {"rate": "+10%", "pitch": "+3Hz"},
+    "curious": {"rate": "+8%", "pitch": "+2Hz"},
+    "friendly": {"rate": "+8%", "pitch": "+3Hz"},
+    "serious": {"rate": "+4%", "pitch": "+0Hz"},
+    "calm": {"rate": "+5%", "pitch": "+1Hz"},
 }
 
 
@@ -244,6 +247,7 @@ def make_voices(spec: dict, out_dir: Path) -> list[dict]:
     edge_voice = (HI_FEMALE_VOICE if is_female else HI_MALE_VOICE) if hindi else EN_VOICE
     gemini_voice = GEMINI_FEMALE_VOICE if is_female else GEMINI_MALE_VOICE
     spec["voice_used"] = f"gemini:{gemini_voice}" if hindi else edge_voice
+    gemini_tts_ok = hindi
     clips, t = [], 0.0
     for i, sc in enumerate(spec["scenes"]):
         line = (sc.get("voice") or "").strip()
@@ -257,12 +261,16 @@ def make_voices(spec: dict, out_dir: Path) -> list[dict]:
             f = out_dir / f"voice-{i + 1}.mp3"
             word_times: list[float] = []
             used_gemini = False
-            if hindi:
+            if gemini_tts_ok:
                 try:
                     _gemini_tts_save(text, gemini_voice, tone_key, f)
                     used_gemini = True
                 except Exception as e:
-                    print(f"[make_voices] Gemini TTS fallback to edge-tts: {e}", file=sys.stderr)
+                    print(f"[make_voices] Gemini TTS fallback to edge-tts: {e}", file=sys.stderr, flush=True)
+                    if "429" in str(e):
+                        gemini_tts_ok = False
+                        spec["voice_used"] = edge_voice
+                        print("[make_voices] Daily Gemini TTS quota hit (429); using edge-tts for remaining scenes.", file=sys.stderr, flush=True)
             if not used_gemini:
                 if hindi:
                     ht = HI_TONES.get(tone_key, HI_TONES["excited"])
