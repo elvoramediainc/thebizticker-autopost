@@ -1,0 +1,87 @@
+name: The Biz Ticker - Video Stories Auto-Post
+
+on:
+  schedule:
+    # 10:00 IST (04:30 UTC) - 20s Breaking News Video Story
+    - cron: "30 4 * * *"
+    # 16:00 IST (10:30 UTC) - 20s IPO Gyan Video Story
+    - cron: "30 10 * * *"
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "Video story slot to run"
+        required: true
+        default: "1000"
+        type: choice
+        options:
+          - "1000"
+          - "1600"
+      dry_run:
+        description: "Dry run (render only, do not post)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  story:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies & ffmpeg
+        run: |
+          pip install -r requirements.txt
+          playwright install chromium
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-inter fonts-noto-core fonts-noto-color-emoji
+
+      - name: Determine slot
+        id: slot
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "id=${{ inputs.slot }}" >> "$GITHUB_OUTPUT"
+          else
+            case "${{ github.event.schedule }}" in
+              "30 4 * * *") echo "id=1000" >> "$GITHUB_OUTPUT" ;;
+              "30 10 * * *") echo "id=1600" >> "$GITHUB_OUTPUT" ;;
+              *) echo "id=1000" >> "$GITHUB_OUTPUT" ;;
+            esac
+          fi
+
+      - name: Configure Git identity
+        run: |
+          git config user.name "thebizticker-bot"
+          git config user.email "bot@thebizticker.local"
+
+      - name: Run auto_reel.py for video story
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_BRANCH: main
+        run: |
+          ARGS="--slot ${{ steps.slot.outputs.id }}"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          python3 auto_reel.py $ARGS
+
+      - name: Commit updated history, specs, and logs
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git add data/ runs/ media/
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update story history & specs [skip ci]"
+            git pull --rebase origin main || true
+            git push origin main
+          fi

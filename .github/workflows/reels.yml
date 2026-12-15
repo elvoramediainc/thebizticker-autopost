@@ -2,23 +2,29 @@ name: The Biz Ticker - Reels Auto-Post
 
 on:
   schedule:
-    # 11:00 IST (05:30 UTC) - Viral Hinglish "Paisa Smart" Reel (script enforces every 2 days)
+    # 09:00 IST (03:30 UTC) - Stock market open (Sensex, Nifty)
+    - cron: "30 3 * * *"
+    # 11:00 IST (05:30 UTC) - Daily News Reel (number-heavy)
     - cron: "30 5 * * *"
-    # 17:00 IST (11:30 UTC) - Daily Explainer Reel
+    # 17:00 IST (11:30 UTC) - Paisa Smart Viral Hinglish Checklist
     - cron: "30 11 * * *"
-    # 19:00 IST (13:30 UTC) - Daily News Reel
+    # 19:00 IST (13:30 UTC) - IPOs, startups & funding
     - cron: "30 13 * * *"
+    # 20:30 IST (15:00 UTC) - Daily Explainer (puzzle hook)
+    - cron: "0 15 * * *"
   workflow_dispatch:
     inputs:
       slot:
         description: "Reel slot to run"
         required: true
-        default: "1700"
+        default: "0900"
         type: choice
         options:
+          - "0900"
           - "1100"
           - "1700"
           - "1900"
+          - "2030"
       dry_run:
         description: "Dry run (render only, do not post)"
         required: false
@@ -54,10 +60,12 @@ jobs:
             echo "id=${{ inputs.slot }}" >> "$GITHUB_OUTPUT"
           else
             case "${{ github.event.schedule }}" in
+              "30 3 * * *") echo "id=0900" >> "$GITHUB_OUTPUT" ;;
               "30 5 * * *") echo "id=1100" >> "$GITHUB_OUTPUT" ;;
               "30 11 * * *") echo "id=1700" >> "$GITHUB_OUTPUT" ;;
               "30 13 * * *") echo "id=1900" >> "$GITHUB_OUTPUT" ;;
-              *) echo "id=1700" >> "$GITHUB_OUTPUT" ;;
+              "0 15 * * *") echo "id=2030" >> "$GITHUB_OUTPUT" ;;
+              *) echo "id=0900" >> "$GITHUB_OUTPUT" ;;
             esac
           fi
 

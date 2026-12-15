@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Autonomous Reel runner for @thebizticker using Gemini API + bt_reel.py."""
+"""Autonomous Reel & Video Story runner for @thebizticker using Gemini API + bt_reel.py."""
 from __future__ import annotations
 
 import argparse
@@ -10,12 +10,14 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from pathlib import Path
 
 import bt_poster
 import bt_reel
 
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+
+ALL_SLOTS = ["0900", "1000", "1100", "1600", "1700", "1900", "2030"]
+STORY_SLOTS = {"1000", "1600"}
 
 
 def now_ist() -> dt.datetime:
@@ -34,7 +36,6 @@ def history_context() -> dict:
     now_utc = dt.datetime.now(dt.timezone.utc)
     today_ist = now_ist().date()
     used_today = []
-    last_viral_at = None
     viral_count = 0
     explainer_today = False
     gap_ok = True
@@ -46,11 +47,9 @@ def history_context() -> dict:
         ts = parse_iso(entry.get("at", ""))
         if title.startswith("Viral:"):
             viral_count += 1
-            if ts:
-                last_viral_at = ts
         if not ts:
             continue
-        if (now_utc - ts).total_seconds() < 3600:
+        if (now_utc - ts).total_seconds() < 2700:
             gap_ok = False
         if ts.astimezone(IST).date() == today_ist:
             if title:
@@ -76,7 +75,6 @@ def history_context() -> dict:
         "gap_ok": gap_ok,
         "used_today": used_today,
         "explainer_today": explainer_today,
-        "viral_due": last_viral_at is None or (now_utc - last_viral_at).total_seconds() >= 40 * 3600,
         "viral_day": viral_count + 1,
         "past_explainers": past_explainers[-30:],
         "past_virals": past_virals[-30:],
@@ -120,17 +118,99 @@ def call_gemini(prompt: str) -> dict:
     raise RuntimeError(last_err or "Gemini API failed after retries")
 
 
+def _common_reel_rules() -> str:
+    return """LANGUAGE & VOICE RULES (STRICT):
+- "lang": "hi"
+- Every scene's "voice" MUST be natural conversational Devanagari Hindi (write numbers as digits, e.g. 500, 75000).
+- Every scene's "caption" (on-screen karaoke subtitles) MUST be Romanised Hinglish (2 short chunks, <=36 chars each, wrap *key words* in stars).
+- Instagram "caption" MUST be Romanised Hinglish:
+  1. Hook line (<=90 chars, 1 emoji)
+  2. 2-4 crisp Hinglish lines with searchable facts/numbers (no buy/sell advice)
+  3. Comment CTA ending with 👇
+  4. "Follow @thebizticker 📊 | Not financial advice."
+  5. "Source: <publisher>"
+  6. 4-6 specific hashtags (e.g. #StockMarketIndia #Nifty50 #ShareMarketHindi #TheBizTicker)
+
+HOOK, SAVE & SHARE RULES (STRICT):
+- Scene 1 MUST start with a strong hook that tells viewers to SAVE and SHARE the reel (e.g. "Is reel ko abhi save aur share kar lo, warna ye zaroori update miss ho jayega!").
+- Deliver high-search-intent facts people actually search for in this slot so they feel compelled to save, share, and comment.
+
+IMAGES + BALANCED SCREEN RULE:
+- Include "image_query" (2-5 English words for a real editorial photo, e.g. "Bombay Stock Exchange Mumbai", "Reserve Bank of India Mumbai", "Indian rupee currency notes", "stock market trading chart") on at least 2-3 scenes.
+- Use "visual": {"type":"photo","stat":"<short number/badge>","note":"<short Hinglish note>","bullets":["Point 1","Point 2"]} so the real photo and text appear balanced in the SAME frame (no separate image-only frames, no AI-looking clutter)."""
+
+
+def prompt_market_open(ctx: dict, news_items: list[dict]) -> str:
+    today = now_ist().strftime("%d %b %Y")
+    return f"""Create a 09:00 AM Stock Market Open Reel spec for @thebizticker.
+Today: {today}
+Already posted today (DO NOT repeat): {json.dumps(ctx['used_today'])}
+Recent India market news: {json.dumps(news_items[:20], ensure_ascii=False)}
+
+Pick the biggest Sensex/Nifty market-open drivers today (levels, FII/DII flows, GIFT Nifty, global cues, key sectors/stocks in focus). Use ONLY confirmed numbers from the news items.
+
+{_common_reel_rules()}
+
+Return JSON with:
+- "skip": false
+- "lang": "hi"
+- "voice": "madhur"
+- "story_title": exact title of chosen main news item (or "Market Open: <short summary> ({today})")
+- "story_link": exact link of chosen main news item
+- "topic": "Market Open · {today}"
+- "source_line": "Source: <publisher>"
+- "mood": "bullish" | "bearish" | "neutral"
+- "sector": "economy"
+- "share_to_feed": true
+- "caption": Hinglish caption
+- "scenes": 5-6 scenes (35-50s total). Each scene has: "kicker", "headline" (<=7 words, *stars* for highlight), "tone" (excited/serious/urgent/calm/friendly), "min_duration": 3.5, "voice" (Devanagari Hindi), "caption" (2 Roman Hinglish chunks), optional "image_query", and "visual" (JSON object, NEVER string), choosing from:
+  - {{"type":"photo","stat":"78,500","note":"Sensex opening cue","bullets":["Key driver 1","Key driver 2"]}}
+  - {{"type":"counter","value":"₹1,200 Cr","label":"FII / DII flow","sub":"short note"}}
+  - {{"type":"bars","items":[{{"label":"A","value":100,"text":"100"}},{{"label":"B","value":40,"text":"40"}}]}}
+  - {{"type":"list","items":["Point 1","Point 2","Point 3"]}}
+  - {{"type":"outro","cta":"Save, Share & Follow @thebizticker"}} (final scene)
+"""
+
+
+def prompt_news_reel(ctx: dict, news_items: list[dict]) -> str:
+    today = now_ist().strftime("%d %b %Y")
+    return f"""Create an 11:00 AM Daily Number-Heavy Business News Reel spec for @thebizticker.
+Today: {today}
+Already posted today (DO NOT repeat): {json.dumps(ctx['used_today'])}
+Recent India news: {json.dumps(news_items[:20], ensure_ascii=False)}
+
+Pick ONE number-heavy India business/corporate/economy story from the last 24h not already posted today. Use ONLY confirmed numbers.
+
+{_common_reel_rules()}
+
+Return JSON with:
+- "skip": false
+- "lang": "hi"
+- "voice": "madhur"
+- "story_title": exact title of chosen news item
+- "story_link": exact link of chosen news item
+- "topic": "Daily News · {today}"
+- "source_line": "Source: <publisher>"
+- "mood": "bullish" | "bearish" | "neutral"
+- "sector": sector key
+- "share_to_feed": true
+- "caption": Hinglish caption
+- "scenes": 5-6 scenes (35-50s total). Each scene has: "kicker", "headline" (<=7 words, *stars*), "tone", "min_duration": 3.5, "voice" (Devanagari Hindi), "caption" (2 Roman Hinglish chunks), optional "image_query", and "visual" (JSON object, NEVER string) using photo, counter, bars, list, or outro (final scene).
+"""
+
+
 def prompt_viral(ctx: dict) -> str:
-    return f"""Create a "Paisa Smart" Viral Hinglish Checklist Reel spec for @thebizticker (Day {ctx['viral_day']}).
+    return f"""Create a 5:00 PM "Paisa Smart" Viral Hinglish Checklist Reel spec for @thebizticker (Day {ctx['viral_day']}).
 Past concepts (DO NOT repeat): {json.dumps(ctx['past_virals'])}
 
-Pick one evergreen Indian personal-finance/credit/investing-basics/scam-safety checklist topic (e.g. CIBIL score rules, credit card traps, UPI scam signs, SIP vs lump sum, emergency fund rule, old vs new tax regime, term vs ULIP, IPO allotment checks).
+Pick one high-search-intent Indian personal-finance/credit/investing/tax/scam-safety checklist topic people actively search for (e.g. CIBIL score rules, credit card traps, UPI scam signs, SIP vs lump sum, emergency fund rule, old vs new tax regime, term vs ULIP, IPO allotment checks, Section 80C/80D limits).
 Use ONLY accurate official RBI/SEBI/NPCI/Income Tax/credit-bureau facts. No investment advice.
 
 Return JSON with:
 - "skip": false
 - "style": "viral"
 - "lang": "hi"
+- "voice": "swara"
 - "series": "PAISA SMART"
 - "day": {ctx['viral_day']}
 - "concept": short concept name
@@ -140,35 +220,66 @@ Return JSON with:
 - "source_line": "Sources: RBI / SEBI / Official guidelines"
 - "mood": "neutral"
 - "caption": Hinglish caption (Hook + 👇, 01-05 checklist, Save/Share/Comment CTA, "Paisa Smart • Day {ctx['viral_day']} | Education only, not financial advice.", 6-8 hashtags including #PaisaSmart #TheBizTicker #FinanceInHindi)
-- "scenes": 11-13 scenes (55-85s total). Never repeat the same "bg" twice in a row (choose from yellow, red, purple, green, blue, orange, paper, dark).
+- "scenes": 11-13 scenes (50-80s total). Never repeat the same "bg" twice in a row (choose from yellow, red, purple, green, blue, orange, paper, dark).
+  Scene 1 MUST hook viewers and ask them to save & share.
   Each scene has:
   - "bg": color
   - "voice": Devanagari Hindi, 1-2 short punchy sentences (write numbers as digits like 300, 750)
-  - "caption": array of 2 Roman Hinglish chunks (<=40 chars each, *starred* key words)
-  - "visual": one of title, save, number, gauge, hbars, bars, stack, chips, flow, site, check, comment, follow
-  Follow viral_engine.html schema:
+  - "caption": array of 2 Roman Hinglish chunks (<=38 chars each, *starred* key words)
+  - optional "image_query": 2-4 English words for a real editorial photo on 2-3 scenes (paired with "visual": {{"type": "photo", "big": "...", "sub": "..."}})
+  - "visual": JSON object using viral_engine.html types (title, save, number, gauge, hbars, bars, stack, chips, flow, site, check, photo, comment, follow).
   - Scene 1: title (big, size 230, color "yel", sub, card "yel", icon, badge, badge_red)
   - Scene 2: save (sub, tiko: true)
-  - Numbered beats: number (n "01", label, sub) followed by proof visual (bars/hbars/gauge/chips/stack)
   - Second-last: comment (word, list {{title, items}})
   - Last: follow (button "Following", sub)
 """
 
 
+def prompt_ipo_startup(ctx: dict, news_items: list[dict]) -> str:
+    today = now_ist().strftime("%d %b %Y")
+    return f"""Create a 07:00 PM IPOs, Startups & Funding Reel spec for @thebizticker.
+Today: {today}
+Already posted today (DO NOT repeat): {json.dumps(ctx['used_today'])}
+Recent India IPO/startup news: {json.dumps(news_items[:20], ensure_ascii=False)}
+
+Pick ONE high-interest Indian IPO, startup funding, or valuation story from the last 24h (include searchable details: issue size / funding amount, price band / valuation, investors, business model). Use ONLY confirmed numbers.
+
+{_common_reel_rules()}
+
+Return JSON with:
+- "skip": false
+- "lang": "hi"
+- "voice": "madhur"
+- "story_title": exact title of chosen news item
+- "story_link": exact link of chosen news item
+- "topic": "IPO & Startups · {today}"
+- "source_line": "Source: <publisher>"
+- "mood": "bullish" | "bearish" | "neutral"
+- "sector": "ipo"
+- "share_to_feed": true
+- "caption": Hinglish caption
+- "scenes": 5-6 scenes (35-50s total) with "kicker", "headline", "tone", "min_duration": 3.5, "voice" (Devanagari Hindi), "caption" (2 Roman Hinglish chunks), optional "image_query", and "visual" (photo, counter, bars, list, outro).
+"""
+
+
 def prompt_explainer(ctx: dict, news_items: list[dict]) -> str:
     today = now_ist().strftime("%d %b %Y")
-    return f"""Create a Daily Explainer Reel spec ("style": "explainer") for @thebizticker.
+    return f"""Create an 08:30 PM Daily Explainer Reel spec ("style": "explainer") for @thebizticker.
 Today: {today}
-Already posted today (DO NOT use these companies/topics): {json.dumps(ctx['used_today'])}
+Already posted today (DO NOT repeat): {json.dumps(ctx['used_today'])}
 Past concepts last 30 days (DO NOT repeat): {json.dumps(ctx['past_explainers'])}
 Recent India news: {json.dumps(news_items[:20], ensure_ascii=False)}
 
-Pick ONE money/business concept (e.g. market value vs profit, offer for sale vs fresh issue, P/E ratio, repo rate & EMI, buyback, stock split, promoter pledging, FII vs DII, EBITDA vs profit) tied to a real story above that passes the puzzle test (a surprising true contradiction).
+Pick ONE searchable money/business concept (e.g. market value vs profit, OFS vs fresh issue, P/E ratio, repo rate & EMI, buyback, stock split, promoter pledging, FII vs DII, EBITDA vs profit) tied to a real story above that passes the puzzle test.
 Use ONLY confirmed numbers from the news items. No buy/sell advice.
+
+{_common_reel_rules()}
 
 Return JSON with:
 - "skip": false
 - "style": "explainer"
+- "lang": "hi"
+- "voice": "madhur"
 - "concept": concept name
 - "story_title": "Explainer: <short title> ({today})"
 - "story_link": exact link of the chosen news item
@@ -177,50 +288,66 @@ Return JSON with:
 - "mood": "bullish" | "bearish" | "neutral"
 - "sector": sector key
 - "share_to_feed": true
-- "caption": Puzzle hook (<=90 chars, 1 emoji), 2-3 lines explaining the concept, open question 👇, "Follow @thebizticker for money explained simply 📊", "Not financial advice.", "Source: <name>", 3-5 hashtags including #Explained
+- "caption": Hinglish caption
 - "scenes": 6 or 7 scenes (45-58s total). First and last scenes MUST have "bg": "black".
-  Each scene has: "bg" (black/paper/blue), "kicker", "headline" (<=7 words, *stars* for highlight), "source", "tone" (curious/calm/serious/friendly), "min_duration": 5.0, "voice" (2 short plain-English sentences, no commas in numbers), "caption" (2-3 chunks <=32 chars each), and "visual" MUST be a JSON object (NEVER a string), one of:
+  Each scene has: "bg" (black/paper/blue), "kicker", "headline" (<=7 words, *stars* for highlight), "source", "tone" (curious/calm/serious/friendly), "min_duration": 5.0, "voice" (Devanagari Hindi), "caption" (2-3 Roman Hinglish chunks <=32 chars each), optional "image_query", and "visual" MUST be a JSON object (NEVER a string), one of:
+  - {{"type":"photo","stat":"₹100 Cr","note":"Hinglish note","bullets":["Point 1","Point 2"]}}
   - {{"type":"versus","left":{{"name":"A","label":"Metric","value":"₹100 Cr","color":"yel"}},"right":{{"name":"B","label":"Metric","value":"₹50 Cr","color":"dark"}}}}
   - {{"type":"formula","parts":["Price","Shares","Value"],"ops":["×","="],"result":"₹100 Cr","result_label":"Market value","note":"optional note"}}
   - {{"type":"bars","items":[{{"label":"A","value":100,"text":"₹100 Cr"}},{{"label":"B","value":20,"text":"₹20 Cr"}}]}}
   - {{"type":"strike","not":"Wrong idea","but":"Real reason","highlight":1,"reveal_at":2.2}}
-  - {{"type":"grid","icon":"📍","count":10,"label":"10 cities","sub":"short note"}}
-  - {{"type":"question","text":"Open *question* here?","recap":["Point 1","Point 2"],"disclaimer":"Not investment advice."}} (final scene)
+  - {{"type":"question","text":"Open *Hinglish question* here?","recap":["Point 1","Point 2"],"disclaimer":"Not investment advice."}} (final scene)
 """
 
 
-def prompt_news_reel(ctx: dict, news_items: list[dict]) -> str:
+def prompt_video_story(slot: str, ctx: dict, news_items: list[dict]) -> str:
     today = now_ist().strftime("%d %b %Y")
-    return f"""Create a Daily News Reel spec for @thebizticker.
+    date_slug = now_ist().strftime("%Y-%m-%d")
+    is_breaking = slot == "1000"
+    story_link_hint = "exact link of news item" if is_breaking else f"https://thebizticker.local/ipo-gyan/{date_slug}"
+    focus = (
+        "Pick ONE small, punchy breaking India business/market news item from the last few hours."
+        if is_breaking
+        else "Pick ONE crisp, high-value 'IPO Gyan' tip (e.g. GMP trap, OFS vs Fresh Issue, QIB subscription check, lot size / cut-off price, lock-in expiry) that retail investors search for."
+    )
+    return f"""Create a 20-SECOND Instagram Video Story spec ("style": "story") for @thebizticker.
 Today: {today}
-Already posted today (DO NOT use these companies/topics): {json.dumps(ctx['used_today'])}
-Recent India news: {json.dumps(news_items[:20], ensure_ascii=False)}
+Already posted today (DO NOT repeat): {json.dumps(ctx['used_today'])}
+Recent India news: {json.dumps(news_items[:15], ensure_ascii=False)}
 
-Pick ONE number-heavy India business/market story from the last 24h not already posted today.
-Use ONLY confirmed numbers from the news items. No buy/sell advice.
+{focus}
+STRICT STRUCTURE (EXACTLY 3 SCENES, TOTAL DURATION MUST BE ~18-20 SECONDS):
+- Scene 1 (~5s): Hook (stop-scroll Hindi hook + ask to watch till end / save)
+- Scene 2 (~10s): The core {'breaking news' if is_breaking else 'IPO gyan'} with a real internet photo ("image_query") + 2 crisp bullets in the SAME frame
+- Scene 3 (~5s): Strong CTA ("Save, Share aur @thebizticker ko Follow karo!")
+
+LANGUAGE & VOICE (STRICT):
+- "lang": "hi"
+- "voice": "swara"
+- "voice" in each scene: SHORT Devanagari Hindi (1 sentence for Scene 1 & 3, 2 short sentences for Scene 2 so total audio is 17-20 seconds!)
+- "caption" in each scene: 2 short Romanised Hinglish karaoke chunks (<=32 chars each, *starred* key words)
 
 Return JSON with:
 - "skip": false
-- "story_title": exact title of chosen news item
-- "story_link": exact link of chosen news item
-- "topic": "<Category> · {today}"
-- "source_line": "Source: <publisher>"
-- "mood": "bullish" | "bearish" | "neutral"
-- "sector": sector key
-- "share_to_feed": true
-- "caption": Hook-first caption (<=90 chars hook, 2-3 plain lines, comment question 👇, "Follow @thebizticker for market news, explained simply 📊", "Source: <publisher>", 3-5 specific hashtags)
-- "scenes": 5-6 scenes (25-45s total). Each scene has: "kicker", "headline" (<=7 words, *stars* for highlight), "tone" (excited/serious/urgent/calm/friendly), "min_duration": 3.5, "voice" (1-2 short plain-English sentences, no commas in numbers), "caption" (2 short chunks), and "visual" MUST be a JSON object (NEVER a string), one of:
-  - {{"type":"hook","number":"+765","label":"Sensex points"}}
-  - {{"type":"counter","value":"₹500 Cr","label":"Deal size","sub":"short note"}}
-  - {{"type":"bars","items":[{{"label":"A","value":100,"text":"₹100 Cr"}},{{"label":"B","value":40,"text":"₹40 Cr"}}]}}
-  - {{"type":"list","items":["Point 1","Point 2","Point 3"]}}
-  - {{"type":"outro","cta":"Follow @thebizticker"}} (final scene)
+- "style": "story"
+- "lang": "hi"
+- "voice": "swara"
+- "story_title": "{'Breaking Story' if is_breaking else 'IPO Gyan Story'}: <short title> ({today})"
+- "story_link": "{story_link_hint}"
+- "topic": "{'BREAKING NEWS' if is_breaking else 'IPO GYAN'} · {today}"
+- "source_line": "Source: {'<publisher>' if is_breaking else 'SEBI / NSE / BSE'}"
+- "mood": "neutral"
+- "sector": "ipo" if not is_breaking else "economy"
+- "scenes": EXACTLY 3 scenes:
+  1. {{"kicker":"{'BREAKING' if is_breaking else 'IPO GYAN'}","headline":"<4-5 words>","tone":"urgent","min_duration":4.5,"voice":"...","caption":["...","..."],"image_query":"<2-4 words>","visual":{{"type":"photo","stat":"<key stat>","note":"<short note>"}}}}
+  2. {{"kicker":"FULL UPDATE","headline":"<4-5 words>","tone":"curious","min_duration":8.0,"voice":"...","caption":["...","..."],"image_query":"<2-4 words>","visual":{{"type":"photo","bullets":["Point 1","Point 2"]}}}}
+  3. {{"kicker":"FOLLOW","headline":"SAVE & *SHARE* KARO","tone":"friendly","min_duration":4.0,"voice":"...","caption":["...","..."],"visual":{{"type":"outro","cta":"Follow @thebizticker"}}}}
 """
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Autonomous Reel runner for @thebizticker")
-    ap.add_argument("--slot", required=True, choices=["1100", "1700", "1900"])
+    ap = argparse.ArgumentParser(description="Autonomous Reel & Video Story runner for @thebizticker")
+    ap.add_argument("--slot", required=True, choices=ALL_SLOTS)
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -230,42 +357,64 @@ def main() -> int:
 
     ctx = history_context()
     if not ctx["gap_ok"] and not args.dry_run:
-        print(json.dumps({"ok": True, "skipped": True, "reason": "Within 60-minute post gap."}))
+        print(json.dumps({"ok": True, "skipped": True, "reason": "Within minimum post gap."}))
         return 0
 
-    if args.slot == "1100":
-        if not ctx["viral_due"] and not args.dry_run:
-            print(json.dumps({"ok": True, "skipped": True, "reason": "Viral Reel runs every 2 days."}))
-            return 0
-        spec = call_gemini(prompt_viral(ctx))
+    is_story = args.slot in STORY_SLOTS
+
+    if args.slot == "0900":
+        news = bt_poster.fetch_news("Sensex Nifty Indian stock market opening today", limit=25, hide_posted=True)
+        spec = call_gemini(prompt_market_open(ctx, news.get("items", [])))
+    elif args.slot == "1100":
+        news = bt_poster.fetch_news("India stock market business corporate results deal today", limit=25, hide_posted=True)
+        spec = call_gemini(prompt_news_reel(ctx, news.get("items", [])))
     elif args.slot == "1700":
+        spec = call_gemini(prompt_viral(ctx))
+    elif args.slot == "1900":
+        news = bt_poster.fetch_news("India IPO listing startup funding round today", limit=25, hide_posted=True)
+        spec = call_gemini(prompt_ipo_startup(ctx, news.get("items", [])))
+    elif args.slot == "2030":
         if ctx["explainer_today"] and not args.dry_run:
             print(json.dumps({"ok": True, "skipped": True, "reason": "Explainer already posted today."}))
             return 0
         news = bt_poster.fetch_news("India business IPO market economy company results", limit=25, hide_posted=True)
         spec = call_gemini(prompt_explainer(ctx, news.get("items", [])))
-    else:
-        news = bt_poster.fetch_news("India stock market business corporate results deal today", limit=25, hide_posted=True)
-        spec = call_gemini(prompt_news_reel(ctx, news.get("items", [])))
+    elif args.slot == "1000":
+        news = bt_poster.fetch_news("India business stock market breaking news today", limit=20, hide_posted=True)
+        spec = call_gemini(prompt_video_story("1000", ctx, news.get("items", [])))
+    else:  # 1600
+        news = bt_poster.fetch_news("India IPO GMP allotment listing SEBI news", limit=15, hide_posted=False)
+        spec = call_gemini(prompt_video_story("1600", ctx, news.get("items", [])))
 
     if spec.get("skip"):
         print(json.dumps({"ok": True, "skipped": True, "reason": spec.get("reason", "Skipped")}))
         return 0
 
+    # Enforce deterministic voice & language rules
+    spec["lang"] = "hi"
+    if args.slot in ("1700", "1000", "1600"):
+        spec["voice"] = "swara"
+    else:
+        spec["voice"] = "madhur"
+    if is_story:
+        spec["style"] = "story"
+
     today_file = now_ist().strftime("%Y-%m-%d")
     runs_dir = bt_poster.REPO_ROOT / "runs"
     runs_dir.mkdir(parents=True, exist_ok=True)
-    prefix = "viral" if args.slot == "1100" else "explainer" if args.slot == "1700" else "reel"
-    spec_path = runs_dir / f"{prefix}-{today_file}.json"
+    spec_path = runs_dir / f"{args.slot}-{today_file}.json"
     spec_path.write_text(json.dumps(spec, indent=2, ensure_ascii=False))
 
     if args.dry_run:
         r = bt_reel.render(spec, upload=False)
-        print(json.dumps({"ok": True, "dry_run": True, "spec": str(spec_path), "render": r}, indent=2, ensure_ascii=False))
+        print(json.dumps({"ok": True, "dry_run": True, "slot": args.slot, "spec": str(spec_path), "render": r}, indent=2, ensure_ascii=False))
         return 0
 
     r = bt_reel.render(spec, upload=True)
-    r["publish"] = bt_poster.publish_reel(spec, r["video_url"], r.get("cover_url"))
+    if is_story:
+        r["publish"] = bt_poster.publish_video_story(spec, r["video_url"])
+    else:
+        r["publish"] = bt_poster.publish_reel(spec, r["video_url"], r.get("cover_url"))
     print(bt_poster.redact(json.dumps(r, indent=2, ensure_ascii=False)))
     return 0
 

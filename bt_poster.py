@@ -860,6 +860,16 @@ def publish_reel(spec: dict, video_url: str, cover_url: str | None = None) -> di
     return guarded_publish("publish_reel", "reel", spec, run)
 
 
+def publish_video_story(spec: dict, video_url: str) -> dict:
+    def run():
+        tok = token()
+        c = create_container({"media_type": "STORIES", "video_url": video_url}, tok)
+        wait_for_container(c["id"], tok, max_wait=600)
+        return publish_container(c["id"], tok)
+
+    return guarded_publish("publish_video_story", "story", spec, run)
+
+
 def upload_github(png_path: Path, rel_subdir: str, fmt: str) -> dict:
     """Convert PNG -> JPEG, save under media/<date>/<slug>-<fmt>.jpg, push to GitHub, and return raw URL."""
     day = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).strftime("%Y-%m-%d")

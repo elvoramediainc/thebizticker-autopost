@@ -145,7 +145,8 @@ const BUILD={
  next(sc,v){ add(sc,H('div','badge',esc(v.badge||'NEXT VIDEO')),.05);const r=add(sc,H('div','row'),.25,'none');
    sub(sc,r,H('div','tile',esc(v.icon||'🤔')),.25);sub(sc,r,H('div','big yel','?','font-size:200px'),.45,'slam');
    if(v.sub)add(sc,H('div','card',mk(v.sub)),.75)},
- text(sc,v){ if(v.icon)add(sc,H('div','tile',esc(v.icon)),.05);if(v.big)add(sc,big(v.big,v.size||150,v.color||''),.15,'slam');if(v.sub)add(sc,H('div','card'+(v.card?' '+v.card:''),mk(v.sub)),.45)}
+ text(sc,v){ if(v.icon)add(sc,H('div','tile',esc(v.icon)),.05);if(v.big)add(sc,big(v.big,v.size||150,v.color||''),.15,'slam');if(v.sub)add(sc,H('div','card'+(v.card?' '+v.card:''),mk(v.sub)),.45)},
+ photo(sc,v){ const src=v.image||sc.s.image||''; if(src){const box=add(sc,H('div','','<img src="'+src+'" style="width:760px;height:420px;object-fit:cover;border-radius:22px;border:5px solid var(--ink);box-shadow:9px 9px 0 var(--ink);display:block">'),.08,'pop');} if(v.big)add(sc,big(v.big,v.size||120,v.color||''),.25,'slam'); if(v.sub)add(sc,H('div','card'+(v.card?' '+v.card:''),mk(v.sub)),.45)}
 };
 
 (SPEC.scenes||[]).forEach((s,i)=>{const d=s.duration||4;const box=H('div','scene');root.appendChild(box);

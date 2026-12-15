@@ -23,6 +23,7 @@ from playwright.sync_api import sync_playwright
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import bt_images  # noqa: E402
 import bt_poster as b  # noqa: E402
 
 ENGINE = HERE / "reel_engine.html"
@@ -43,7 +44,9 @@ TIKO_BY_MOOD = {
 }
 
 EN_VOICE = "en-IN-NeerjaNeural"
-HI_VOICE = "hi-IN-SwaraNeural"
+HI_MALE_VOICE = "hi-IN-MadhurNeural"
+HI_FEMALE_VOICE = "hi-IN-SwaraNeural"
+HI_VOICE = HI_FEMALE_VOICE
 
 TONES = {
     "excited": {"rate": "+12%", "pitch": "+4Hz"},
@@ -134,8 +137,17 @@ async def _tts_save(text: str, voice: str, rate: str, pitch: str, out_path: Path
 
 
 def make_voices(spec: dict, out_dir: Path) -> list[dict]:
-    hindi = spec.get("lang") == "hi"
-    voice = HI_VOICE if hindi else EN_VOICE
+    hindi = spec.get("lang", "hi") == "hi"
+    req_voice = str(spec.get("voice") or "").lower()
+    if hindi:
+        if req_voice in ("madhur", "male", HI_MALE_VOICE.lower()):
+            voice = HI_MALE_VOICE
+        elif req_voice in ("swara", "female", HI_FEMALE_VOICE.lower()):
+            voice = HI_FEMALE_VOICE
+        else:
+            voice = HI_FEMALE_VOICE if spec.get("style") == "story" else HI_MALE_VOICE
+    else:
+        voice = EN_VOICE
     spec["voice_used"] = voice
     clips, t = [], 0.0
     for i, sc in enumerate(spec["scenes"]):
@@ -145,15 +157,15 @@ def make_voices(spec: dict, out_dir: Path) -> list[dict]:
             vis_type = vis.get("type") if isinstance(vis, dict) else str(vis or "")
             default = "friendly" if vis_type in ("outro", "question", "follow") else MOOD_TONE.get(spec.get("mood", "neutral"), "calm")
             tone = TONES.get(sc.get("tone") or default, TONES["calm"])
-            rate = "+18%" if hindi else tone["rate"]
+            rate = "+15%" if (hindi and spec.get("style") == "story") else "+12%" if hindi else tone["rate"]
             text = hindi_clean(line) if hindi else speakable(line)
             f = out_dir / f"voice-{i + 1}.mp3"
             asyncio.run(_tts_save(text, voice, rate, tone["pitch"], f))
             secs = audio_seconds(f)
-            sc["voice_at"], sc["voice_dur"] = 0.3, round(secs, 2)
-            tail = 0.3 if spec.get("style") == "viral" else 0.55
-            sc["duration"] = round(max(sc.get("min_duration", 3.2), 0.3 + secs + tail), 2)
-            clips.append({"file": str(f), "start": round(t + 0.3, 3)})
+            sc["voice_at"], sc["voice_dur"] = 0.25, round(secs, 2)
+            tail = 0.25 if spec.get("style") in ("viral", "story") else 0.45
+            sc["duration"] = round(max(sc.get("min_duration", 2.8), 0.25 + secs + tail), 2)
+            clips.append({"file": str(f), "start": round(t + 0.25, 3)})
         t += sc.get("duration", 3.6)
     return clips
 
@@ -168,10 +180,14 @@ def build_html(spec: dict, out_dir: Path) -> Path:
         if isinstance(v, dict):
             if v.get("logo_url") and not v.get("logo"):
                 v["logo"] = b.url_data_uri(v["logo_url"]) or ""
+            if v.get("image_query") and not v.get("image"):
+                v["image"] = bt_images.fetch_image_data_uri(v["image_query"]) or ""
             for x in v.values():
                 embed(x)
 
     for sc in s.get("scenes", []):
+        if sc.get("image_query") and not sc.get("image"):
+            sc["image"] = bt_images.fetch_image_data_uri(sc["image_query"]) or ""
         embed(sc.get("visual") or {})
     pal = b.make_palette({"mood": mood, "sector": spec.get("sector"), "brand_color": spec.get("brand_color")})
     s["theme"] = {
@@ -263,22 +279,24 @@ def render_video(page_path: Path, mp4_path: Path, cover_path: Path, cover_t: flo
 
 def render(spec: dict, upload: bool = True) -> dict:
     scenes = spec.get("scenes") or []
-    viral = spec.get("style") == "viral"
-    max_sc, max_s = (16, 90) if viral else (9, 60)
-    if not 4 <= len(scenes) <= max_sc:
-        raise RuntimeError(f"A Reel needs 4-{max_sc} scenes")
+    style = spec.get("style")
+    viral = style == "viral"
+    is_story = style == "story"
+    min_sc, max_sc, max_s = (3, 5, 25) if is_story else (4, 16, 90) if viral else (4, 10, 75)
+    if not min_sc <= len(scenes) <= max_sc:
+        raise RuntimeError(f"Needs {min_sc}-{max_sc} scenes (got {len(scenes)})")
 
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H-%M-%S")
-    slug = f"{stamp}-reel-{b.slugify(spec.get('story_title') or spec.get('topic') or 'reel')}"
+    slug = f"{stamp}-{'story' if is_story else 'reel'}-{b.slugify(spec.get('story_title') or spec.get('topic') or 'reel')}"
     out_dir = b.OUTPUT_DIR / slug
     out_dir.mkdir(parents=True, exist_ok=True)
 
     voices = make_voices(spec, out_dir)
     dur = sum(sc.get("duration", 3.6) for sc in scenes)
-    if dur > 90:
-        raise RuntimeError(f"With voice the Reel is {dur:.1f}s – keep under 90s")
-    if dur < 12:
-        raise RuntimeError(f"Reel length {dur:.1f}s – keep 12-{max_s}s")
+    if dur > max_s:
+        raise RuntimeError(f"With voice the video is {dur:.1f}s – keep under {max_s}s")
+    if dur < 10:
+        raise RuntimeError(f"Video length {dur:.1f}s – keep 10-{max_s}s")
 
     page = build_html(spec, out_dir)
     mp4, cover = out_dir / "reel.mp4", out_dir / "cover.jpg"
