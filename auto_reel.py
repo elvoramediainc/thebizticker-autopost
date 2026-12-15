@@ -158,7 +158,13 @@ Return JSON with:
 - "share_to_feed": true
 - "caption": Puzzle hook (<=90 chars, 1 emoji), 2-3 lines explaining the concept, open question 👇, "Follow @thebizticker for money explained simply 📊", "Not financial advice.", "Source: <name>", 3-5 hashtags including #Explained
 - "scenes": 6 or 7 scenes (45-58s total). First and last scenes MUST have "bg": "black".
-  Each scene has: "bg" (black/paper/blue), "kicker", "headline" (<=7 words, *stars* for highlight), "source", "tone" (curious/calm/serious/friendly), "min_duration": 5.0, "voice" (2 short plain-English sentences, no commas in numbers), "caption" (2-3 chunks <=32 chars each), "visual" (versus, formula, bars [2 bars], grid, strike, or question on the final scene).
+  Each scene has: "bg" (black/paper/blue), "kicker", "headline" (<=7 words, *stars* for highlight), "source", "tone" (curious/calm/serious/friendly), "min_duration": 5.0, "voice" (2 short plain-English sentences, no commas in numbers), "caption" (2-3 chunks <=32 chars each), and "visual" MUST be a JSON object (NEVER a string), one of:
+  - {{"type":"versus","left":{{"name":"A","label":"Metric","value":"₹100 Cr","color":"yel"}},"right":{{"name":"B","label":"Metric","value":"₹50 Cr","color":"dark"}}}}
+  - {{"type":"formula","parts":["Price","Shares","Value"],"ops":["×","="],"result":"₹100 Cr","result_label":"Market value","note":"optional note"}}
+  - {{"type":"bars","items":[{{"label":"A","value":100,"text":"₹100 Cr"}},{{"label":"B","value":20,"text":"₹20 Cr"}}]}}
+  - {{"type":"strike","not":"Wrong idea","but":"Real reason","highlight":1,"reveal_at":2.2}}
+  - {{"type":"grid","icon":"📍","count":10,"label":"10 cities","sub":"short note"}}
+  - {{"type":"question","text":"Open *question* here?","recap":["Point 1","Point 2"],"disclaimer":"Not investment advice."}} (final scene)
 """
 
 
@@ -182,7 +188,12 @@ Return JSON with:
 - "sector": sector key
 - "share_to_feed": true
 - "caption": Hook-first caption (<=90 chars hook, 2-3 plain lines, comment question 👇, "Follow @thebizticker for market news, explained simply 📊", "Source: <publisher>", 3-5 specific hashtags)
-- "scenes": 5-6 scenes (25-45s total). Each scene has: "kicker", "headline" (<=7 words, *stars* for highlight), "tone" (excited/serious/urgent/calm/friendly), "min_duration": 3.5, "voice" (1-2 short plain-English sentences, no commas in numbers), "caption" (2 short chunks), "visual" (hook, counter, bars, list, or outro on the last scene).
+- "scenes": 5-6 scenes (25-45s total). Each scene has: "kicker", "headline" (<=7 words, *stars* for highlight), "tone" (excited/serious/urgent/calm/friendly), "min_duration": 3.5, "voice" (1-2 short plain-English sentences, no commas in numbers), "caption" (2 short chunks), and "visual" MUST be a JSON object (NEVER a string), one of:
+  - {{"type":"hook","number":"+765","label":"Sensex points"}}
+  - {{"type":"counter","value":"₹500 Cr","label":"Deal size","sub":"short note"}}
+  - {{"type":"bars","items":[{{"label":"A","value":100,"text":"₹100 Cr"}},{{"label":"B","value":40,"text":"₹40 Cr"}}]}}
+  - {{"type":"list","items":["Point 1","Point 2","Point 3"]}}
+  - {{"type":"outro","cta":"Follow @thebizticker"}} (final scene)
 """
 
 

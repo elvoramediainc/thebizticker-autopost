@@ -141,7 +141,9 @@ def make_voices(spec: dict, out_dir: Path) -> list[dict]:
     for i, sc in enumerate(spec["scenes"]):
         line = (sc.get("voice") or "").strip()
         if line:
-            default = "friendly" if (sc.get("visual") or {}).get("type") == "outro" else MOOD_TONE.get(spec.get("mood", "neutral"), "calm")
+            vis = sc.get("visual")
+            vis_type = vis.get("type") if isinstance(vis, dict) else str(vis or "")
+            default = "friendly" if vis_type in ("outro", "question", "follow") else MOOD_TONE.get(spec.get("mood", "neutral"), "calm")
             tone = TONES.get(sc.get("tone") or default, TONES["calm"])
             rate = "+18%" if hindi else tone["rate"]
             text = hindi_clean(line) if hindi else speakable(line)
