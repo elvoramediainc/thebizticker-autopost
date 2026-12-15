@@ -216,7 +216,7 @@ Return JSON with:
 - "skip": false
 - "style": "viral"
 - "lang": "hi"
-- "voice": "swara"
+- "voice": "male"
 - "series": "PAISA SMART"
 - "day": {ctx['viral_day']}
 - "concept": short concept name
@@ -404,10 +404,10 @@ def main() -> int:
 
     # Enforce deterministic voice & language rules
     spec["lang"] = "hi"
-    if args.slot in ("1700", "1000", "1600"):
-        spec["voice"] = "swara"
+    if is_story:
+        spec["voice"] = "female"
     else:
-        spec["voice"] = "madhur"
+        spec["voice"] = "male"
     if is_story:
         spec["style"] = "story"
 

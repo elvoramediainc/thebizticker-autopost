@@ -12,10 +12,13 @@ import base64
 import datetime as dt
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
 import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 import edge_tts
@@ -47,6 +50,8 @@ EN_VOICE = "en-IN-NeerjaNeural"
 HI_MALE_VOICE = "hi-IN-MadhurNeural"
 HI_FEMALE_VOICE = "hi-IN-SwaraNeural"
 HI_VOICE = HI_FEMALE_VOICE
+GEMINI_MALE_VOICE = "Puck"
+GEMINI_FEMALE_VOICE = "Aoede"
 
 TONES = {
     "excited": {"rate": "+12%", "pitch": "+4Hz"},
@@ -144,6 +149,55 @@ async def _tts_save(text: str, voice: str, rate: str, pitch: str, out_path: Path
     return word_times
 
 
+def _gemini_tts_save(text: str, voice_name: str, tone_key: str, out_path: Path) -> None:
+    api_key = b.ENV.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY")
+    if not api_key:
+        raise RuntimeError("GEMINI_API_KEY not set")
+    if tone_key in ("excited", "urgent"):
+        style = "Speak in an energetic, expressive, engaging, fast-paced Indian Hindi creator voice with natural enthusiasm:"
+    elif tone_key in ("serious", "calm"):
+        style = "Speak in a crisp, expressive, engaging Indian Hindi creator voice:"
+    else:
+        style = "Speak in a warm, lively, expressive, conversational Indian Hindi creator voice:"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key={api_key}"
+    payload = {
+        "contents": [{"parts": [{"text": f"{style} {text}"}]}],
+        "generationConfig": {
+            "temperature": 1.0,
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}},
+        },
+    }
+    body = json.dumps(payload).encode("utf-8")
+    delays = [2, 5, 10]
+    last_err = None
+    for attempt in range(len(delays) + 1):
+        req = urllib.request.Request(url, data=body, method="POST", headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                res = json.loads(r.read().decode("utf-8"))
+            part = res["candidates"][0]["content"]["parts"][0]["inlineData"]
+            pcm = base64.b64decode(part["data"])
+            mime = part.get("mimeType", "audio/L16;rate=24000")
+            m = re.search(r"rate=(\d+)", mime)
+            sr = m.group(1) if m else "24000"
+            subprocess.run(
+                ["ffmpeg", "-y", "-f", "s16le", "-ar", sr, "-ac", "1", "-i", "pipe:0", "-c:a", "libmp3lame", "-q:a", "2", str(out_path)],
+                input=pcm,
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.PIPE,
+            )
+            return
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, KeyError, IndexError) as e:
+            last_err = b.redact(str(e))
+            if attempt < len(delays):
+                time.sleep(delays[attempt])
+                continue
+            raise RuntimeError(f"Gemini TTS failed: {last_err}")
+    raise RuntimeError(f"Gemini TTS failed: {last_err}")
+
+
 HI_TONES = {
     "excited": {"rate": "+20%", "pitch": "+12Hz"},
     "urgent": {"rate": "+20%", "pitch": "+12Hz"},
@@ -157,16 +211,12 @@ HI_TONES = {
 def make_voices(spec: dict, out_dir: Path) -> list[dict]:
     hindi = spec.get("lang", "hi") == "hi"
     req_voice = str(spec.get("voice") or "").lower()
-    if hindi:
-        if req_voice in ("madhur", "male", HI_MALE_VOICE.lower()):
-            voice = HI_MALE_VOICE
-        elif req_voice in ("swara", "female", HI_FEMALE_VOICE.lower()):
-            voice = HI_FEMALE_VOICE
-        else:
-            voice = HI_FEMALE_VOICE if spec.get("style") == "story" else HI_MALE_VOICE
-    else:
-        voice = EN_VOICE
-    spec["voice_used"] = voice
+    is_female = req_voice in ("swara", "female", "aoede", "kore", HI_FEMALE_VOICE.lower()) or (
+        not req_voice and spec.get("style") == "story"
+    )
+    edge_voice = (HI_FEMALE_VOICE if is_female else HI_MALE_VOICE) if hindi else EN_VOICE
+    gemini_voice = GEMINI_FEMALE_VOICE if is_female else GEMINI_MALE_VOICE
+    spec["voice_used"] = f"gemini:{gemini_voice}" if hindi else edge_voice
     clips, t = [], 0.0
     for i, sc in enumerate(spec["scenes"]):
         line = (sc.get("voice") or "").strip()
@@ -175,15 +225,24 @@ def make_voices(spec: dict, out_dir: Path) -> list[dict]:
             vis_type = vis.get("type") if isinstance(vis, dict) else str(vis or "")
             default = "friendly" if vis_type in ("outro", "question", "follow") else ("excited" if hindi else MOOD_TONE.get(spec.get("mood", "neutral"), "calm"))
             tone_key = sc.get("tone") or default
-            if hindi:
-                ht = HI_TONES.get(tone_key, HI_TONES["excited"])
-                rate, pitch = ht["rate"], ht["pitch"]
-            else:
-                tone = TONES.get(tone_key, TONES["calm"])
-                rate, pitch = tone["rate"], tone["pitch"]
             text = hindi_clean(line) if hindi else speakable(line)
             f = out_dir / f"voice-{i + 1}.mp3"
-            word_times = asyncio.run(_tts_save(text, voice, rate, pitch, f))
+            word_times: list[float] = []
+            used_gemini = False
+            if hindi:
+                try:
+                    _gemini_tts_save(text, gemini_voice, tone_key, f)
+                    used_gemini = True
+                except Exception as e:
+                    print(f"[make_voices] Gemini TTS fallback to edge-tts: {e}", file=sys.stderr)
+            if not used_gemini:
+                if hindi:
+                    ht = HI_TONES.get(tone_key, HI_TONES["excited"])
+                    rate, pitch = ht["rate"], ht["pitch"]
+                else:
+                    tone = TONES.get(tone_key, TONES["calm"])
+                    rate, pitch = tone["rate"], tone["pitch"]
+                word_times = asyncio.run(_tts_save(text, edge_voice, rate, pitch, f))
             secs = audio_seconds(f)
             sc["voice_at"], sc["voice_dur"] = 0.25, round(secs, 2)
             if word_times:
