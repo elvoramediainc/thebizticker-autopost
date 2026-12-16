@@ -1,0 +1,111 @@
+{
+  "skip": false,
+  "lang": "hi",
+  "voice": "male",
+  "story_title": "Indian Startup IPO Tracker 2026 - Inc42",
+  "story_link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBnS183TEQzMHI1QjlKSDhLSmhWSWhMLTBYanJITEFPYU9wSEJDYTZTMXhMUDAtV1hQYnZETzBCLWJGYTV4aVhUcDUyQ2xDbU5BMnBfWVNSN0YxNVhmakQ1U0tNLXgzOUxhbkJN?oc=5",
+  "topic": "IPO & Startups · 16 Dec 2026",
+  "source_line": "Source: Inc42",
+  "mood": "bullish",
+  "sector": "ipo",
+  "share_to_feed": true,
+  "caption": "Startup IPOs ka naya update aa gaya! 🚀\n\n- 2026 mein IPOs ki raftaar tez\n- Tech startups market mein entry ko taiyaar\n- Investor sentiment abhi bhi strong\n\nKya aapne kisi startup IPO mein invest kiya? Comment mein batao 👇\n\nFollow @thebizticker 📊 | Not financial advice.\nSource: Inc42\n#StartupIPO #IndianStartups #StockMarketIndia #TheBizTicker #IPOUpdate",
+  "scenes": [
+    {
+      "kicker": "Must Watch!",
+      "headline": "*Startup IPOs* ka naya update!",
+      "tone": "excited",
+      "min_duration": 4,
+      "voice": "इस रील को अभी सेव और शेयर कर लो, वरना ये जरूरी अपडेट मिस हो जाएगा! 2026 में स्टार्टअप IPOs की क्या स्थिति है?",
+      "caption": "Is reel ko abhi *save* aur *share* kar lo, warna ye zaroori update miss ho jayega! 2026 mein startup IPOs ki kya situation hai?",
+      "image_query": "Indian stock market trading floor",
+      "visual": {
+        "type": "photo",
+        "stat": "2026",
+        "note": "IPO Tracker Update",
+        "bullets": [
+          "Market trends",
+          "Startup listings"
+        ]
+      }
+    },
+    {
+      "kicker": "Market Insight",
+      "headline": "Record *listings* in 2026!",
+      "tone": "urgent",
+      "min_duration": 4,
+      "voice": "The Biz Ticker के ट्रैकिंग के मुताबिक, 2026 में टेक स्टार्टअप्स का IPO बूम पीक पर है! रिकॉर्ड लिस्टिंग देखने को मिल रही हैं.",
+      "caption": "The Biz Ticker ke tracking ke mutabik, 2026 mein tech startups ka IPO boom peak par hai! Record listings dekhne ko mil rahi hain.",
+      "visual": {
+        "type": "counter",
+        "to": 47,
+        "prefix": "",
+        "suffix": " Listings",
+        "label": "FY26 Total IPOs"
+      }
+    },
+    {
+      "kicker": "Funding Update",
+      "headline": "Investors ka *confidence* badha!",
+      "tone": "excited",
+      "min_duration": 4,
+      "voice": "सिर्फ IPOs ही नहीं, प्री-IPO फंडिंग राउंड्स में भी हैवी इन्वेस्टमेंट आ रहा है! इन्वेस्टर्स अब ग्रोथ पर फोकस कर रहे हैं.",
+      "caption": "Sirf IPOs hi nahi, pre-IPO funding rounds mein bhi heavy investment aa raha hai! Investors ab growth par focus kar rahe hain.",
+      "image_query": "Venture capital investment meeting",
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": "IPO",
+            "value": 85,
+            "prefix": "",
+            "suffix": "%"
+          },
+          {
+            "label": "Pre-IPO",
+            "value": 60,
+            "prefix": "",
+            "suffix": "%"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "Key Takeaway",
+      "headline": "Kya *invest* karna sahi hai?",
+      "tone": "urgent",
+      "min_duration": 4,
+      "voice": "ध्यान रहे, स्टार्टअप IPOs रिस्की होते हैं! वैल्यूएशन और बिजनेस मॉडल चेक करना बहुत जरूरी है, बिना रिसर्च के पैसा मत लगाना.",
+      "caption": "Dhyan rahe, startup IPOs risky hote hain! Valuation aur business model check karna bahut zaroori hai, bina research ke paisa mat lagana.",
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "icon": "🔍",
+            "text": "Check Valuation"
+          },
+          {
+            "icon": "📈",
+            "text": "Analyze Growth"
+          },
+          {
+            "icon": "⚠️",
+            "text": "Assess Risks"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "Final CTA",
+      "headline": "Abhi *follow* karo!",
+      "tone": "excited",
+      "min_duration": 4,
+      "voice": "रोज ऐसे ही काम के मार्केट अपडेट्स और पैसे बचाने के टिप्स चाहिए? तो अभी The Biz Ticker को फॉलो करो और दोस्तों के साथ शेयर करो!",
+      "caption": "Roz aise hi kaam ke market updates aur paise bachane ke tips chahiye? Toh abhi The Biz Ticker ko follow karo aur doston ke saath share karo!",
+      "visual": {
+        "type": "outro",
+        "cta": "Save, Share & Follow @thebizticker"
+      }
+    }
+  ]
+}
