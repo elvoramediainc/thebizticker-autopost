@@ -31,7 +31,7 @@ def parse_iso(ts: str) -> dt.datetime | None:
         return None
 
 
-def history_context() -> dict:
+def history_context(is_story: bool = False) -> dict:
     history = bt_poster.read_history()
     now_utc = dt.datetime.now(dt.timezone.utc)
     today_ist = now_ist().date()
@@ -39,6 +39,7 @@ def history_context() -> dict:
     viral_count = 0
     explainer_today = False
     gap_ok = True
+    target_kind = "story" if is_story else "reel"
 
     for entry in history:
         if entry.get("status") != "published":
@@ -49,7 +50,7 @@ def history_context() -> dict:
             viral_count += 1
         if not ts:
             continue
-        if (now_utc - ts).total_seconds() < 2700:
+        if entry.get("kind", target_kind) == target_kind and (now_utc - ts).total_seconds() < 1800:
             gap_ok = False
         if ts.astimezone(IST).date() == today_ist:
             if title:
@@ -401,12 +402,11 @@ def main() -> int:
     if args.dry_run:
         bt_poster.ENV["SKIP_GIT_PUSH"] = "1"
 
-    ctx = history_context()
+    is_story = args.slot in STORY_SLOTS
+    ctx = history_context(is_story=is_story)
     if not ctx["gap_ok"] and not args.dry_run:
         print(json.dumps({"ok": True, "skipped": True, "reason": "Within minimum post gap."}))
         return 0
-
-    is_story = args.slot in STORY_SLOTS
 
     if args.slot == "0900":
         news = bt_poster.fetch_news("Sensex Nifty Indian stock market opening today", limit=25, hide_posted=True)
