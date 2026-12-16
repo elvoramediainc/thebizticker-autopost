@@ -1,0 +1,136 @@
+{
+  "skip": false,
+  "lang": "hi",
+  "voice": "male",
+  "story_title": "Forget P/E Rerating. Kotak Neo Says Earnings Will Decide India's Next Stock Market Rally - NDTV Profit",
+  "story_link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxNWWRDTEVmUml6M2VoTDkzLVNmTEpkT1BrbllHNTBIRV9SeW1GVUdvdkV3dExyMGJhbWZhZk5jNTZnMllhS2ROMzk1NDhXWExqbDZlNVI4WUx0REJzVlRyVDIxSk1fSU5LRURzY0ZxOXloX084NlVMVEJhTWdpR256dVlYeEtWOXROcDU3RUdMQk1KYlZmQXBjdExZTzFuT3FFMTUxNG82d1pQaGo5aGU0RkR4b01pU1NHMG5sdndmR2ZkYkdIVk9scm42blJJeEZpMWs1QkxINURSVDNHSkp2VkZKaVhYQzlYTVVIcmJmT1B3dE10QnpLVERXbUxmU29iVjlXdWctZ1gxVFBLRWdR0gGXAkFVX3lxTE1yTGJlMzJ2SHhKNThCRDhkNWxXVGFzempVSHhNd1JTZC1EbjRDdnF2WWdZbDc3WTJZWldiZUtJN2xKdkJKUXBZWDVQR1Rhb3V1TE43VXotdmZMWG9IN0JlTjVxejY1aGo2VGI5bndWRGhrSU5MWGhGWTJldWdpQTRpVkJrUExibmI5VER6dDJtQXJmYTk3aEJZellNaVFOZUp0Y0xaMTRPdkxyR1hKZ2NRTC1vQ1lOQTlpcjFLQ283SG5YbzZYNktZaUltcTlTOXdyUkRDTkwyem1ITzZ1bURZRGZ2akNRTjlQMDBOclBFMHJyVU0xMXJZbDhWOEdtMGNvQkNCTlh6ejkxUURRSFJJQTNZUHVkbw?oc=5",
+  "topic": "Daily News · 16 Dec 2026",
+  "source_line": "Source: NDTV Profit",
+  "mood": "bullish",
+  "sector": "Stock Market",
+  "share_to_feed": true,
+  "caption": "Market rally ke liye P/E nahi, earnings hai asal driver! 📈\n\n- Kotak Neo ka bada financial analysis update\n- Valuation se zyada corporate profits par nazar\n- Samjhiye agla stock market trend\n\nComment your top stock pick below 👇\nFollow @thebizticker 📊 | Not financial advice.\nSource: NDTV Profit\n\n#StockMarketIndia #KotakNeo #ShareMarketHindi #Nifty50 #TheBizTicker",
+  "scenes": [
+    {
+      "kicker": "MARKET ALERT",
+      "headline": "*Save & Share* ye zaroori update!",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "Is reel ko abhi save aur share kar lo, warna ye zaroori update miss ho jayega!",
+      "caption": [
+        "Is reel ko abhi *save* aur *share*",
+        "kar lo, warna ye zaroori update",
+        "*miss* ho jayega!"
+      ],
+      "image_query": "Bombay Stock Exchange Mumbai",
+      "visual": {
+        "type": "photo",
+        "stat": "Kotak Neo",
+        "note": "Market Earnings Update",
+        "bullets": [
+          "Save & Share now",
+          "Big market shift"
+        ]
+      }
+    },
+    {
+      "kicker": "BIG REVELATION",
+      "headline": "*Earnings* decide karengi next rally!",
+      "tone": "urgent",
+      "min_duration": 4.5,
+      "voice": "Kotak Neo ka kehna hai ki ab P/E rerating bhool jao, sirf earnings hi agla stock market rally decide karengi!",
+      "caption": [
+        "Kotak Neo ka kehna hai",
+        "ki ab P/E rerating *bhool* jao,",
+        "sirf *earnings* hi agla rally",
+        "*decide* karengi!"
+      ],
+      "image_query": "stock market trading chart",
+      "visual": {
+        "type": "counter",
+        "to": 100,
+        "prefix": "Q3 ",
+        "suffix": "%",
+        "label": "Earnings Focus"
+      }
+    },
+    {
+      "kicker": "KEY INSIGHT",
+      "headline": "*Valuation* se zyada profits matter!",
+      "tone": "excited",
+      "min_duration": 4.5,
+      "voice": "Matlab saaf hai! Sirf valuation high hone se kuch nahi hoga, companies ke solid quarterly profits hi asli game changer hain!",
+      "caption": [
+        "Matlab saaf hai! Sirf *valuation*",
+        "high hone se kuch nahi",
+        "hoga, companies ke solid *profits*",
+        "hi asli game changer hain!"
+      ],
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": "P/E Ratio",
+            "value": 45,
+            "prefix": "",
+            "suffix": "x"
+          },
+          {
+            "label": "Earnings",
+            "value": 85,
+            "prefix": "",
+            "suffix": "%"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "INVESTOR STRATEGY",
+      "headline": "Kahan banega *asli* paisa?",
+      "tone": "excited",
+      "min_duration": 4.5,
+      "voice": "Agar aapko bhi market mein invest karna hai, toh un stocks par focus karo jinki earnings growth sabse strong ho!",
+      "caption": [
+        "Agar aapko bhi market mein",
+        "invest karna hai, toh un",
+        "*stocks* par focus karo jinki",
+        "earnings growth sabse *strong* ho!"
+      ],
+      "image_query": "Indian rupee currency notes",
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "icon": "📈",
+            "text": "Focus on strong Q3 numbers"
+          },
+          {
+            "icon": "💡",
+            "text": "Ignore pure valuation hype"
+          },
+          {
+            "icon": "🔥",
+            "text": "Track corporate earnings closely"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "THE BIZ TICKER",
+      "headline": "*Follow* for daily market alpha!",
+      "tone": "excited",
+      "min_duration": 4.5,
+      "voice": "Roz aise hi kaam ke market updates aur paise bachane ke tips chahiye? Toh abhi The Biz Ticker ko follow karo aur doston ke saath share karo!",
+      "caption": [
+        "Roz aise hi kaam ke",
+        "market updates ke liye abhi",
+        "The Biz Ticker ko *follow*",
+        "karo aur share karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Save, Share & Follow @thebizticker"
+      }
+    }
+  ]
+}
