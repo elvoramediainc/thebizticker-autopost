@@ -1,0 +1,181 @@
+{
+  "skip": false,
+  "style": "explainer",
+  "lang": "hi",
+  "voice": "male",
+  "concept": "Profit Jump vs Share Price Fall",
+  "story_title": "Explainer: Nestlé India Profit Jump vs Share Price Fall (16 Dec 2026)",
+  "story_link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQY21Za3h3LWxqTHE5Ylg2UEpaOGJFRGJxYkFmWEt3eDNLcl90R0dSMHdsaV8xY28xcDI0Q1VMbWZ0VW1BUTRjNnhSYUtQUFduWmRfSGNVVjFDYWdOWE9GYzY0dEhtenYwQWxLRjliLW03b0gxczktbWJVdGdxVTFOS0RsbUFaUQ?oc=5",
+  "topic": "Explainer · Stock Markets",
+  "source_line": "Sources: Kotak Neo · 16 Dec 2026",
+  "mood": "bearish",
+  "sector": "FMCG",
+  "share_to_feed": true,
+  "caption": "⚠️ Profit bada, par share price kyun gira? Isko save aur share karo!\n\nJab kisi company ka *profit* 36% badh kar ₹1,027 crore ho jaye, tab bhi share price gir kyun jata hai? Jaaniye ye financial concept The Biz Ticker ke saath.\n\nKya aapko lagta hai high profit matlab guaranteed share price jump?\n\n👇 Comment mein batao!\n\nFollow @thebizticker 📊 | Not financial advice.\nSource: Kotak Neo\n\n#StockMarketIndia #NestleIndia #ShareMarketHindi #TheBizTicker #FinanceTips",
+  "scenes": [
+    {
+      "bg": "black",
+      "kicker": "⚠️ MUST SAVE & SHARE",
+      "headline": "Profit Bada Phir Bhi Share Gira?",
+      "source": "Kotak Neo",
+      "tone": "urgent",
+      "min_duration": 6.0,
+      "voice": "इस रील को अभी सेव और शेयर कर लो, वरना ये ज़रूरी मार्केट कॉनसेप्ट मिस हो जाएगा!",
+      "caption": [
+        "Is reel ko abhi",
+        "*save* aur *share* kar lo,",
+        "warna ye zaroori market",
+        "concept miss ho jayega!"
+      ],
+      "image_query": "stock market trading chart India",
+      "visual": {
+        "type": "photo",
+        "stat": "36%",
+        "note": "Profit Jump Par Drop",
+        "bullets": [
+          "Save for later learning",
+          "Share with trader friends"
+        ]
+      }
+    },
+    {
+      "bg": "blue",
+      "kicker": "CASE STUDY",
+      "headline": "Nestlé India Q2 Results Shock",
+      "source": "Kotak Neo",
+      "tone": "excited",
+      "min_duration": 6.0,
+      "voice": "नेस्ले इंडिया का नेट प्रॉफिट 36 परसेंट जंप करके ₹1,027 करोड़ हो गया!",
+      "caption": [
+        "Nestlé India ka",
+        "*net profit* 36 percent jump",
+        "karke ₹1,027 crore",
+        "ho gaya!"
+      ],
+      "image_query": "Nestle India office building",
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": "Profit Jump",
+            "value": 36,
+            "prefix": "+",
+            "suffix": "%"
+          },
+          {
+            "label": "Net Profit",
+            "value": 1027,
+            "prefix": "₹",
+            "suffix": " Cr"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "paper",
+      "kicker": "MARKET MYTH",
+      "headline": "Profit Badha Toh Share Bhi Bhagega?",
+      "source": "Kotak Neo",
+      "tone": "curious",
+      "min_duration": 6.0,
+      "voice": "लेकिन हैरानी की बात ये है कि शेयर प्राइस आल्मोस्ट 9 परसेंट क्रैश हो गया!",
+      "caption": [
+        "Lekin hairani ki baat",
+        "ye hai ki share price",
+        "almost 9 percent",
+        "*crash* ho gaya!"
+      ],
+      "visual": {
+        "type": "strike",
+        "not": "High Profit = Stock Rise",
+        "but": "Share Crashed by 9%",
+        "highlight": 1,
+        "reveal_at": 2.2
+      }
+    },
+    {
+      "bg": "blue",
+      "kicker": "THE REAL REASON",
+      "headline": "Expectations vs Reality Trap",
+      "source": "Kotak Neo",
+      "tone": "urgent",
+      "min_duration": 6.0,
+      "voice": "ऐसा क्यों होता है? क्योंकि वॉल स्ट्रीट और एनालिस्ट्स की एक्सपेक्टेशन्स कुछ और ही होती हैं!",
+      "caption": [
+        "Aisa kyun hota hai?",
+        "Kyunki analysts ki",
+        "*expectations* kuch aur",
+        "hi hoti hain!"
+      ],
+      "visual": {
+        "type": "versus",
+        "left": {
+          "name": "Actual",
+          "label": "Growth",
+          "value": "20%",
+          "color": "dark"
+        },
+        "right": {
+          "name": "Hoped",
+          "label": "Street Est.",
+          "value": "25%+",
+          "color": "yel"
+        }
+      }
+    },
+    {
+      "bg": "paper",
+      "kicker": "VALUATION CHECK",
+      "headline": "P/E Rerating & Margins Matter",
+      "source": "Kotak Neo",
+      "tone": "excited",
+      "min_duration": 6.0,
+      "voice": "अगर रेवेन्यू ग्रोथ या मार्जिन एक्सपेक्टेशन्स से कम हो, तो वैल्यूएशन प्रेशर में आ जाती है!",
+      "caption": [
+        "Agar revenue growth ya",
+        "margin expectations se kam ho,",
+        "toh *valuation* pressure",
+        "mein aa jati hai!"
+      ],
+      "visual": {
+        "type": "formula",
+        "parts": [
+          "Revenue",
+          "Margins",
+          "Valuation"
+        ],
+        "ops": [
+          "&",
+          "="
+        ],
+        "result": "Stock Drop",
+        "result_label": "Market Reaction",
+        "note": "Expectation mismatch"
+      }
+    },
+    {
+      "bg": "black",
+      "kicker": "FINAL SUMMARY",
+      "headline": "Learn Market Mechanics",
+      "source": "Kotak Neo",
+      "tone": "urgent",
+      "min_duration": 7.0,
+      "voice": "रोज ऐसे ही काम के मार्केट अपडेट्स और पैसे बचाने के टिप्स चाहिए? तो अभी The Biz Ticker को फॉलो करो और दोस्तों के साथ शेयर करो!",
+      "caption": [
+        "Roz aise hi kaam ke market updates",
+        "aur paise bachane ke tips chahiye?",
+        "Toh abhi The Biz Ticker ko follow karo",
+        "aur doston ke saath share karo!"
+      ],
+      "visual": {
+        "type": "question",
+        "text": "Kya aapko stock results samajhne mein *mushkil* hoti hai?",
+        "recap": [
+          "Profit alone doesn't move stocks",
+          "Always watch street expectations"
+        ],
+        "disclaimer": "Not investment advice. Educational purpose only."
+      }
+    }
+  ]
+}
