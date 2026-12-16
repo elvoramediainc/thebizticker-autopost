@@ -170,18 +170,24 @@ def _gemini_tts_save(text: str, voice_name: str, tone_key: str, out_path: Path) 
         style = f"Speak in a crisp, clear, expressive young Indian {gender} Hindi creator voice:"
     else:
         style = f"Speak in a warm, lively, expressive young Indian {gender} Hindi creator voice:"
-    payload = {
-        "contents": [{"parts": [{"text": f"{style} {text}"}]}],
-        "generationConfig": {
-            "temperature": 0.75,
-            "responseModalities": ["AUDIO"],
-            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}},
-        },
-    }
-    body = json.dumps(payload).encode("utf-8")
-    tts_models = ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts"]
+    tts_models = [
+        "gemini-2.5-flash-preview-tts",
+        "gemini-3.8-flash-tts",
+        "gemini-3.8-flash-lite-tts",
+        "gemini-2.5-pro-preview-tts",
+    ]
     last_err = None
     for model in tts_models:
+        prompt_text = text if model.startswith("gemini-3.8-") else f"{style} {text}"
+        payload = {
+            "contents": [{"parts": [{"text": prompt_text}]}],
+            "generationConfig": {
+                "temperature": 0.75,
+                "responseModalities": ["AUDIO"],
+                "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}},
+            },
+        }
+        body = json.dumps(payload).encode("utf-8")
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
         for attempt in range(2):
             elapsed = time.time() - _LAST_GEMINI_TTS_TS
