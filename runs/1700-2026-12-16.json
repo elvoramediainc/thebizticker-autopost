@@ -1,0 +1,226 @@
+{
+  "skip": false,
+  "style": "viral",
+  "lang": "hi",
+  "voice": "male",
+  "series": "PAISA SMART",
+  "day": 2,
+  "concept": "SIM & Loan Fraud Check",
+  "topic": "PAISA SMART · DAY 2",
+  "story_title": "Paisa Smart: Day 2 — SIM & Loan Fraud Check",
+  "story_link": "https://thebizticker.local/paisa-smart/day-2",
+  "source_line": "Sources: DoT Sanchar Saathi / RBI",
+  "mood": "neutral",
+  "caption": "Tumhare naam pe koi fake SIM ya loan toh nahi chal raha? 👇\n\n01. DoT Sanchar Saathi portal par jao.\n02. TAFCOP tool ka use karke active SIMs check karo.\n03. Agar koi anjaan SIM dikhe, toh turant block karo.\n04. CIBIL report nikal kar unknown loans check karo.\n05. RBI guidelines ke mutabiq fraud ki report karo.\n\nComment SIM & Share with a friend!\n\nPaisa Smart • Day 2/100 | Education only, not financial advice.\n\n#PaisaSmart #Day2 #TheBizTicker #FinanceInHindi #ScamDefense #SancharSaathi #FinancialLiteracy #StaySafe",
+  "scenes": [
+    {
+      "bg": "yellow",
+      "tone": "urgent",
+      "voice": "Tumhare naam pe koi fake SIM ya loan toh nahi chal raha?",
+      "caption": [
+        "Tumhare naam pe *koi fake SIM*",
+        "ya loan toh *nahi chal raha?*"
+      ],
+      "visual": {
+        "type": "title",
+        "badge": "DAY 2",
+        "big": "FAKE SIM FRAUD",
+        "size": 170,
+        "color": "yel",
+        "sub": "Urgent question hook?",
+        "card": "yel"
+      }
+    },
+    {
+      "bg": "red",
+      "tone": "excited",
+      "voice": "Day 2 of making India's youth financially SMART!",
+      "caption": [
+        "Day 2 of making India's",
+        "*youth* financially *SMART!*"
+      ],
+      "visual": {
+        "type": "day",
+        "day": 2,
+        "of": 30,
+        "sub": "Day 2 of making India's *youth* financially SMART"
+      }
+    },
+    {
+      "bg": "dark",
+      "tone": "excited",
+      "voice": "Hi! I am Tiko and you are watching The Biz Ticker!",
+      "caption": [
+        "Hi! I am *Tiko* and",
+        "you are watching *The Biz Ticker!*"
+      ],
+      "visual": {
+        "type": "tiko_intro",
+        "badge": "THE BIZ TICKER",
+        "sub": "Hi! I am *Tiko* & you're watching The Biz Ticker"
+      }
+    },
+    {
+      "bg": "purple",
+      "tone": "urgent",
+      "voice": "Ye reel save kar lo, warna baad mein bahut pachtaoge!",
+      "caption": [
+        "Ye reel *save kar lo*,",
+        "warna baad mein *bahut pachtaoge!*"
+      ],
+      "visual": {
+        "type": "save",
+        "sub": "Ye reel save kar lo, kaam aayegi!",
+        "tiko": false
+      }
+    },
+    {
+      "bg": "green",
+      "tone": "urgent",
+      "voice": "Pahla step, DoT Sanchar Saathi portal par jao aur TAFCOP kholo.",
+      "caption": [
+        "Pahla step, *DoT Sanchar Saathi*",
+        "portal par jao aur *TAFCOP kholo.*"
+      ],
+      "visual": {
+        "type": "site",
+        "url": "sancharsaathi.gov.in",
+        "title": "TAFCOP",
+        "value": "FREE",
+        "note": "Check active SIMs"
+      }
+    },
+    {
+      "bg": "blue",
+      "tone": "urgent",
+      "voice": "Doosra step, apne number se check karo ki tumhare naam par kitne SIMs active hain.",
+      "caption": [
+        "Doosra step, apne *number se check*",
+        "karo ki kitne *SIMs active hain.*"
+      ],
+      "visual": {
+        "type": "number",
+        "n": "9",
+        "label": "MAX SIMs PER USER",
+        "sub": "DoT official limit"
+      }
+    },
+    {
+      "bg": "orange",
+      "tone": "urgent",
+      "voice": "Teesra step, agar koi anjaan number dikhe toh use turant report karke block karo.",
+      "caption": [
+        "Teesra step, agar koi *anjaan number*",
+        "dikhe toh use *turant block karo.*"
+      ],
+      "visual": {
+        "type": "flow",
+        "label": "STEP 3",
+        "label_color": "blu",
+        "from": "📱",
+        "to": "🛡️",
+        "sub": "Report unknown active SIMs"
+      }
+    },
+    {
+      "bg": "paper",
+      "tone": "urgent",
+      "voice": "Chautha step, apni CIBIL report nikal kar check karo ki koi fake loan toh nahi chal raha.",
+      "caption": [
+        "Chautha step, apni *CIBIL report*",
+        "nikal kar check karo *fake loan.*"
+      ],
+      "visual": {
+        "type": "gauge",
+        "title": "CIBIL SCORE CHECK",
+        "min": 300,
+        "max": 900,
+        "value": 750,
+        "min_label": "300",
+        "max_label": "900",
+        "pills": [
+          {
+            "text": "750+ Safe",
+            "color": "grn"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "red",
+      "tone": "urgent",
+      "voice": "Panchwa step, RBI guidelines ke mutabiq cyber crime portal par turant complaint darj karo.",
+      "caption": [
+        "Panchwa step, *RBI guidelines*",
+        "ke mutabiq cyber *portal par complaint.*"
+      ],
+      "visual": {
+        "type": "chips",
+        "label": "PORTAL",
+        "label_color": "blu",
+        "items": [
+          {
+            "text": "CyberCrime.gov.in",
+            "color": "grn"
+          },
+          {
+            "text": "RBI Sachet",
+            "color": "pur"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "dark",
+      "tone": "excited",
+      "voice": "Comment box mein SIM likho aur pura checklist paao!",
+      "caption": [
+        "Comment box mein *SIM likho*",
+        "aur pura *checklist paao!*"
+      ],
+      "visual": {
+        "type": "comment",
+        "word": "SIM",
+        "list": {
+          "title": "5-POINT CHECKLIST",
+          "items": [
+            "Sanchar Saathi Portal",
+            "Check Active SIMs",
+            "Block Fake Numbers",
+            "CIBIL Loan Audit",
+            "Report to RBI/Cyber"
+          ]
+        }
+      }
+    },
+    {
+      "bg": "purple",
+      "tone": "excited",
+      "voice": "Roz ek naya money rule seekhne ke liye The Biz Ticker ko follow karo!",
+      "caption": [
+        "Roz ek naya *money rule*",
+        "seekhne ke liye *follow karo!*"
+      ],
+      "visual": {
+        "type": "follow",
+        "button": "Following",
+        "sub": "Roz ek naya *money rule* seekho!"
+      }
+    },
+    {
+      "bg": "yellow",
+      "tone": "urgent",
+      "voice": "Paise receive karne ke liye kabhi UPI PIN daala hai?",
+      "caption": [
+        "Paise receive karne ke liye",
+        "*kabhi UPI PIN daala hai?*"
+      ],
+      "visual": {
+        "type": "next",
+        "badge": "DAY 3 TOMORROW",
+        "icon": "🔥",
+        "sub": "Paise receive karne ke liye kabhi UPI PIN daala hai?"
+      }
+    }
+  ]
+}
