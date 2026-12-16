@@ -86,13 +86,20 @@ def history_context(is_story: bool = False) -> dict:
 def call_gemini(prompt: str) -> dict:
     api_key = bt_poster.need("GEMINI_API_KEY")
     primary = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
-    models = list(dict.fromkeys([primary, "gemini-3.6-flash", "gemini-3-flash-preview"]))
+    models = list(dict.fromkeys([
+        primary,
+        "gemini-3.8-flash",
+        "gemini-3.6-flash",
+        "gemini-3.1-flash-lite-preview",
+        "gemini-3-flash-preview",
+        "gemini-3.1-pro-preview",
+    ]))
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.25, "responseMimeType": "application/json"},
     }
     body_bytes = json.dumps(payload).encode("utf-8")
-    delays = [2, 5]
+    delays = [3, 8, 15]
     last_err = None
     for model in models:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
@@ -100,7 +107,7 @@ def call_gemini(prompt: str) -> dict:
             print(f"[call_gemini] calling {model} (attempt {attempt + 1})...", file=sys.stderr, flush=True)
             req = urllib.request.Request(url, data=body_bytes, method="POST", headers={"Content-Type": "application/json"})
             try:
-                with urllib.request.urlopen(req, timeout=45) as r:
+                with urllib.request.urlopen(req, timeout=60) as r:
                     data = json.loads(r.read().decode("utf-8"))
                 return json.loads(data["candidates"][0]["content"]["parts"][0]["text"])
             except urllib.error.HTTPError as e:
