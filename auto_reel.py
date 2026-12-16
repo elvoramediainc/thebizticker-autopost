@@ -6,6 +6,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -223,7 +224,7 @@ def prompt_viral(ctx: dict) -> str:
     day_num = ctx["viral_day"]
     ep = plan[(day_num - 1) % len(plan)] if plan else {"day": day_num, "pillar": "Personal Finance", "title": "Smart Money Checklist", "hook": "Ye 5 money rules har Indian youth ko pata hone chahiye!", "keyword": "SMART", "sources": "RBI / SEBI"}
     nxt = plan[day_num % len(plan)] if plan else {"day": day_num + 1, "title": "Next Money Tip", "hook": "Agle video mein ek aur smart money hack!"}
-    return f"""Create Day {day_num} of our 100-Day "Paisa Smart" Viral Hinglish Series Reel for @thebizticker (5:00 PM IST).
+    return f"""Create Day {day_num} of our 100-Day "Paisa Smart" Viral Hindi Series Reel for @thebizticker (5:00 PM IST, Devanagari Hindi audio + Romanised Hinglish on-screen captions).
 TODAY'S ASSIGNED EPISODE (DAY {day_num} OF 100):
 - Pillar: {ep['pillar']}
 - Title: {ep['title']}
@@ -253,14 +254,14 @@ Return JSON with:
   Each scene has:
   - "bg": color
   - "tone": "excited" or "urgent"
-  - "voice": HIGH-ENERGY, EXPRESSIVE, PUNCHY Devanagari Hindi with '!' and '?' (1-2 short sentences; write numbers as digits like 300, 750; NEVER put '@' in "voice", say "The Biz Ticker")
-  - "caption": array of 2-4 Roman Hinglish chunks (4-6 words each, *starred* key words) that is an EXACT WORD-FOR-WORD transcription of "voice"—NEVER shorten or summarize!
+  - "voice": STRICTLY DEVANAGARI HINDI SCRIPT ONLY (e.g. "तुम्हारे नाम पे कोई फेक सिम या लोन तो नहीं चल रहा?") — NEVER write "voice" in Romanised Hinglish or English letters! High-energy, punchy conversational Hindi with '!' and '?', write numbers as digits like 300, 750, and say "The Biz Ticker" instead of '@'.
+  - "caption": array of 2-4 Romanised Hinglish chunks (4-6 words each, *starred* key words) that is an EXACT WORD-FOR-WORD Romanised Hinglish transcription of "voice"—NEVER shorten or summarize!
   - "visual": JSON object using viral_engine.html animated graphic types ONLY (title, day, tiko_intro, save, number, gauge, hbars, bars, stack, chips, flow, site, check, comment, follow, next) — crisp bold vector graphics & animated charts matching the viral reference style!
   REQUIRED SCENE FLOW (EXACTLY THIS ORDER):
   - Scene 1: "title" ({{"type":"title","badge":"DAY {day_num}","big":"3-4 WORDS MAX","size":170,"color":"yel","sub":"Urgent question hook?","card":"yel"}})
   - Scene 2: "day" ({{"type":"day","day":{day_num},"of":30,"sub":"Day {day_num} of making India's *youth* financially SMART"}})
-  - Scene 3: "tiko_intro" ({{"type":"tiko_intro","badge":"THE BIZ TICKER","sub":"Hi! I am *Tiko* & you're watching The Biz Ticker"}}) with "voice": "Hi! I am Tiko and you are watching The Biz Ticker!"
-  - Scene 4: "save" ({{"type":"save","sub":"Ye reel save kar lo, kaam aayegi!","tiko":false}}) — tied to a future need!
+  - Scene 3: "tiko_intro" ({{"type":"tiko_intro","badge":"THE BIZ TICKER","sub":"Hi! I am *Tiko* & you're watching The Biz Ticker"}}) with "voice": "हाय! मैं हूँ टिको और आप देख रहे हैं The Biz Ticker!"
+  - Scene 4: "save" ({{"type":"save","sub":"Ye reel save kar lo, kaam aayegi!","tiko":false}}) — tied to a future need (with "voice" in Devanagari Hindi, e.g. "ये रील अभी सेव कर लो, बहुत काम आएगी!")!
   - Scenes 5 to 9/10: 5-point animated checklist using ONLY these exact JSON schemas:
     * number: {{"type":"number","n":"9","label":"MAX SIMs PER USER","sub":"DoT official limit"}}
     * hbars: {{"type":"hbars","title":"Title","rows":[{{"label":"A","value":80,"text":"80%","color":"grn"}},{{"label":"B","value":20,"text":"20%","color":"red"}}]}}
@@ -392,6 +393,28 @@ Return JSON with:
 """
 
 
+def _ensure_devanagari_voice(spec: dict) -> dict:
+    scenes = spec.get("scenes") or []
+    missing = [i for i, sc in enumerate(scenes) if (sc.get("voice") or "").strip() and not re.search(r"[\u0900-\u097F]", sc["voice"])]
+    if not missing:
+        return spec
+    voices_in = {str(i): scenes[i]["voice"] for i in missing}
+    fix_prompt = (
+        "Convert each Hinglish/English voiceover line below into natural, high-energy conversational DEVANAGARI HINDI "
+        "(keep 'The Biz Ticker' and digits like 300, 750 as-is, never use '@', and preserve the exact meaning and punchiness). "
+        f"Return a JSON object mapping the same string keys to Devanagari Hindi strings: {json.dumps(voices_in, ensure_ascii=False)}"
+    )
+    try:
+        fixed = call_gemini(fix_prompt)
+        for i in missing:
+            val = fixed.get(str(i))
+            if isinstance(val, str) and re.search(r"[\u0900-\u097F]", val):
+                scenes[i]["voice"] = val.strip()
+    except Exception as e:
+        print(f"[warn] Devanagari voice repair skipped: {e}", file=sys.stderr, flush=True)
+    return spec
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Autonomous Reel & Video Story runner for @thebizticker")
     ap.add_argument("--slot", required=True, choices=ALL_SLOTS)
@@ -436,7 +459,8 @@ def main() -> int:
         print(json.dumps({"ok": True, "skipped": True, "reason": spec.get("reason", "Skipped")}))
         return 0
 
-    # Enforce deterministic voice & language rules
+    # Enforce deterministic voice, Devanagari audio script & language rules
+    spec = _ensure_devanagari_voice(spec)
     spec["lang"] = "hi"
     if is_story:
         spec["voice"] = "female"
