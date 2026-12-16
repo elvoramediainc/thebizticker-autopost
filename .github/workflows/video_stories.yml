@@ -2,10 +2,10 @@ name: The Biz Ticker - Video Stories Auto-Post
 
 on:
   schedule:
-    # 10:00 IST (04:30 UTC) - 20s Breaking News Video Story
-    - cron: "30 4 * * *"
-    # 16:00 IST (10:30 UTC) - 20s IPO Gyan Video Story
-    - cron: "30 10 * * *"
+    # 09:40 IST (04:10 UTC) -> live ~10:00 IST - 20s Breaking News Video Story
+    - cron: "10 4 * * *"
+    # 15:40 IST (10:10 UTC) -> live ~16:00 IST - 20s IPO Gyan Video Story
+    - cron: "10 10 * * *"
   workflow_dispatch:
     inputs:
       slot:
@@ -52,8 +52,8 @@ jobs:
             echo "id=${{ inputs.slot }}" >> "$GITHUB_OUTPUT"
           else
             case "${{ github.event.schedule }}" in
-              "30 4 * * *") echo "id=1000" >> "$GITHUB_OUTPUT" ;;
-              "30 10 * * *") echo "id=1600" >> "$GITHUB_OUTPUT" ;;
+              "10 4 * * *") echo "id=1000" >> "$GITHUB_OUTPUT" ;;
+              "10 10 * * *") echo "id=1600" >> "$GITHUB_OUTPUT" ;;
               *) echo "id=1000" >> "$GITHUB_OUTPUT" ;;
             esac
           fi

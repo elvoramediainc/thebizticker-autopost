@@ -154,6 +154,7 @@ async def _tts_save(text: str, voice: str, rate: str, pitch: str, out_path: Path
 
 
 _LAST_GEMINI_TTS_TS = 0.0
+_DEAD_TTS_MODELS: set[str] = set()
 
 
 def _gemini_tts_save(text: str, voice_name: str, tone_key: str, out_path: Path) -> None:
@@ -174,10 +175,13 @@ def _gemini_tts_save(text: str, voice_name: str, tone_key: str, out_path: Path) 
         "gemini-2.5-flash-preview-tts",
         "gemini-3.8-flash-tts",
         "gemini-3.8-flash-lite-tts",
+        "gemini-3.1-flash-tts-preview",
         "gemini-2.5-pro-preview-tts",
     ]
     last_err = None
     for model in tts_models:
+        if model in _DEAD_TTS_MODELS:
+            continue
         prompt_text = text if model.startswith("gemini-3.8-") else f"{style} {text}"
         payload = {
             "contents": [{"parts": [{"text": prompt_text}]}],
@@ -218,9 +222,14 @@ def _gemini_tts_save(text: str, voice_name: str, tone_key: str, out_path: Path) 
                         print(f"[gemini_tts] {last_err} (rate limit) — waiting 6s...", file=sys.stderr, flush=True)
                         time.sleep(6)
                         continue
+                    _DEAD_TTS_MODELS.add(model)
                     print(f"[gemini_tts] {last_err} — skipping...", file=sys.stderr, flush=True)
                     break
-                if e.code in (404, 500, 502, 503, 504):
+                if e.code == 404:
+                    _DEAD_TTS_MODELS.add(model)
+                    print(f"[gemini_tts] {last_err} — trying next TTS model...", file=sys.stderr, flush=True)
+                    break
+                if e.code in (500, 502, 503, 504):
                     print(f"[gemini_tts] {last_err} — trying next TTS model...", file=sys.stderr, flush=True)
                     break
                 raise RuntimeError(f"Gemini TTS failed: {last_err}")
@@ -272,11 +281,19 @@ def make_voices(spec: dict, out_dir: Path) -> list[dict]:
                     _gemini_tts_save(text, gemini_voice, tone_key, f)
                     used_gemini = True
                 except Exception as e:
-                    print(f"[make_voices] Gemini TTS fallback to edge-tts: {e}", file=sys.stderr, flush=True)
                     if "429" in str(e):
-                        gemini_tts_ok = False
-                        spec["voice_used"] = edge_voice
-                        print("[make_voices] Daily Gemini TTS quota hit (429); using edge-tts for remaining scenes.", file=sys.stderr, flush=True)
+                        print(f"[make_voices] Gemini TTS hit 429 ({e}); waiting 65s for RPM reset and retrying {gemini_voice}...", file=sys.stderr, flush=True)
+                        _DEAD_TTS_MODELS.clear()
+                        time.sleep(65)
+                        try:
+                            _gemini_tts_save(text, gemini_voice, tone_key, f)
+                            used_gemini = True
+                        except Exception as e2:
+                            print(f"[make_voices] Gemini TTS still 429 after 65s ({e2}); falling back to {edge_voice} so post still publishes.", file=sys.stderr, flush=True)
+                            gemini_tts_ok = False
+                            spec["voice_used"] = edge_voice
+                    else:
+                        print(f"[make_voices] Gemini TTS error ({e}); falling back to {edge_voice}.", file=sys.stderr, flush=True)
             if not used_gemini:
                 if hindi:
                     ht = HI_TONES.get(tone_key, HI_TONES["excited"])
