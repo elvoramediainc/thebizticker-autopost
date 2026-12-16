@@ -1,0 +1,123 @@
+{
+  "skip": false,
+  "lang": "hi",
+  "voice": "male",
+  "story_title": "Stock market today: NIFTY50 opens 100 points down; SENSEX below 84,200; IT stocks among top losers - Upstox",
+  "story_link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNXzZBMjM0VWpFYkduRjUtUjJpa2VLYlF2ZjNlZGRXaVdVZGwtTTNXS0xGNUpYR1NYbmRRUXFIWDNoLXFpWnVmYzQ4ZWRjRTFYSzd1emVxakl1MVlTRlptMUZmMmY2OHVEcjlCcTlWQi1SSURCUXA3aWd0Y1ctODRmMmNkdms4em5nVG9tS1FQQUdtNGZ1dTVuRGNfYlZPdUpGS3lpQ0p5RDB0YldmM1FIVGdWWnNycENpSm5nNHprOXZIcXl1TzVGeE9BM01nQjRIU2VrRFlfdkxCYXl1Yi02SFZCRWtGTG9EQ3c?oc=5",
+  "topic": "Market Open · 16 Dec 2026",
+  "source_line": "Source: Upstox",
+  "mood": "bearish",
+  "sector": "economy",
+  "share_to_feed": true,
+  "caption": "🚨 Dalal Street ki badi khabar! Nifty aur Sensex mein bhaari girawat!\n\n• Nifty 100 points down open hua hai!\n• Sensex 84,200 ke neeche phisal gaya hai!\n• IT stocks mein sabse badi bikwali dekhne ko mil rahi hai!\n\nComment mein batao aapka stock portfolio kaisa perform kar raha hai 👇\nFollow @thebizticker 📊 | Not financial advice.\nSource: Upstox\n\n#StockMarketIndia #Nifty50 #ShareMarketHindi #TheBizTicker #Sensex #TradingUpdate",
+  "scenes": [
+    {
+      "kicker": "MARKET OPEN ALERT",
+      "headline": "Is reel ko abhi *save aur share* kar lo!",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "Is reel ko abhi save aur share kar lo, warna ye zaroori market update miss ho jayega!",
+      "caption": [
+        "Is reel ko abhi",
+        "*save aur share* kar lo!",
+        "ye zaroori update miss ho jayega!"
+      ],
+      "image_query": "Bombay Stock Exchange Mumbai",
+      "visual": {
+        "type": "photo",
+        "stat": "84,200",
+        "note": "Sensex level",
+        "bullets": [
+          "Gap-down opening",
+          "Global cues weak"
+        ]
+      }
+    },
+    {
+      "kicker": "SENSEX & NIFTY UPDATE",
+      "headline": "Market mein *bhaari girawat*, Sensex hua neeche!",
+      "tone": "urgent",
+      "min_duration": 4.5,
+      "voice": "Aaj market ki shuruaat ekdum kamzor hui hai! Sensex 84,200 ke neeche trade kar raha hai!",
+      "caption": [
+        "Aaj market ki shuruaat",
+        "ekdum kamzor hui hai!",
+        "Sensex *84,200 ke neeche* trade kar raha hai!"
+      ],
+      "image_query": "stock market trading chart",
+      "visual": {
+        "type": "photo",
+        "stat": "84,199",
+        "note": "Sensex current",
+        "bullets": [
+          "Negative global cues",
+          "Profit booking seen"
+        ]
+      }
+    },
+    {
+      "kicker": "KEY LEVEL DROP",
+      "headline": "Nifty 50 khula hai *100 points down*!",
+      "tone": "serious",
+      "min_duration": 4.5,
+      "voice": "Nifty 50 ne lagbhag 100 points ki girawat ke saath red zone mein opening di hai!",
+      "caption": [
+        "Nifty 50 ne lagbhag",
+        "*100 points ki girawat* ke saath,",
+        "red zone mein opening di hai!"
+      ],
+      "visual": {
+        "type": "counter",
+        "to": 25800,
+        "prefix": "",
+        "suffix": " pts",
+        "label": "Nifty Opening Level"
+      }
+    },
+    {
+      "kicker": "SECTOR IN FOCUS",
+      "headline": "IT stocks ban gaye hain *top losers*!",
+      "tone": "urgent",
+      "min_duration": 4.5,
+      "voice": "Kounse stocks sabse zyada gir rahe hain? IT sector ke shares mein aaj zabardast bikwali hai!",
+      "caption": [
+        "Kounse stocks sabse zyada gir rahe hain?",
+        "IT sector ke shares mein",
+        "aaj *zabardast bikwali* hai!"
+      ],
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "icon": "📉",
+            "text": "IT Stocks Lead Losses"
+          },
+          {
+            "icon": "⚠️",
+            "text": "Negative GIFT Nifty Cues"
+          },
+          {
+            "icon": "🔻",
+            "text": "Broader Market Pressure"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "FINAL TAKE",
+      "headline": "The Biz Ticker par *bano alert*!",
+      "tone": "excited",
+      "min_duration": 4.5,
+      "voice": "Roz aise hi kaam ke market updates aur paise bachane ke tips chahiye? Toh abhi The Biz Ticker ko follow karo aur doston ke saath share karo!",
+      "caption": [
+        "Roz aise hi kaam ke updates chahiye?",
+        "Toh abhi *The Biz Ticker* ko follow karo",
+        "aur doston ke saath share karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Save, Share & Follow @thebizticker"
+      }
+    }
+  ]
+}
