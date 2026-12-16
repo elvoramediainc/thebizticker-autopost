@@ -41,6 +41,7 @@ jobs:
         run: |
           pip install -r requirements.txt
           playwright install chromium
+          sudo rm -f /etc/apt/sources.list.d/microsoft* || true
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-inter fonts-noto-core fonts-noto-color-emoji
 

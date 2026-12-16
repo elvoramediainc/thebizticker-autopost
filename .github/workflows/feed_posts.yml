@@ -38,6 +38,7 @@ jobs:
 
       - name: Install Chromium & fonts
         run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft* || true
           sudo apt-get update
           sudo apt-get install -y chromium-browser fonts-inter fonts-liberation || sudo apt-get install -y chromium fonts-liberation
 
