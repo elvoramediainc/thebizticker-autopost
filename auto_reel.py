@@ -419,6 +419,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Autonomous Reel & Video Story runner for @thebizticker")
     ap.add_argument("--slot", required=True, choices=ALL_SLOTS)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--ignore-gap", action="store_true")
     args = ap.parse_args()
 
     bt_poster.load_secrets()
@@ -427,7 +428,7 @@ def main() -> int:
 
     is_story = args.slot in STORY_SLOTS
     ctx = history_context(is_story=is_story)
-    if not ctx["gap_ok"] and not args.dry_run:
+    if not ctx["gap_ok"] and not args.dry_run and not args.ignore_gap:
         print(json.dumps({"ok": True, "skipped": True, "reason": "Within minimum post gap."}))
         return 0
 

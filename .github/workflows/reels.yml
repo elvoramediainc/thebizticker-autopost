@@ -30,6 +30,11 @@ on:
         required: false
         default: false
         type: boolean
+      ignore_gap:
+        description: "Ignore minimum post gap (force repost)"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -85,6 +90,9 @@ jobs:
           ARGS="--slot ${{ steps.slot.outputs.id }}"
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             ARGS="$ARGS --dry-run"
+          fi
+          if [ "${{ inputs.ignore_gap }}" = "true" ]; then
+            ARGS="$ARGS --ignore-gap"
           fi
           python3 auto_reel.py $ARGS
 
