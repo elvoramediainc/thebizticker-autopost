@@ -4,55 +4,61 @@
   "lang": "hi",
   "voice": "male",
   "series": "PAISA SMART",
-  "day": 2,
-  "concept": "SIM & Loan Fraud Check",
-  "topic": "PAISA SMART · DAY 2",
-  "story_title": "Paisa Smart: Day 2 — SIM & Loan Fraud Check",
-  "story_link": "https://thebizticker.local/paisa-smart/day-2",
-  "source_line": "Sources: DoT Sanchar Saathi / RBI",
+  "day": 3,
+  "concept": "UPI Collect & QR Scam Traps",
+  "topic": "PAISA SMART · DAY 3",
+  "story_title": "Paisa Smart: Day 3 — UPI Collect & QR Scam Traps",
+  "story_link": "https://thebizticker.local/paisa-smart/day-3",
+  "source_line": "Sources: NPCI / RBI",
   "mood": "neutral",
-  "caption": "Tumhare naam pe koi fake SIM ya loan toh nahi chal raha? 👇\n\n01. DoT Sanchar Saathi portal par jao.\n02. TAFCOP tool ka use karke active SIMs check karo.\n03. Agar koi anjaan SIM dikhe, toh turant block karo.\n04. CIBIL report nikal kar unknown loans check karo.\n05. RBI guidelines ke mutabiq fraud ki report karo.\n\nComment SIM & Share with a friend!\n\nPaisa Smart • Day 2/100 | Education only, not financial advice.\n\n#PaisaSmart #Day2 #TheBizTicker #FinanceInHindi #ScamDefense #SancharSaathi #FinancialLiteracy #StaySafe",
+  "caption": "Paisa receive karne ke liye kabhi UPI PIN daala hai? 🛑 Agar haan, toh account khaali ho sakta hai! NPCI aur RBI kehte hain ki paise receive karne ke liye kabhi PIN nahi daalna padta. Yeh scam kaise kaam karta hai aur kaise bachein? Dekhiye poori video! 👇\n\n01. UPI PIN sirf paise BHEJNE ke liye hota hai\n02. QR code scan karke paise kabhi nahi aate\n03. 'Collect Request' aate hi alert ho jao\n04. Anjaan link par kabhi UPI ID mat daalo\n05. Scam hone par turant 1930 par call karo\n\nComment UPI & Share with a friend! 🚀\n\nPaisa Smart • Day 3/100 | Education only, not financial advice.\n\n#PaisaSmart #Day3 #TheBizTicker #FinanceInHindi #UPI #ScamAlert #NPCI #SmartMoney",
   "scenes": [
     {
-      "bg": "yellow",
+      "bg": "red",
       "tone": "urgent",
-      "voice": "Tumhare naam pe koi fake SIM ya loan toh nahi chal raha?",
+      "voice": "पैसे भेजने के लिए कभी UPI PIN डाला है?",
       "caption": [
-        "Tumhare naam pe *koi fake SIM*",
-        "ya loan toh *nahi chal raha?*"
+        "Pैसे भेजने",
+        "के लिए",
+        "कभी UPI",
+        "PIN डाला है?"
       ],
       "visual": {
         "type": "title",
-        "badge": "DAY 2",
-        "big": "FAKE SIM FRAUD",
+        "badge": "DAY 3",
+        "big": "UPI SCAM TRAP",
         "size": 170,
         "color": "yel",
-        "sub": "Urgent question hook?",
+        "sub": "पैसे आने पर PIN मांगें तो सावधान!",
         "card": "yel"
-      }
-    },
-    {
-      "bg": "red",
-      "tone": "excited",
-      "voice": "Day 2 of making India's youth financially SMART!",
-      "caption": [
-        "Day 2 of making India's",
-        "*youth* financially *SMART!*"
-      ],
-      "visual": {
-        "type": "day",
-        "day": 2,
-        "of": 30,
-        "sub": "Day 2 of making India's *youth* financially SMART"
       }
     },
     {
       "bg": "dark",
       "tone": "excited",
-      "voice": "Hi! I am Tiko and you are watching The Biz Ticker!",
+      "voice": "Day 3 है India के युवाओं को financially SMART बनाने का!",
       "caption": [
-        "Hi! I am *Tiko* and",
-        "you are watching *The Biz Ticker!*"
+        "Day 3",
+        "hai India",
+        "ke yuvaon ko",
+        "SMART banane ka!"
+      ],
+      "visual": {
+        "type": "day",
+        "day": 3,
+        "of": 30,
+        "sub": "Day 3 of making India's *youth* financially SMART"
+      }
+    },
+    {
+      "bg": "purple",
+      "tone": "excited",
+      "voice": "हाय! मैं हूँ टिको और आप देख रहे हैं The Biz Ticker!",
+      "caption": [
+        "Hi! Main",
+        "hoon Tiko &",
+        "The Biz",
+        "Ticker dekh rahe ho!"
       ],
       "visual": {
         "type": "tiko_intro",
@@ -61,12 +67,14 @@
       }
     },
     {
-      "bg": "purple",
+      "bg": "yellow",
       "tone": "urgent",
-      "voice": "Ye reel save kar lo, warna baad mein bahut pachtaoge!",
+      "voice": "ये रील अभी सेव कर लो, बहुत काम आएगी!",
       "caption": [
-        "Ye reel *save kar lo*,",
-        "warna baad mein *bahut pachtaoge!*"
+        "Ye reel",
+        "abhi save",
+        "kar lo,",
+        "kaam aayegi!"
       ],
       "visual": {
         "type": "save",
@@ -75,73 +83,65 @@
       }
     },
     {
-      "bg": "green",
+      "bg": "blue",
       "tone": "urgent",
-      "voice": "Pahla step, DoT Sanchar Saathi portal par jao aur TAFCOP kholo.",
+      "voice": "पहला नियम, UPI PIN सिर्फ पैसे भेजने के लिए होता है!",
       "caption": [
-        "Pahla step, *DoT Sanchar Saathi*",
-        "portal par jao aur *TAFCOP kholo.*"
+        "Pehla niyam,",
+        "UPI PIN sirf",
+        "bhejne ke",
+        "liye hota hai!"
       ],
       "visual": {
-        "type": "site",
-        "url": "sancharsaathi.gov.in",
-        "title": "TAFCOP",
-        "value": "FREE",
-        "note": "Check active SIMs"
+        "type": "check",
+        "sub": "UPI PIN is only for sending money",
+        "cross": false
       }
     },
     {
-      "bg": "blue",
+      "bg": "green",
       "tone": "urgent",
-      "voice": "Doosra step, apne number se check karo ki tumhare naam par kitne SIMs active hain.",
+      "voice": "दूसरा नियम, QR कोड स्कैन करके कभी पैसे नहीं मिलते!",
       "caption": [
-        "Doosra step, apne *number se check*",
-        "karo ki kitne *SIMs active hain.*"
+        "Dusra niyam,",
+        "QR scan",
+        "karke paise",
+        "nahi milte!"
       ],
       "visual": {
-        "type": "number",
-        "n": "9",
-        "label": "MAX SIMs PER USER",
-        "sub": "DoT official limit"
+        "type": "flow",
+        "label": "RULE 2",
+        "label_color": "grn",
+        "from": "📷",
+        "to": "💸",
+        "sub": "QR scan never credits money"
       }
     },
     {
       "bg": "orange",
       "tone": "urgent",
-      "voice": "Teesra step, agar koi anjaan number dikhe toh use turant report karke block karo.",
+      "voice": "तीसरा नियम, Collect Request आते ही अलर्ट हो जाओ!",
       "caption": [
-        "Teesra step, agar koi *anjaan number*",
-        "dikhe toh use *turant block karo.*"
+        "Teesra niyam,",
+        "Collect Request",
+        "aate hi",
+        "alert ho jao!"
       ],
       "visual": {
-        "type": "flow",
-        "label": "STEP 3",
-        "label_color": "blu",
-        "from": "📱",
-        "to": "🛡️",
-        "sub": "Report unknown active SIMs"
-      }
-    },
-    {
-      "bg": "paper",
-      "tone": "urgent",
-      "voice": "Chautha step, apni CIBIL report nikal kar check karo ki koi fake loan toh nahi chal raha.",
-      "caption": [
-        "Chautha step, apni *CIBIL report*",
-        "nikal kar check karo *fake loan.*"
-      ],
-      "visual": {
-        "type": "gauge",
-        "title": "CIBIL SCORE CHECK",
-        "min": 300,
-        "max": 900,
-        "value": 750,
-        "min_label": "300",
-        "max_label": "900",
-        "pills": [
+        "type": "bars",
+        "title": "COLLECT REQUEST FRAUD",
+        "cols": [
           {
-            "text": "750+ Safe",
+            "label": "SAFE",
+            "value": 10,
+            "text": "10%",
             "color": "grn"
+          },
+          {
+            "label": "SCAM",
+            "value": 90,
+            "text": "90%",
+            "color": "red"
           }
         ]
       }
@@ -149,57 +149,76 @@
     {
       "bg": "red",
       "tone": "urgent",
-      "voice": "Panchwa step, RBI guidelines ke mutabiq cyber crime portal par turant complaint darj karo.",
+      "voice": "चौथा नियम, किसी भी अनजान लिंक पर UPI ID मत डालो!",
       "caption": [
-        "Panchwa step, *RBI guidelines*",
-        "ke mutabiq cyber *portal par complaint.*"
+        "Chautha niyam,",
+        "anjaan link par",
+        "UPI ID",
+        "mat daalo!"
       ],
       "visual": {
-        "type": "chips",
-        "label": "PORTAL",
-        "label_color": "blu",
+        "type": "stack",
+        "big": "4TH RULE",
+        "size": 150,
+        "color": "yel",
         "items": [
-          {
-            "text": "CyberCrime.gov.in",
-            "color": "grn"
-          },
-          {
-            "text": "RBI Sachet",
-            "color": "pur"
-          }
+          "No Random Links",
+          "Verify Sender",
+          "Stay Alert"
         ]
+      }
+    },
+    {
+      "bg": "purple",
+      "tone": "urgent",
+      "voice": "पांचवां नियम, फ्रॉड होते ही 1930 पर तुरंत कॉल करो!",
+      "caption": [
+        "Paanchwa niyam,",
+        "fraud hote hi",
+        "1930 par",
+        "call karo!"
+      ],
+      "visual": {
+        "type": "number",
+        "n": "1930",
+        "label": "CYBER CRIME HELPLINE",
+        "sub": "Call immediately within golden hour"
       }
     },
     {
       "bg": "dark",
       "tone": "excited",
-      "voice": "Comment box mein SIM likho aur pura checklist paao!",
+      "voice": "कमेंट में 'UPI' लिखो और ये 5 पॉइंट चेकलिस्ट भेजो!",
       "caption": [
-        "Comment box mein *SIM likho*",
-        "aur pura *checklist paao!*"
+        "Comment mein",
+        "'UPI' likho aur",
+        "checklist",
+        "share karo!"
       ],
       "visual": {
         "type": "comment",
-        "word": "SIM",
+        "word": "UPI",
         "list": {
           "title": "5-POINT CHECKLIST",
           "items": [
-            "Sanchar Saathi Portal",
-            "Check Active SIMs",
-            "Block Fake Numbers",
-            "CIBIL Loan Audit",
-            "Report to RBI/Cyber"
+            "PIN is for debit only",
+            "QR never receives funds",
+            "Beware of Collect Request",
+            "Never open fake links",
+            "Call 1930 if scammed"
           ]
         }
       }
     },
     {
-      "bg": "purple",
+      "bg": "blue",
       "tone": "excited",
-      "voice": "Roz ek naya money rule seekhne ke liye The Biz Ticker ko follow karo!",
+      "voice": "रोज़ एक नया money rule सीखने के लिए The Biz Ticker फॉलो करो!",
       "caption": [
-        "Roz ek naya *money rule*",
-        "seekhne ke liye *follow karo!*"
+        "Roz ek naya",
+        "money rule",
+        "seekho, The Biz",
+        "Ticker follow karo!"
       ],
       "visual": {
         "type": "follow",
@@ -208,18 +227,20 @@
       }
     },
     {
-      "bg": "yellow",
+      "bg": "red",
       "tone": "urgent",
-      "voice": "Paise receive karne ke liye kabhi UPI PIN daala hai?",
+      "voice": "पहली सैलरी आते ही सबसे पहले ये ३ काम करो!",
       "caption": [
-        "Paise receive karne ke liye",
-        "*kabhi UPI PIN daala hai?*"
+        "Pehli salary",
+        "aate hi",
+        "ye 3 kaam",
+        "zaroor karo!"
       ],
       "visual": {
         "type": "next",
-        "badge": "DAY 3 TOMORROW",
+        "badge": "DAY 4 TOMORROW",
         "icon": "🔥",
-        "sub": "Paise receive karne ke liye kabhi UPI PIN daala hai?"
+        "sub": "Pehli salary aate hi sabse pehle ye 3 kaam karo!"
       }
     }
   ]
