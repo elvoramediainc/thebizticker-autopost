@@ -140,7 +140,7 @@ def call_gemini(prompt: str) -> dict:
 def _common_reel_rules() -> str:
     return """LANGUAGE, ENERGY & VOICE RULES (STRICT):
 - "lang": "hi"
-- Every scene's "voice" MUST be HIGH-ENERGY, EXPRESSIVE, PUNCHY conversational Devanagari Hindi (like an excited top Indian finance creator—use exclamation marks '!' and questions '?', short energetic phrases, NEVER flat newsreader Hindi; write numbers as digits, e.g. 500, 75000; ALWAYS write "The Biz Ticker" instead of "@thebizticker" in "voice" so TTS never reads "at the rate").
+- Every scene's "voice" MUST be HIGH-ENERGY, EXPRESSIVE, PUNCHY conversational Devanagari Hindi (12-18 words max per scene so the full reel stays 45-65 seconds! Use '!' and '?', write numbers as digits like 500, 75000, and ALWAYS write "The Biz Ticker" instead of "@thebizticker" in "voice").
 - FINAL SCENE FOLLOW CTA (STRICT): End with an energetic, benefit-driven Follow CTA in "voice" (e.g. "Roz aise hi kaam ke market updates aur paise bachane ke tips chahiye? Toh abhi The Biz Ticker ko follow karo aur doston ke saath share karo!")—never a weak/generic closing!
 - Use "tone": "excited" or "urgent" on hooks and big numbers so the delivery is loud and energetic!
 - Every scene's "caption" (on-screen karaoke subtitles) MUST be an EXACT WORD-FOR-WORD Romanised Hinglish transcription of "voice" (every spoken word in the same order, split into 2-4 short chunks of 4-6 words each, wrap *key words* in stars—NEVER shorten or summarize the spoken sentence, so subtitles stay 100% in sync with the audio!).

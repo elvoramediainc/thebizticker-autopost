@@ -412,7 +412,7 @@ def render(spec: dict, upload: bool = True) -> dict:
     style = spec.get("style")
     viral = style == "viral"
     is_story = style == "story"
-    min_sc, max_sc, max_s = (3, 5, 25) if is_story else (4, 16, 90) if viral else (4, 10, 75)
+    min_sc, max_sc, max_s = (3, 5, 25) if is_story else (4, 16, 90) if viral else (4, 10, 90)
     if not min_sc <= len(scenes) <= max_sc:
         raise RuntimeError(f"Needs {min_sc}-{max_sc} scenes (got {len(scenes)})")
 
@@ -423,6 +423,35 @@ def render(spec: dict, upload: bool = True) -> dict:
 
     voices = make_voices(spec, out_dir)
     dur = sum(sc.get("duration", 3.6) for sc in scenes)
+    if dur > max_s and voices:
+        tempo = min(1.35, max(1.05, dur / (max_s - 1.0)))
+        print(f"[render] Total {dur:.1f}s > {max_s}s — speeding up voiceover by {tempo:.2f}x", file=sys.stderr, flush=True)
+        clip_by_idx = {}
+        for c in voices:
+            p = Path(c["file"])
+            fast_p = p.with_name(p.stem + "-fast.mp3")
+            subprocess.run(
+                ["ffmpeg", "-y", "-i", str(p), "-filter:a", f"atempo={tempo:.3f}", "-c:a", "libmp3lame", "-q:a", "2", str(fast_p)],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.PIPE,
+            )
+            fast_p.replace(p)
+            idx_num = int(p.stem.split("-")[1]) - 1
+            clip_by_idx[idx_num] = str(p)
+        t = 0.0
+        new_clips = []
+        for i, sc in enumerate(scenes):
+            if i in clip_by_idx:
+                secs = audio_seconds(Path(clip_by_idx[i]))
+                sc["voice_dur"] = round(secs, 2)
+                if sc.get("word_times"):
+                    sc["word_times"] = [round(wt / tempo, 3) for wt in sc["word_times"]]
+                sc["duration"] = round(max(2.0, 0.25 + secs + 0.3), 2)
+                new_clips.append({"file": clip_by_idx[i], "start": round(t + 0.25, 3)})
+            t += sc.get("duration", 3.6)
+        voices = new_clips
+        dur = sum(sc.get("duration", 3.6) for sc in scenes)
     if dur > max_s:
         raise RuntimeError(f"With voice the video is {dur:.1f}s – keep under {max_s}s")
     if dur < 10:
