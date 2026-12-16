@@ -1,0 +1,68 @@
+{
+  "skip": false,
+  "style": "story",
+  "lang": "hi",
+  "voice": "female",
+  "story_title": "Breaking Story: GAIL Shares Crash 7% (16 Dec 2026)",
+  "story_link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxQRUpyRnc3Z3JmVV81OHpXdlRBUHQ0MExObVhrWjBGX0R0LUlNTTRURkdmUXI0WW1TZEtoN1N1eEkwQmFzVlpITVVtSG1mQUh6YnpYbFR0aTRIbFpWY3NlY3Z6UVFRQWlzODZacVVIZE82RG5lMl9ySmo1cm56M0F1RUlacWtYTFJOYjY4X3ktd01hRkI5VEJvT1l5UG55TmpmWnZoYkJjN2hXOGkyTmM4Y1lWcWFfeXYyQ1hNX3JhdTh2UEVTWXUyOUNHaVh4eWlQSUZZLTVqZGRZdi1ZNkhfMVB6Z1RFX3JiRUFMV3JRZ3VhRjRUeFFDeWY3OFY1NXlUTlFzckRCX0s5al8zaTZkc3RR0gGXAkFVX3lxTE9DQldablhXbGxQZUptOUpRUzdPUFV3VEo3OXpDYWI2N2JLWHRQaXd6RG13bElRNUt6bTRkZUhKZ0VYSTJYaFMtMGJ0ZUhGV3NPZjNGcXJLUTVOQlpsYnVuaEZ0Ty1sdF85ZGZ0Ul9RRGJqTmx4akJGay03WWtGUlFCTFBtQ2dxYk5qeHdkbGtlVUJHS2VPRmlETkNXV0ZJWjY5RVFWSE9CeDB1ek5SRTU0dzBNYjRGWUxsS0VrMFpfMTJvWUs4LVBqSzRhd2hXQXJTR2VacTF1TDF6emtkNkJXVUtDci0wdFZZYk14MWhhekhVVXRGc3htY21JdGVXS190MjllLVd0VFV6VzZOczd3Rmp3VWprRQ?oc=5",
+  "topic": "BREAKING NEWS · 16 Dec 2026",
+  "source_line": "Source: Livemint",
+  "mood": "neutral",
+  "sector": "economy",
+  "scenes": [
+    {
+      "kicker": "BREAKING",
+      "headline": "GAIL SHARES CRASH 7%",
+      "tone": "urgent",
+      "min_duration": 5.0,
+      "voice": "Arre baap re, GAIL ke shares mein achanak 7 percent ki *bhaari giraawat* kyun aayi hai?",
+      "caption": [
+        "Arre baap re, GAIL ke shares",
+        "mein achanak 7 percent ki",
+        "*bhaari giraawat* kyun aayi hai?"
+      ],
+      "image_query": "GAIL India office building",
+      "visual": {
+        "type": "photo",
+        "stat": "-7% CRASH",
+        "note": "Valuation Concerns"
+      }
+    },
+    {
+      "kicker": "FULL UPDATE",
+      "headline": "VALUATION CONCERNS TRIGGER FALL",
+      "tone": "curious",
+      "min_duration": 10.0,
+      "voice": "JPMorgan ne valuation upside par sawaal uthaye hain! Kya investors ko abhi stock hold karna chahiye?",
+      "caption": [
+        "JPMorgan ne valuation upside par",
+        "sawaal uthaye hain! Kya investors",
+        "ko abhi stock hold karna chahiye?"
+      ],
+      "image_query": "Stock market red chart",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "JPMorgan questions valuation upside",
+          "Investors worried about recovery"
+        ]
+      }
+    },
+    {
+      "kicker": "FOLLOW",
+      "headline": "SAVE & SHARE KARO",
+      "tone": "friendly",
+      "min_duration": 4.0,
+      "voice": "Aise hi tez market aur IPO updates roz paane ke liye abhi The Biz Ticker ko Follow karo aur share karo!",
+      "caption": [
+        "Aise hi tez market updates",
+        "roz paane ke liye abhi",
+        "*The Biz Ticker* ko Follow karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker"
+      }
+    }
+  ]
+}
