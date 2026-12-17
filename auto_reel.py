@@ -155,6 +155,11 @@ def _common_reel_rules() -> str:
 HOOK & COVER RULES (STRICT):
 - Scene 1 (0-3s) MUST open with a sharp number, contradiction, or curiosity-gap hook (e.g. "Sensex 600 points kyun gira?" or "₹10,000 SIP ka yeh rule koi nahi batata!").
 - NEVER put "Save & Share", "Save for quick reference", "Share with fellow traders", or follow CTAs on Scene 1 or the cover image. Move ALL Save / Share / Follow CTAs strictly to the FINAL scene only.
+- Also include these 4 top-level JSON fields for the dedicated high-CTR Instagram Explore cover thumbnail (safe-zone cropped for 3:4 & 1:1 grid previews):
+  * "cover_badge": short 2-3 word label (e.g. "MARKET OPEN", "BIG MOVE", "EXPLAINER")
+  * "cover_stat": ONE eye-catching number/figure (e.g. "-620 PTS", "₹50,000", "3x JUMP")
+  * "cover_headline": 3-5 word MAX scroll-stopping headline in Hinglish/English with *stars* on 1-2 power words (e.g. "SENSEX *KYUN GIRA* AAJ?")
+  * "cover_sub": 5-8 word curiosity-gap teaser (NEVER a "save/share" line!)
 - Deliver high-search-intent facts people actually search for in this slot so they stay till the end.
 
 IMAGES + BALANCED SCREEN RULE:
@@ -252,6 +257,10 @@ Return JSON with:
 - "series": "PAISA SMART"
 - "day": {day_num}
 - "concept": "{ep['title']}"
+- "cover_badge": "PAISA SMART · DAY {day_num}"
+- "cover_stat": "<1 big number/hook e.g. ₹50,000 or 9 SIMs>"
+- "cover_headline": "<3-5 word scroll-stopping hook with *stars* on power word>"
+- "cover_sub": "<5-8 word curiosity-gap teaser, NO save/share text>"
 - "topic": "PAISA SMART · DAY {day_num}"
 - "story_title": "Paisa Smart: Day {day_num} — {ep['title']}"
 - "story_link": "https://thebizticker.local/paisa-smart/day-{day_num}"
@@ -460,6 +469,12 @@ def _qa_and_sanitize(spec: dict, is_story: bool = False) -> dict:
         spec["caption"] = _clean_text_glitches(spec["caption"])
     if spec.get("story_title"):
         spec["story_title"] = _clean_text_glitches(spec["story_title"])
+    for cf in ("cover_badge", "cover_stat", "cover_headline", "cover_sub"):
+        if spec.get(cf):
+            val = _clean_text_glitches(str(spec[cf]))
+            if _COVER_CTA_RE.search(val):
+                val = _COVER_CTA_RE.sub("", val).strip(" !,.-·|")
+            spec[cf] = val
 
     scenes = spec.get("scenes") or []
     # Drop leaked filler intro scenes (tiko_intro / save / day) on Paisa Smart viral reels

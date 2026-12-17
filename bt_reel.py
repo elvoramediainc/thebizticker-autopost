@@ -356,17 +356,181 @@ def build_html(spec: dict, out_dir: Path) -> Path:
     return p
 
 
-def render_video(page_path: Path, mp4_path: Path, cover_path: Path, cover_t: float, voices: list[dict], track: Path | None, music_vol: float) -> float:
+def _cover_stars(text: str, accent: str) -> str:
+    safe = b.esc(text or "")
+    return re.sub(
+        r"\*([^*]+)\*",
+        lambda m: f'<span style="color:{accent}">{m.group(1)}</span>',
+        safe,
+    )
+
+
+def _pick_cover_image(spec: dict) -> str:
+    for sc in spec.get("scenes") or []:
+        if sc.get("image"):
+            return sc["image"]
+        vis = sc.get("visual")
+        if isinstance(vis, dict) and vis.get("image"):
+            return vis["image"]
+    return ""
+
+
+def _build_cover_html(spec: dict) -> str:
+    """Build a 1080x1920 high-CTR Reel cover with all key elements inside the 3:4 & 1:1 Explore safe zone."""
+    style = spec.get("style") or ""
+    mood = str(spec.get("mood") or "neutral").lower()
+    scenes = spec.get("scenes") or [{}]
+    s0 = scenes[0] if scenes else {}
+    vis0 = s0.get("visual") if isinstance(s0.get("visual"), dict) else {}
+
+    if style == "viral":
+        bg_top, bg_bot, accent, badge_bg, badge_fg = "#0B0F1A", "#111827", "#FACC15", "#FACC15", "#090D16"
+        default_badge = f"PAISA SMART · DAY {spec.get('day', '')}".strip(" ·")
+    elif mood == "bearish":
+        bg_top, bg_bot, accent, badge_bg, badge_fg = "#160609", "#090B10", "#F87171", "#EF4444", "#FFFFFF"
+        default_badge = spec.get("topic") or "MARKET ALERT"
+    elif mood == "bullish":
+        bg_top, bg_bot, accent, badge_bg, badge_fg = "#051910", "#070B12", "#4ADE80", "#16A34A", "#FFFFFF"
+        default_badge = spec.get("topic") or "MARKET OPEN"
+    else:
+        bg_top, bg_bot, accent, badge_bg, badge_fg = "#071124", "#090C14", "#FACC15", "#2563EB", "#FFFFFF"
+        default_badge = spec.get("topic") or "THE BIZ TICKER"
+
+    badge = (spec.get("cover_badge") or default_badge).upper()
+    badge = re.sub(r"\s*·\s*\d{2}\s+[A-Za-z]{3}\s+\d{4}$", "", badge).strip()[:28]
+
+    raw_hl = (
+        spec.get("cover_headline")
+        or (vis0.get("big") if style == "viral" else None)
+        or s0.get("headline")
+        or spec.get("concept")
+        or spec.get("story_title")
+        or "BIG MARKET UPDATE"
+    )
+    raw_hl = re.sub(r"^(Market Open|Explainer|Paisa Smart|Viral)\s*:\s*", "", str(raw_hl), flags=re.I).strip()
+    hl_words = raw_hl.split()
+    if len(hl_words) > 7:
+        raw_hl = " ".join(hl_words[:7])
+    hl_len = len(raw_hl.replace("*", ""))
+    hl_size = 114 if hl_len <= 18 else 98 if hl_len <= 28 else 84 if hl_len <= 38 else 72
+
+    cover_stat = str(spec.get("cover_stat") or vis0.get("stat") or "").strip()
+    if not cover_stat and style == "viral" and spec.get("day"):
+        cover_stat = f"DAY {spec['day']}"
+    if not cover_stat:
+        for sc in scenes[:3]:
+            v = sc.get("visual")
+            if isinstance(v, dict) and v.get("stat"):
+                cover_stat = str(v["stat"]).strip()
+                break
+
+    cover_sub = str(
+        spec.get("cover_sub")
+        or (vis0.get("sub") if style == "viral" else None)
+        or vis0.get("note")
+        or ""
+    ).strip()
+    if len(cover_sub.split()) > 10:
+        cover_sub = " ".join(cover_sub.split()[:10]) + "…"
+
+    bg_img = _pick_cover_image(spec)
+    photo_layer = (
+        f'<img src="{bg_img}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.12) saturate(1.1) brightness(0.62);">'
+        if bg_img else ""
+    )
+
+    logo_path = HERE / "assets/bt-logo.png"
+    logo_html = (
+        f'<img src="{data_uri(logo_path)}" alt="" style="width:62px;height:62px;border-radius:14px;">'
+        if logo_path.exists()
+        else '<div style="width:62px;height:62px;border-radius:14px;background:#22C55E;"></div>'
+    )
+
+    tiko_path = TIKO / TIKO_BY_MOOD.get(mood, TIKO_BY_MOOD["neutral"])
+    tiko_html = (
+        f'<img src="{data_uri(tiko_path)}" alt="" style="position:absolute;right:56px;bottom:340px;width:270px;height:auto;'
+        f'filter:drop-shadow(0 16px 32px rgba(0,0,0,0.65));opacity:0.95;z-index:2;">'
+        if tiko_path.exists()
+        else ""
+    )
+
+    stat_html = (
+        f'<div style="display:inline-flex;align-items:center;gap:14px;padding:16px 34px;border-radius:20px;'
+        f'background:rgba(9,13,22,0.84);border:3px solid {accent};box-shadow:0 16px 40px rgba(0,0,0,0.5);">'
+        f'<span style="font-family:\'Inter\',\'Helvetica Neue\',Arial,sans-serif;font-weight:900;font-size:66px;line-height:1;'
+        f'letter-spacing:-2px;color:{accent};">{b.esc(cover_stat)}</span></div>'
+        if cover_stat else ""
+    )
+
+    sub_html = (
+        f'<div style="max-width:700px;font-family:\'Inter\',\'Helvetica Neue\',Arial,sans-serif;font-weight:700;font-size:40px;line-height:1.28;'
+        f'color:#F1F5F9;text-shadow:0 4px 18px rgba(0,0,0,0.88);">{_cover_stars(cover_sub, accent)}</div>'
+        if cover_sub else ""
+    )
+
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+  html,body{{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:{bg_bot};font-family:'Inter','Noto Sans','Helvetica Neue',Arial,sans-serif;}}
+  *{{box-sizing:border-box;}}
+</style></head>
+<body>
+<div style="position:relative;width:1080px;height:1920px;background:linear-gradient(165deg,{bg_top} 0%,{bg_bot} 100%);overflow:hidden;">
+  {photo_layer}
+  <div style="position:absolute;inset:0;background:radial-gradient(circle at 82% 28%, {accent}28 0%, transparent 48%),linear-gradient(180deg, rgba(6,9,16,0.78) 0%, rgba(6,9,16,0.58) 38%, rgba(6,9,16,0.88) 76%, rgba(6,9,16,0.96) 100%);"></div>
+  <div style="position:absolute;left:0;top:290px;width:12px;height:1340px;background:linear-gradient(180deg,transparent,{accent},transparent);opacity:0.9;"></div>
+
+  <!-- Explore / 3:4 / 1:1 SAFE ZONE: y=345..1525, x=78..1002 -->
+  <div style="position:relative;z-index:3;width:100%;height:100%;padding:345px 78px 395px;display:flex;flex-direction:column;justify-content:space-between;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;">
+      <div style="display:flex;align-items:center;gap:16px;">
+        {logo_html}
+        <div style="font-weight:900;font-size:30px;letter-spacing:2.5px;color:#FFFFFF;text-shadow:0 2px 12px rgba(0,0,0,0.8);">THE BIZ TICKER</div>
+      </div>
+      <div style="padding:12px 24px;border-radius:999px;background:{badge_bg};color:{badge_fg};font-weight:900;font-size:25px;letter-spacing:1.5px;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,0.45);">
+        {b.esc(badge)}
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;align-items:flex-start;gap:30px;margin:auto 0;">
+      {stat_html}
+      <h1 style="margin:0;max-width:900px;font-weight:900;font-size:{hl_size}px;line-height:0.98;letter-spacing:-3px;color:#FFFFFF;text-transform:uppercase;text-shadow:0 10px 30px rgba(0,0,0,0.88);">
+        {_cover_stars(raw_hl, accent)}
+      </h1>
+      <div style="width:140px;height:10px;border-radius:999px;background:{accent};"></div>
+      {sub_html}
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;">
+      <div style="display:inline-flex;align-items:center;gap:12px;padding:14px 28px;border-radius:999px;background:rgba(255,255,255,0.14);border:1.5px solid rgba(255,255,255,0.3);font-weight:800;font-size:26px;color:#FFFFFF;letter-spacing:0.8px;">
+        <span style="color:{accent};">▶</span> WATCH NOW
+      </div>
+      <div style="font-weight:800;font-size:26px;color:rgba(255,255,255,0.82);letter-spacing:1px;">
+        @thebizticker
+      </div>
+    </div>
+  </div>
+  {tiko_html}
+</div>
+</body></html>"""
+
+
+def render_video(page_path: Path, mp4_path: Path, cover_path: Path, cover_t: float, voices: list[dict], track: Path | None, music_vol: float, cover_html_path: Path | None = None) -> float:
     video_only = mp4_path.with_name("video_only.mp4")
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
         page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
+        if cover_html_path and cover_html_path.exists():
+            page.goto(f"file://{cover_html_path}", wait_until="load")
+            page.wait_for_timeout(350)
+            page.screenshot(path=str(cover_path), type="jpeg", quality=93)
         page.goto(f"file://{page_path}", wait_until="load")
         total = float(page.evaluate("window.ready()"))
         fps = 24 if total > 45 else 30
-        page.evaluate(f"window.render({cover_t})")
-        page.screenshot(path=str(cover_path), type="jpeg", quality=92)
+        if not (cover_html_path and cover_html_path.exists()):
+            page.evaluate(f"window.render({cover_t})")
+            page.screenshot(path=str(cover_path), type="jpeg", quality=92)
 
         total_frames = max(1, int(round(total * fps)))
         print(f"[render_video] {total:.1f}s @ {fps}fps = {total_frames} frames", file=sys.stderr, flush=True)
@@ -482,11 +646,24 @@ def render(spec: dict, upload: bool = True) -> dict:
 
     page = build_html(spec, out_dir)
     mp4, cover = out_dir / "reel.mp4", out_dir / "cover.jpg"
+    cover_html = None
+    if not is_story:
+        cover_html = out_dir / "cover.html"
+        cover_spec = dict(spec)
+        try:
+            html_txt = page.read_text()
+            m_spec = re.search(r"const\s+(?:SPEC|DATA)\s*=\s*(\{.*?\});", html_txt, re.S)
+            if m_spec:
+                parsed = json.loads(m_spec.group(1))
+                cover_spec["scenes"] = parsed.get("scenes", cover_spec.get("scenes", []))
+        except Exception:
+            pass
+        cover_html.write_text(_build_cover_html(cover_spec))
     cover_t = float(spec.get("cover_time", min(2.2, scenes[0].get("duration", 3.6) - 0.4)))
     track = pick_music(spec)
     music_vol = float(spec.get("music_volume", 0.16 if voices else 0.6))
 
-    render_video(page, mp4, cover, cover_t, voices, track, music_vol)
+    render_video(page, mp4, cover, cover_t, voices, track, music_vol, cover_html_path=cover_html)
 
     out = {
         "ok": True,
