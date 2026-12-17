@@ -1,0 +1,74 @@
+{
+  "skip": false,
+  "style": "story",
+  "lang": "hi",
+  "voice": "female",
+  "story_title": "IPO Gyan Story: Gray Market Trap (17 Dec 2026)",
+  "story_link": "https://thebizticker.local/ipo-gyan/2026-12-17",
+  "topic": "IPO GYAN · 17 Dec 2026",
+  "source_line": "Source: SEBI Guidelines",
+  "mood": "neutral",
+  "sector": "ipo",
+  "scenes": [
+    {
+      "kicker": "IPO GYAN",
+      "headline": "GMP Se Bachke Raho!",
+      "tone": "urgent",
+      "min_duration": 4.5,
+      "voice": "Kya aap bhi Grey Market Premium dekh kar IPO me paise lagate ho?",
+      "caption": [
+        "Kya aap bhi *Grey Market*",
+        "Premium",
+        "dekh kar IPO me paise",
+        "lagate ho?"
+      ],
+      "image_query": "stock market trading screen",
+      "visual": {
+        "type": "photo",
+        "stat": "GMP TRAP",
+        "note": "Beware of unregulated data"
+      }
+    },
+    {
+      "kicker": "FULL UPDATE",
+      "headline": "SEBI Ki Strict Chetanhani",
+      "tone": "curious",
+      "min_duration": 8.0,
+      "voice": "SEBI ne unregulated GMP platforms par shikanja kas diya hai! Asli listing gains ke liye hamesha financials check karo.",
+      "caption": [
+        "SEBI ne *unregulated GMP platforms*",
+        "par",
+        "shikanja kas diya hai!",
+        "Asli listing gains ke liye",
+        "hamesha financials check karo."
+      ],
+      "image_query": "business news analysis charts",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "SEBI targets unregulated GMP sources",
+          "Focus on company fundamentals, not hype"
+        ]
+      }
+    },
+    {
+      "kicker": "FOLLOW",
+      "headline": "SAVE & *SHARE* KARO",
+      "tone": "friendly",
+      "min_duration": 4.0,
+      "voice": "Aise hi tez market aur IPO updates roz paane ke liye abhi The Biz Ticker ko Follow karo aur share karo!",
+      "caption": [
+        "Aise hi tez market aur",
+        "IPO updates",
+        "roz paane ke liye abhi",
+        "The Biz Ticker",
+        "ko Follow karo aur share",
+        "karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker"
+      }
+    }
+  ]
+}
