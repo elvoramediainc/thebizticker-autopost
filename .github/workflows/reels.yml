@@ -4,12 +4,8 @@ on:
   schedule:
     # 08:40 IST (03:10 UTC) -> live ~09:00 IST - Stock market open (Sensex, Nifty)
     - cron: "10 3 * * *"
-    # 10:40 IST (05:10 UTC) -> live ~11:00 IST - Daily News Reel (number-heavy)
-    - cron: "10 5 * * *"
     # 16:40 IST (11:10 UTC) -> live ~17:00 IST - Paisa Smart Viral Hindi Checklist
     - cron: "10 11 * * *"
-    # 18:40 IST (13:10 UTC) -> live ~19:00 IST - IPOs, startups & funding
-    - cron: "10 13 * * *"
     # 20:10 IST (14:40 UTC) -> live ~20:30 IST - Daily Explainer (puzzle hook)
     - cron: "40 14 * * *"
   workflow_dispatch:
@@ -67,9 +63,7 @@ jobs:
           else
             case "${{ github.event.schedule }}" in
               "10 3 * * *") echo "id=0900" >> "$GITHUB_OUTPUT" ;;
-              "10 5 * * *") echo "id=1100" >> "$GITHUB_OUTPUT" ;;
               "10 11 * * *") echo "id=1700" >> "$GITHUB_OUTPUT" ;;
-              "10 13 * * *") echo "id=1900" >> "$GITHUB_OUTPUT" ;;
               "40 14 * * *") echo "id=2030" >> "$GITHUB_OUTPUT" ;;
               *) echo "id=0900" >> "$GITHUB_OUTPUT" ;;
             esac
