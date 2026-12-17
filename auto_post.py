@@ -6,6 +6,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -100,6 +101,22 @@ def call_gemini(prompt: str) -> dict:
             try:
                 with urllib.request.urlopen(req, timeout=90) as r:
                     data = json.loads(r.read().decode("utf-8"))
+                raw_text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                if raw_text.startswith("```"):
+                    raw_text = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_text, flags=re.I | re.S).strip()
+                try:
+                    return json.loads(raw_text, strict=False)
+                except json.JSONDecodeError:
+                    repaired = re.sub(r'\\(?!["\\/bfnrt]|u[0-9a-fA-F]{4})', r'\\\\', raw_text)
+                    return json.loads(repaired, strict=False)
+            except (json.JSONDecodeError, KeyError, IndexError, TypeError) as e:
+                last_err = bt_poster.redact(f"Gemini invalid JSON ({model}): {e}")
+                if attempt < len(delays):
+                    wait = delays[attempt]
+                    print(f"[call_gemini] {last_err} — retrying in {wait}s...", file=sys.stderr)
+                    time.sleep(wait)
+                    continue
+                print(f"[call_gemini] {model} returned invalid JSON repeatedly — falling back to next model...", file=sys.stderr)
                 break
             except urllib.error.HTTPError as e:
                 body = e.read().decode("utf-8", "replace")
@@ -125,16 +142,7 @@ def call_gemini(prompt: str) -> dict:
                     continue
                 print(f"[call_gemini] {model} connection failed — falling back to next model...", file=sys.stderr)
                 break
-        if data is not None:
-            break
-    if data is None:
-        raise RuntimeError(last_err or "Gemini API failed across all models")
-
-    try:
-        text = data["candidates"][0]["content"]["parts"][0]["text"]
-        return json.loads(text)
-    except Exception as e:
-        raise RuntimeError(f"Failed to parse Gemini JSON response: {e}")
+    raise RuntimeError(last_err or "Gemini API failed across all models")
 
 
 def build_prompt(slot_cfg: dict, news_items: list[dict], used_today: list[str]) -> str:

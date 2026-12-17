@@ -109,7 +109,24 @@ def call_gemini(prompt: str) -> dict:
             try:
                 with urllib.request.urlopen(req, timeout=60) as r:
                     data = json.loads(r.read().decode("utf-8"))
-                return json.loads(data["candidates"][0]["content"]["parts"][0]["text"])
+                raw_text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                if raw_text.startswith("```"):
+                    raw_text = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_text, flags=re.I | re.S).strip()
+                try:
+                    return json.loads(raw_text, strict=False)
+                except json.JSONDecodeError:
+                    # Repair stray backslashes / malformed \uXXXX escapes often emitted in Hindi JSON
+                    repaired = re.sub(r'\\(?!["\\/bfnrt]|u[0-9a-fA-F]{4})', r'\\\\', raw_text)
+                    return json.loads(repaired, strict=False)
+            except (json.JSONDecodeError, KeyError, IndexError, TypeError) as e:
+                last_err = bt_poster.redact(f"Gemini invalid JSON ({model}): {e}")
+                if attempt < len(delays):
+                    wait = delays[attempt]
+                    print(f"[call_gemini] {last_err} — retrying in {wait}s...", file=sys.stderr, flush=True)
+                    time.sleep(wait)
+                    continue
+                print(f"[call_gemini] {model} returned invalid JSON repeatedly — falling back to next model...", file=sys.stderr, flush=True)
+                break
             except urllib.error.HTTPError as e:
                 err_body = e.read().decode("utf-8", "replace")[:300]
                 last_err = bt_poster.redact(f"Gemini API error ({model}, {e.code}): {err_body}")
