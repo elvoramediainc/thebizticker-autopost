@@ -1,0 +1,152 @@
+{
+  "skip": false,
+  "lang": "hi",
+  "voice": "male",
+  "story_title": "Stock Market Today: Gift Nifty, India-EU Trade Deal To Gol Rates; Five Key Factors That May Drive Sensex, Nifty 50 On December 17 - NDTV Profit",
+  "story_link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNeElFcjJCa2x4TTlzTG1GOXZPcjBlQXRYVElvb1Zpdko0aGZQUTloTXJzLUhjMERRYk9kSE9KV3FIQVFYRVd6dTE1bU85UjhmRFZtRkI3X2p0MFNlVEs2QnQzTlcyOXF0UDZqYWxCcmRIdHo2ME5uOW10SE1sMERqMTJKcHFXb3Z6N19CV25ZRXkyOEVaN2otTk9fMDNDU3lDNmZ1S2FOdHMtLWVBZXJEd0pjTHVhUGJHLS1IelB1MHBzenpkcmVWb002aHE4ekRxWUkxOUlvdU9fVTd3ZmV6dEc0MGpFVElJSzVDbW1WZGVZOV80VHpzZEU4UlVOQdIBhgJBVV95cUxQaWNreE12R0E1U0xkYmM1dHE3SmRheXI2T1YydzNwbVNlenVWTE5TcnRUYTJYT3NDeGFyVF9XSjJFM3E0Q0UxMk1JZXdIZEM1XzAzell6MGlWOUZDX3p2ekRqWVI5UnBDdzM5Y0pManE2LVdHUTM1SlJRVHViaDRWRmltT3dnYkFkX0tUY2FUeEFZUGFrMVZITnRKSndFY0ZfVlVWOTVzM1RuZHFxeElMX0YwVE5WWmh5SjFIcjY1NHVfc3FteEUyRHdmWnpydGlhMzRqNzJ4SzM1dU51WTdtS2xsTXRmUVdBbExpQWxYcHN3TDVhUDRQTWNXdk1GeERUMkoySjRR?oc=5",
+  "topic": "Market Open · 17 Dec 2026",
+  "source_line": "Source: NDTV Profit",
+  "mood": "bearish",
+  "sector": "economy",
+  "share_to_feed": true,
+  "caption": "⚠️ Gift Nifty 115 points down!\n\nMarket experts are watching Gift Nifty, India-EU Trade Deal, and global cues closely today after Sensex plunged 923 points in the previous session.\n\nWhat are your trades for today? Let's discuss in the comments 👇\n\nFollow @thebizticker 📊 | Not financial advice.\nSource: NDTV Profit\n\n#StockMarketIndia #Nifty50 #Sensex #ShareMarketHindi #TheBizTicker",
+  "scenes": [
+    {
+      "kicker": "MARKET OPEN ALERT",
+      "headline": "*Save & Share* This Vital Update!",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "इस रील को अभी सेव और शेयर कर लो, वरना ये ज़रूरी अपडेट मिस हो जाएगा!",
+      "caption": [
+        "Is *reel ko abhi* save",
+        "aur share *kar lo*, warna ye",
+        "zaroori update *miss* ho jayega!"
+      ],
+      "image_query": "Bombay Stock Exchange Mumbai",
+      "visual": {
+        "type": "photo",
+        "stat": "25,700",
+        "note": "Nifty under pressure",
+        "bullets": [
+          "Gift Nifty down 115 pts",
+          "Global cues mixed today"
+        ]
+      }
+    },
+    {
+      "kicker": "GIFT NIFTY CUES",
+      "headline": "*115 Points Down* At Open!",
+      "tone": "urgent",
+      "min_duration": 4.0,
+      "voice": "गिफ्ट निफ़्टी 115 points गिर चुका है! इंडियन मार्केट की वीक ओपनिंग के पूरे संकेत हैं!",
+      "caption": [
+        "Gift Nifty *115 points* gir chuka",
+        "hai! Indian market ki *weak opening*",
+        "ke pure sanket hain!"
+      ],
+      "visual": {
+        "type": "counter",
+        "to": 115,
+        "prefix": "-",
+        "suffix": " pts",
+        "label": "Gift Nifty Fall"
+      }
+    },
+    {
+      "kicker": "YESTERDAY'S CRASH",
+      "headline": "*Sensex Plunged* 923 Points!",
+      "tone": "serious",
+      "min_duration": 4.0,
+      "voice": "कल के सेशन में सेंसेक्स 923 points टूट कर 25700 के नीचे सेटल हुआ था!",
+      "caption": [
+        "Kal ke session *mein Sensex* 923",
+        "points toot kar *25700* ke neeche",
+        "settle *hua* tha!"
+      ],
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": "Sensex Drop",
+            "value": 923,
+            "prefix": "-",
+            "suffix": " pts"
+          },
+          {
+            "label": "Nifty",
+            "value": 25700,
+            "prefix": "",
+            "suffix": ""
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "KEY TRIGGERS",
+      "headline": "*India-EU Trade Deal* In Focus!",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "मदर ऑफ़ ऑल डील्स यानी इंडिया-यू ट्रेड डील और ग्लोबल फ़ैक्टर्स पर आज सबकी नज़र रहेगी!",
+      "caption": [
+        "Mother of all deals yaani India-EU",
+        "trade deal aur *global factors* par",
+        "aaj sabki *nazar* rahegi!"
+      ],
+      "image_query": "Indian rupee currency notes",
+      "visual": {
+        "type": "photo",
+        "stat": "EU Deal",
+        "note": "Key market driver",
+        "bullets": [
+          "India-EU trade pact focus",
+          "Gol rates & inflation cues"
+        ]
+      }
+    },
+    {
+      "kicker": "WHAT TO DO",
+      "headline": "*Trade Safe* Today!",
+      "tone": "urgent",
+      "min_duration": 4.0,
+      "voice": "मार्केट में वोलैटिलिटी बहुत हाई है, इसलिए ट्रेड करते वक़्त स्ट्रिक्ट स्टॉप लॉस ज़रूर लगाना!",
+      "caption": [
+        "Market mein *volatility* bahut high",
+        "hai, isliye *trade karte waqt*",
+        "strict stop loss *zaroor* lagana!"
+      ],
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "icon": "⚠️",
+            "text": "High market volatility"
+          },
+          {
+            "icon": "🛡️",
+            "text": "Use strict stop loss"
+          },
+          {
+            "icon": "📊",
+            "text": "Watch key support levels"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "THE BIZ TICKER",
+      "headline": "*Follow The Biz Ticker* Now!",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "रोज़ ऐसे ही काम के मार्केट अपडेट्स चाहिए? तो अभी The Biz Ticker को फॉलो करो और दोस्तों के साथ शेयर करो!",
+      "caption": [
+        "Roz aise hi kaam ke market",
+        "updates chahiye? Toh abhi The Biz",
+        "Ticker ko *follow karo* aur share karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Save, Share & Follow @thebizticker"
+      }
+    }
+  ]
+}
