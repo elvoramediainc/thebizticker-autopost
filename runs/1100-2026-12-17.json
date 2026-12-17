@@ -1,0 +1,134 @@
+{
+  "skip": false,
+  "lang": "hi",
+  "voice": "male",
+  "story_title": "India's Stock Rally Just Hit A 6-Year High. But Half The Sectors Are Still Trading At A Valuation Discount - NDTV Profit",
+  "story_link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxPOEgxWmF5UDI4V3V1MGdyR0doQ0VFVklJR29faDk4MUxoZlM3bEptcTZvSjQyM1h5NFBodWtHWUJwTFBIdlBQaUo0SVBiMWpWTGVhNF83SUMyRlhqWDl1MkRBYi01QVlzbG5xclNJdmRKbTlvTjV0TWsxd3ZsQ2VRdElwUVlVZmRzaTh0M3pIeDNZSUZlT3JmcmduSUFQTW1tdUVDaWRWRW1tc1c2SEVRaGZ0YzdhTnJKTVd3S2VsU1ZXVWg1YXJOeXRVR096bmhSS0hVNDliZEhLUUdnZjluMWNOdmNKclF2V0FQZ29yMHAyR0w3MkdVT0loeWdtWHdoYzlLUVluYVY4ZE9lWFJEVHhJeTV2Vm94aW5pNEdUZ9IBpwJBVV95cUxQaGxKX0Y5SXFTUzF0dW54YjdCTklrZEpfWWNsLUxxdHJnYUZGWGxtMnFMVnotZnBlWWU1aW8xUmhYVVV1nFQVi1wTWVOMllXMFMyMkE4ZnNnZnlUNzRlTThDQUdKTy05Y3RLcFNvbHd5TWFXSXQ3NmFoM1pocElWWVJrV3Vsdk02THBqMnBSWC1VU2R6VWwtZ0JUaGtOM1Nydmt1MGhnUDFTQXBQUkltcERIX3U2RDVZNXpZV1hpVkFLdUJaMXVYcFdEY19CZmVKNmcyRXR0blFtQU44TFBvUkhWc0djc2x2UVM4WjhMNWFlREwxWDBoZTRnMS1zOWpBenQ4Zkw1akg5ak81OUYyYk96aVJIbWQ4R1piZEc4cmNXOWgyeF9R?oc=5",
+  "topic": "Daily News · 17 Dec 2026",
+  "source_line": "Source: NDTV Profit",
+  "mood": "bullish",
+  "sector": "Stock Market",
+  "share_to_feed": true,
+  "caption": "🔥 India stock rally hits 6 year high! 🚀\n\n📊 Half the sectors still trade at massive discounts!\n💡 Major valuation gaps revealed in latest market data.\n\nKiska kiska stock portfolio green hai? Comments mein batao! 👇\n\nFollow @thebizticker 📊 | Not financial advice.\nSource: NDTV Profit\n\n#StockMarketIndia #Nifty50 #ShareMarketHindi #TheBizTicker #IndianEconomy",
+  "scenes": [
+    {
+      "kicker": "IMPORTANT UPDATE",
+      "headline": "*Save And Share* This Market Reel Now!",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "इस रील को अभी सेव और शेयर कर लो, वरना ये ज़रूरी अपडेट मिस हो जाएगा!",
+      "caption": [
+        "Is *reel* ko abhi",
+        "*save* aur *share* kar lo,",
+        "warna ye *zaroori update*",
+        "miss ho jayega!"
+      ],
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "icon": "💾",
+            "text": "Save for quick reference"
+          },
+          {
+            "icon": "🔄",
+            "text": "Share with fellow traders"
+          },
+          {
+            "icon": "📈",
+            "text": "Top market insights inside"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "MARKET MILESTONE",
+      "headline": "India Stock Rally Hits *6-Year High*!",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "इंडिया का स्टॉक रैली अभी-अभी 6 साल के हाई पर पहुंच गया है!",
+      "caption": [
+        "India ka *stock rally*",
+        "abhi abhi *6 saal ke high*",
+        "par pahunch gaya hai!"
+      ],
+      "image_query": "Bombay Stock Exchange Mumbai",
+      "visual": {
+        "type": "counter",
+        "to": 6,
+        "prefix": "",
+        "suffix": " Years",
+        "label": "Stock Rally Record High"
+      }
+    },
+    {
+      "kicker": "VALUATION GAP",
+      "headline": "*Half The Sectors* Still At Discount!",
+      "tone": "urgent",
+      "min_duration": 4.0,
+      "voice": "लेकिन हैरानी की बात ये है कि आधे सेक्टर अभी भी डिस्काउंटेड वैल्यूएशन पर मिल रहे हैं!",
+      "caption": [
+        "Lekin hairani ki baat yeh hai ki",
+        "*aadhe sectors* abhi bhi",
+        "*discounted valuation* par mil rahe hain!"
+      ],
+      "image_query": "Indian stock market trading floor",
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": "Rally High",
+            "value": 100,
+            "prefix": "",
+            "suffix": "%"
+          },
+          {
+            "label": "Discounted",
+            "value": 50,
+            "prefix": "",
+            "suffix": "%"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "INVESTOR INSIGHT",
+      "headline": "Big Opportunity In *Undervalued Stocks* Today",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "क्या आपके पोर्टफोलियो में भी ये अंडरवैल्यूड स्टॉक शामिल हैं? The Biz Ticker पर देखते रहो!",
+      "caption": [
+        "Kya aapke *portfolio* mein bhi",
+        "ye *undervalued stocks* shamil hain?",
+        "The Biz Ticker par dekhte raho!"
+      ],
+      "visual": {
+        "type": "photo",
+        "stat": "50%",
+        "note": "Sectors at discount",
+        "bullets": [
+          "Massive valuation gaps",
+          "Long term entry point",
+          "Smart money shifting focus"
+        ]
+      }
+    },
+    {
+      "kicker": "OUTRO",
+      "headline": "Follow *The Biz Ticker* For Daily Updates",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "रोज़ ऐसे ही काम के मार्केट अपडेट्स चाहिए? तो अभी The Biz Ticker को फॉलो करो!",
+      "caption": [
+        "Roz aise hi kaam ke",
+        "*market updates* chahiye?",
+        "Toh abhi The Biz Ticker ko",
+        "*follow* karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Save, Share & Follow @thebizticker"
+      }
+    }
+  ]
+}
