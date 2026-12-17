@@ -1,0 +1,191 @@
+{
+  "skip": false,
+  "style": "explainer",
+  "lang": "hi",
+  "voice": "male",
+  "concept": "Bellwether Stock Effect",
+  "story_title": "Explainer: Why Accenture Moves Indian IT Stocks (17 Dec 2026)",
+  "story_link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNc2NyYktfeGVfaXcxN3oyUWE0azRmQ1g4LWtjUjdfcEVtS2k0Z3BjVEFmSTllLVU1MnlJVWJHVWQyYUN1d0E2Slg0RXJnQ1BuMTctTnMtT1BsQ2d2QVFPaU5MZ1Mtd24ydmZmTV8yU2hBOGpzRmZXTWhHLUZxV3ktY1hrNlhSbjIwSTBrTGgzZ21OYzc5ZTZMYm5Lc2tVTGFlbWtoU191bHpiUWZQdEN1VWZJUHVscmtLM3dUZElaQUdnelE?oc=5",
+  "topic": "Explainer · IT Sector",
+  "source_line": "Sources: Kotak Neo · 17 Dec 2026",
+  "mood": "neutral",
+  "sector": "it",
+  "share_to_feed": true,
+  "cover_badge": "MARKET EXPLAINER",
+  "cover_stat": "IT SELLOFF",
+  "cover_headline": "ACCENTURE SE *IT STOCKS* KYUN GIRE?",
+  "cover_sub": "TCS aur Infosys par iska sidha asar kyun hota hai",
+  "caption": "TCS aur Infosys se pehle Accenture par nazar kyun hoti hai? 📉 Indian IT majors ke Q3 earnings January mein aate hain, par December mein hi selling pressure dikhne lagta hai.\nAccenture ka fiscal cycle September se shuru hota hai, isliye iske Q1 numbers US tech budgets ka pehla advance preview dete hain.\nOverseas revenue 50% se zyada hone ke kaaran Accenture ki deal guidance sidha Nifty IT ke sentiments ko affect karti hai. Kya aap earnings se pehle global IT bellwethers track karte hain? Batao comments mein 👇 Follow @thebizticker 📊 | Not financial advice.\nSource: Kotak Neo #NiftyIT #TCS #Infosys #Accenture #StockMarketIndia #TheBizTicker",
+  "scenes": [
+    {
+      "bg": "black",
+      "kicker": "MARKET PUZZLE",
+      "headline": "TCS-Infosys bina earnings ke *kyun gire*?",
+      "source": "Kotak Neo",
+      "tone": "urgent",
+      "min_duration": 5.0,
+      "voice": "TCS aur Infosys ke results January mein hain, phir bhi December mein IT stocks kyun gir rahe hain?",
+      "caption": [
+        "*TCS aur Infosys*",
+        "ke results *January mein* hain",
+        "phir bhi *December mein*",
+        "IT stocks *kyun gir rahe*",
+        "hain?"
+      ],
+      "visual": {
+        "type": "photo",
+        "stat": "IT SELLOFF",
+        "note": "Quarterly results se pehle pressure",
+        "bullets": [
+          "TCS aur Infosys par selling",
+          "Global earnings ka advance impact"
+        ]
+      },
+      "image_query": "Tata Consultancy Services office Mumbai"
+    },
+    {
+      "bg": "paper",
+      "kicker": "THE TRIGGER",
+      "headline": "Asli vajah: Accenture ke *Q1 results*!",
+      "source": "Kotak Neo",
+      "tone": "curious",
+      "min_duration": 5.0,
+      "voice": "Asli vajah hai Accenture! Global IT giant ke Q1 results kal aane wale hain!",
+      "caption": [
+        "*Asli vajah*",
+        "hai *Accenture*!",
+        "Global *IT giant ke*",
+        "*Q1 results* kal",
+        "aane *wale hain*!"
+      ],
+      "visual": {
+        "type": "strike",
+        "not": "Indian IT Domestic Slowdown",
+        "but": "Accenture Global Q1 Results",
+        "highlight": 1,
+        "reveal_at": 2.0
+      },
+      "image_query": "Accenture corporate office building"
+    },
+    {
+      "bg": "blue",
+      "kicker": "BELLWETHER EFFECT",
+      "headline": "Global IT ka *advance preview*!",
+      "source": "Kotak Neo",
+      "tone": "excited",
+      "min_duration": 5.0,
+      "voice": "Accenture ka fiscal year alag hai! Iske Q1 results se US tech spending ka pata chalta hai!",
+      "caption": [
+        "*Accenture ka* fiscal",
+        "year *alag hai*!",
+        "Iske *Q1 results* se",
+        "US tech spending ka",
+        "*pata chalta* hai!"
+      ],
+      "visual": {
+        "type": "versus",
+        "left": {
+          "name": "Accenture",
+          "label": "Fiscal Year",
+          "value": "Sep - Aug",
+          "color": "dark"
+        },
+        "right": {
+          "name": "Indian IT",
+          "label": "Fiscal Year",
+          "value": "Apr - Mar",
+          "color": "yel"
+        }
+      }
+    },
+    {
+      "bg": "paper",
+      "kicker": "REVENUE EXPOSURE",
+      "headline": "Indian IT ka 50% revenue *US se*!",
+      "source": "Kotak Neo",
+      "tone": "urgent",
+      "min_duration": 5.0,
+      "voice": "Indian IT companies ka 50% se zyada revenue US aur European enterprise clients se aata hai!",
+      "caption": [
+        "*Indian IT companies* ka",
+        "*50% se zyada*",
+        "revenue US aur European",
+        "enterprise clients se",
+        "*aata hai*!"
+      ],
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": "US & Europe Client Share",
+            "value": 55,
+            "prefix": "",
+            "suffix": "%"
+          },
+          {
+            "label": "Domestic & Other Share",
+            "value": 45,
+            "prefix": "",
+            "suffix": "%"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "paper",
+      "kicker": "MARKET IMPACT",
+      "headline": "Guidance cut hui toh *selloff pakka*!",
+      "source": "Kotak Neo",
+      "tone": "curious",
+      "min_duration": 5.0,
+      "voice": "Agar Accenture ne revenue guidance ghatai, toh Indian IT ke deal wins par bhi shanka badh jayegi!",
+      "caption": [
+        "Agar *Accenture ne*",
+        "revenue *guidance ghatai*",
+        "toh *Indian IT ke*",
+        "deal wins par bhi",
+        "*shanka badh jayegi*!"
+      ],
+      "visual": {
+        "type": "formula",
+        "parts": [
+          "Accenture Guidance",
+          "IT Tech Budgets",
+          "Nifty IT Reaction"
+        ],
+        "ops": [
+          "→",
+          "="
+        ],
+        "result": "Stock Impact",
+        "result_label": "Bellwether Effect",
+        "note": "Global tech cuts trigger local selloff"
+      }
+    },
+    {
+      "bg": "black",
+      "kicker": "SMART INVESTING",
+      "headline": "Accenture effect ko *track karein*?",
+      "source": "Kotak Neo",
+      "tone": "excited",
+      "min_duration": 5.0,
+      "voice": "Roz aise hi smart market insights aur stock explainers ke liye The Biz Ticker ko abhi follow karo!",
+      "caption": [
+        "Roz aise hi smart",
+        "*market insights* aur",
+        "stock explainers ke liye",
+        "*The Biz Ticker* ko",
+        "abhi *follow karo*!"
+      ],
+      "visual": {
+        "type": "question",
+        "text": "Kya aap IT earnings se pehle *Accenture guidance* track karte hain?",
+        "recap": [
+          "Accenture gives advance preview",
+          "Guides Q3 sentiment for Indian IT"
+        ],
+        "disclaimer": "Not investment advice."
+      }
+    }
+  ]
+}
