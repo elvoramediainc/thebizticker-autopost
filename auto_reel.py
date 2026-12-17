@@ -172,11 +172,12 @@ def _common_reel_rules() -> str:
 HOOK & COVER RULES (STRICT):
 - Scene 1 (0-2s) MUST open with a sharp number, contradiction, or curiosity-gap hook (e.g. "Sensex 600 points kyun gira?" or "Profit bada, par share price kyun gira?").
 - NEVER put "Save & Share", "Save for quick reference", "Share with fellow traders", or follow CTAs on Scene 1 or the cover image. Move ALL Save / Share / Follow CTAs strictly to the FINAL scene only.
-- Also include these 4 top-level JSON fields for the dedicated high-CTR Instagram Explore cover thumbnail (safe-zone cropped for 3:4 & 1:1 grid previews):
+- Also include these top-level JSON fields for the dedicated high-CTR Instagram Explore cover thumbnail + first comment engagement:
   * "cover_badge": short 2-3 word label (e.g. "MARKET OPEN", "BIG MOVE", "EXPLAINER")
   * "cover_stat": ONE eye-catching number/figure (e.g. "-620 PTS", "₹50,000", "3x JUMP")
   * "cover_headline": 3-5 word MAX scroll-stopping headline in Hinglish/English with *stars* on 1-2 power words (e.g. "SENSEX *KYUN GIRA* AAJ?")
   * "cover_sub": 5-8 word curiosity-gap teaser (NEVER a "save/share" line!)
+  * "first_comment": ONE short, polarizing/easy either-or Hinglish question to post immediately as our first comment (e.g. "Aaj Nifty green band hoga ya red? Green 💚 ya Red 🔴" or "Tumhara CIBIL 750+ hai ya kam? Number comment karo 👇")
 - Deliver high-search-intent facts, hard official limits, or money math people actually Save and Share.
 
 IMAGES + STOCK VIDEOS RULE (PEXELS / PIXABAY):

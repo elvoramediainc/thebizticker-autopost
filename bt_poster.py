@@ -842,6 +842,23 @@ def upload_github_file(src_path: Path, rel_subdir: str, filename: str) -> dict:
     return {"file": str(dest), "secure_url": raw_url, "rel_path": rel_path}
 
 
+def _post_first_comment(media_id: str, spec: dict, tok: str) -> dict:
+    """Post a short, low-friction opinion question as the first comment to break the ice."""
+    text = (spec.get("first_comment") or "").strip()
+    if not text:
+        style = spec.get("style") or ""
+        if style == "viral":
+            text = "Sachi batana — isme se kaunsa rule aap pehle se follow karte ho? Number reply karo 👇"
+        elif style == "explainer":
+            text = "Aapka take kya hai — yeh move overreaction hai ya real risk? Reply karo 👇"
+        else:
+            text = "Aaj market ka mood kya lag raha hai — Green 💚 ya Red 🔴? Comment karo!"
+    try:
+        return graph(f"{media_id}/comments", "POST", {"message": text, "access_token": tok}, retry=False)
+    except Exception as e:
+        return {"error": redact(str(e))[:200]}
+
+
 def publish_reel(spec: dict, video_url: str, cover_url: str | None = None) -> dict:
     def run():
         tok = token()
@@ -855,7 +872,10 @@ def publish_reel(spec: dict, video_url: str, cover_url: str | None = None) -> di
             q["cover_url"] = cover_url
         c = create_container(q, tok)
         wait_for_container(c["id"], tok, max_wait=600)
-        return publish_container(c["id"], tok)
+        pub = publish_container(c["id"], tok)
+        if pub.get("id"):
+            pub["first_comment"] = _post_first_comment(pub["id"], spec, tok)
+        return pub
 
     return guarded_publish("publish_reel", "reel", spec, run)
 
