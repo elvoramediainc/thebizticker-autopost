@@ -1,0 +1,71 @@
+{
+  "skip": false,
+  "style": "story",
+  "lang": "hi",
+  "voice": "female",
+  "story_title": "Breaking Story: India-EU Trade Deal & Stock Market Drivers (17 Dec 2026)",
+  "story_link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE13eUZFdTFjQUFKSmQ5OVpacTRkRmhOOFFwSU5WTUkwdG13ZGZiLUk4T3BvYUlXZi05YWRldWFQRzlaZ24xTWhCdnhLWW53bHlJYUh6aGl5UjVHUjg?oc=5",
+  "topic": "BREAKING NEWS · 17 Dec 2026",
+  "source_line": "Source: NDTV Profit",
+  "mood": "neutral",
+  "sector": "economy",
+  "scenes": [
+    {
+      "kicker": "BREAKING",
+      "headline": "STOCK MARKET CRUCIAL FACTORS",
+      "tone": "urgent",
+      "min_duration": 5.0,
+      "voice": "अरे रुको! स्टॉक मार्केट में ये 5 बड़ी चीजें रोज़ आपका पैसा हिला रही हैं, वीडियो एंड तक ज़रूर देखना!",
+      "caption": [
+        "Arre *ruko*!",
+        "Stock market mein ye *5 badi cheezein*",
+        "roz aapka paisa *hila* rahi hain,",
+        "video end tak *zaroor dekhna*!"
+      ],
+      "image_query": "Indian stock market trading floor",
+      "visual": {
+        "type": "photo",
+        "stat": "5 KEY FACTORS",
+        "note": "Market Drivers"
+      }
+    },
+    {
+      "kicker": "FULL UPDATE",
+      "headline": "GIFT NIFTY & TRADE DEAL",
+      "tone": "curious",
+      "min_duration": 10.0,
+      "voice": "आज गिफ्ट निफ्टी और इंडिया-ईयू ट्रेड डील की खबरों का बड़ा असर है! सेंसेक्स और निफ्टी 50 की चाल पर इनका सीधा असर पड़ेगा।",
+      "caption": [
+        "Aaj Gift Nifty aur *India-EU trade deal*",
+        "ki khabron ka *bada asar* hai!",
+        "Sensex aur Nifty 50 ki chaal par",
+        "inka *seedha asar* padega."
+      ],
+      "image_query": "NSE Bombay Stock Exchange building",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "Gift Nifty & India-EU Deal Focus",
+          "Sensex & Nifty 50 Key Movement"
+        ]
+      }
+    },
+    {
+      "kicker": "FOLLOW",
+      "headline": "SAVE & SHARE KARO",
+      "tone": "friendly",
+      "min_duration": 4.5,
+      "voice": "ऐसे ही तेज़ मार्केट और आईपीओ अपडेट्स रोज़ पाने के लिए अभी The Biz Ticker को फॉलो करो और शेयर करो!",
+      "caption": [
+        "Aise hi tez market aur",
+        "IPO updates roz *paane ke liye*",
+        "abhi The Biz Ticker ko",
+        "Follow karo aur *share karo*!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker"
+      }
+    }
+  ]
+}
