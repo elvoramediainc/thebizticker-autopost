@@ -69,6 +69,8 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           GITHUB_BRANCH: main
         run: |
           ARGS="--slot ${{ steps.slot.outputs.id }}"

@@ -1,0 +1,45 @@
+name: The Biz Ticker - DM Auto-Reply
+
+on:
+  schedule:
+    # Poll new comments every 15 minutes and send Private Reply DMs with real Reel tips
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  dm_reply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Configure Git identity
+        run: |
+          git config user.name "thebizticker-bot"
+          git config user.email "bot@thebizticker.local"
+
+      - name: Run bt_dm_autoreply.py
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 bt_dm_autoreply.py
+
+      - name: Commit replied comment log
+        run: |
+          git add data/
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update dm auto-reply log [skip ci]"
+            git pull --rebase origin main || true
+            git push origin main
+          fi

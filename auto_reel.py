@@ -157,31 +157,31 @@ def call_gemini(prompt: str) -> dict:
 def _common_reel_rules() -> str:
     return """LANGUAGE, ENERGY & VOICE RULES (STRICT):
 - "lang": "hi"
-- Every scene's "voice" MUST be HIGH-ENERGY, EXPRESSIVE, PUNCHY conversational Devanagari Hindi (12-18 words max per scene so the full reel stays 45-65 seconds! Use '!' and '?', write numbers as digits like 500, 75000, and ALWAYS write "The Biz Ticker" instead of "@thebizticker" in "voice").
-- FINAL SCENE FOLLOW CTA (STRICT): End with an energetic, benefit-driven Follow CTA in "voice" (e.g. "Roz aise hi kaam ke market updates aur paise bachane ke tips chahiye? Toh abhi The Biz Ticker ko follow karo aur doston ke saath share karo!")—never a weak/generic closing!
+- Every scene's "voice" MUST be HIGH-ENERGY, EXPRESSIVE, PUNCHY conversational Devanagari Hindi (10-15 words max per scene so the full reel stays 30-42 seconds for high completion rate! Use '!' and '?', write numbers as digits like 500, 75000, NEVER repeat the same word twice in a row like "कल कल", and ALWAYS write "The Biz Ticker" instead of "@thebizticker" in "voice").
+- FINAL SCENE ENGAGEMENT & FOLLOW CTA (STRICT): Ask ONE easy either/or or number opinion question viewers can answer in 1 second (e.g. "Tumhara CIBIL 750+ hai ya kam?" / "Aaj Nifty green band hoga ya red?" / "TCS ya Infosys — kiska risk zyada?"), plus a specific-person share hook ("Apne us dost ko bhejo jo...") and Follow CTA to The Biz Ticker. NEVER ask for fake DM keywords like "Comment SALARY" because there is no manual checklist sender!
 - Use "tone": "excited" or "urgent" on hooks and big numbers so the delivery is loud and energetic!
-- Every scene's "caption" (on-screen karaoke subtitles) MUST be an EXACT WORD-FOR-WORD Romanised Hinglish transcription of "voice" (every spoken word in the same order, split into short punchy chunks of 3-5 words each, wrap *key words* in stars—NEVER put more than 5 words in a single chunk, and NEVER shorten or summarize the spoken sentence, so subtitles stay 100% in sync with the audio!).
-- Instagram "caption" MUST be Romanised Hinglish:
-  1. Hook line (<=90 chars, 1 emoji)
+- Every scene's "caption" (on-screen karaoke subtitles) MUST be an EXACT WORD-FOR-WORD Romanised Hinglish transcription of "voice", grouped into balanced 3-5 word phrase strings (e.g. ["Pehli *salary* aate hi", "ye *3 kaam* karo!"] — NEVER 1 word per array item, NEVER more than 5 words in one chunk, NEVER shorten or summarize the spoken sentence!).
+- Instagram "caption" MUST be Romanised Hinglish with clean line breaks:
+  1. Hook line (<=90 chars, 1 emoji, number + contradiction)
   2. 2-4 crisp Hinglish lines with searchable facts/numbers (no buy/sell advice)
-  3. Comment CTA ending with 👇
+  3. One easy either/or comment question ending with 👇
   4. "Follow @thebizticker 📊 | Not financial advice."
   5. "Source: <publisher>"
   6. 4-6 specific hashtags (e.g. #StockMarketIndia #Nifty50 #ShareMarketHindi #TheBizTicker)
 
 HOOK & COVER RULES (STRICT):
-- Scene 1 (0-3s) MUST open with a sharp number, contradiction, or curiosity-gap hook (e.g. "Sensex 600 points kyun gira?" or "₹10,000 SIP ka yeh rule koi nahi batata!").
+- Scene 1 (0-2s) MUST open with a sharp number, contradiction, or curiosity-gap hook (e.g. "Sensex 600 points kyun gira?" or "Profit bada, par share price kyun gira?").
 - NEVER put "Save & Share", "Save for quick reference", "Share with fellow traders", or follow CTAs on Scene 1 or the cover image. Move ALL Save / Share / Follow CTAs strictly to the FINAL scene only.
 - Also include these 4 top-level JSON fields for the dedicated high-CTR Instagram Explore cover thumbnail (safe-zone cropped for 3:4 & 1:1 grid previews):
   * "cover_badge": short 2-3 word label (e.g. "MARKET OPEN", "BIG MOVE", "EXPLAINER")
   * "cover_stat": ONE eye-catching number/figure (e.g. "-620 PTS", "₹50,000", "3x JUMP")
   * "cover_headline": 3-5 word MAX scroll-stopping headline in Hinglish/English with *stars* on 1-2 power words (e.g. "SENSEX *KYUN GIRA* AAJ?")
   * "cover_sub": 5-8 word curiosity-gap teaser (NEVER a "save/share" line!)
-- Deliver high-search-intent facts people actually search for in this slot so they stay till the end.
+- Deliver high-search-intent facts, hard official limits, or money math people actually Save and Share.
 
-IMAGES + BALANCED SCREEN RULE:
-- Include "image_query" (2-5 English words for a real editorial photo matching the exact Indian company/topic, e.g. "Bombay Stock Exchange Mumbai", "Reserve Bank of India Mumbai", "Indian rupee currency notes") on at least 2-3 scenes.
-- Use "visual": {"type":"photo","stat":"<actual figure>","note":"<4-6 word Hinglish takeaway>","bullets":["<real fact 1>","<real fact 2>"]} so the real photo and text appear balanced in the SAME frame (no generic filler bullets, no separate image-only frames, no AI-looking clutter)."""
+IMAGES + STOCK VIDEOS RULE (PEXELS / PIXABAY):
+- Include "image_query" (2-4 clean, visual English stock-video keywords, e.g. "stock market ticker", "indian rupee cash", "mumbai skyline office", "young professional laptop", "credit card payment") on EVERY scene that shows a photo/video background — avoid obscure company names or historical crash terms.
+- Use "visual": {"type":"photo","stat":"<actual figure>","note":"<4-6 word Hinglish takeaway>","bullets":["<real fact 1>","<real fact 2>"]} so the real stock visual and text appear balanced in the SAME frame."""
 
 
 def prompt_market_open(ctx: dict, news_items: list[dict]) -> str:
@@ -283,17 +283,18 @@ Return JSON with:
 - "story_link": "https://thebizticker.local/paisa-smart/day-{day_num}"
 - "source_line": "Sources: {ep['sources']}"
 - "mood": "neutral"
-- "caption": Hinglish caption (Hook + 👇, 01-05 checklist, "Comment {ep['keyword']} & Share with a friend!", "Paisa Smart • Day {day_num}/100 | Education only, not financial advice.", 6-8 hashtags including #PaisaSmart #Day{day_num} #TheBizTicker #FinanceInHindi)
+- "caption": Hinglish caption with clean line breaks (Hook + 👇, 01-05 crisp checklist, one easy either/or opinion question for comments — NEVER fake "Comment KEYWORD" prompts, "Paisa Smart • Day {day_num}/100 | Education only, not financial advice.", 6-8 hashtags including #PaisaSmart #Day{day_num} #TheBizTicker #FinanceInHindi)
 - "scenes": 9-10 punchy scenes (45-60s total). Never repeat the same "bg" twice in a row (choose from yellow, red, dark, paper, purple, green, blue, orange).
   Each scene has:
   - "bg": color
   - "tone": "excited" or "urgent"
   - "voice": STRICTLY DEVANAGARI HINDI SCRIPT ONLY (e.g. "तुम्हारे नाम पे कोई फेक सिम या लोन तो नहीं चल रहा?") — NEVER write "voice" in Romanised Hinglish or English letters! High-energy, punchy conversational Hindi with '!' and '?', write numbers as digits like 300, 750, and say "The Biz Ticker" instead of '@'.
-  - "caption": array of short Romanised Hinglish chunks (3-5 words max per chunk, *starred* key words) that is an EXACT WORD-FOR-WORD Romanised Hinglish transcription of "voice"—NEVER shorten or summarize!
-  - "visual": JSON object using viral_engine.html animated graphic types ONLY (title, number, gauge, hbars, bars, stack, chips, flow, site, check, comment, follow, next) — crisp bold vector graphics & animated charts matching the viral reference style!
-  REQUIRED SCENE FLOW (FAST INTRO -> STRAIGHT INTO POINT #1):
+  - "caption": array of balanced 3-5 word Romanised Hinglish phrase strings (e.g. ["Pehli *salary* aate hi", "ye *3 kaam* karo!"] — NEVER 1 word per array item!)
+  - "image_query": optional 2-4 clean visual English stock-video keywords (e.g. "indian rupee cash", "young professional laptop", "mumbai skyline") on key scenes
+  - "visual": JSON object using viral_engine.html animated graphic types ONLY (title, number, gauge, hbars, bars, stack, chips, flow, site, check, follow, next) — crisp bold vector graphics & animated charts matching the viral reference style!
+  REQUIRED SCENE FLOW (FAST INTRO -> STRAIGHT INTO POINT #1 -> REAL OPINION QUESTION -> CLIFFHANGER):
   - Scene 1: "title" ({{"type":"title","badge":"DAY {day_num}","big":"3-4 WORDS MAX","size":170,"color":"yel","sub":"<5-7 word sharp Hindi hook with number/curiosity>","card":"yel"}}) — combine the DAY {day_num} badge and sharp hook into this SINGLE fast intro scene, then jump IMMEDIATELY to Point #1! Do NOT add separate "day", "tiko_intro", or "save" intro filler scenes.
-  - Scenes 2 to 6/7: 5-point animated checklist using ONLY these exact JSON schemas:
+  - Scenes 2 to 6: 4-5 crisp animated points using ONLY these exact JSON schemas:
     * number: {{"type":"number","n":"9","label":"MAX SIMs PER USER","sub":"DoT official limit"}}
     * hbars: {{"type":"hbars","title":"Title","rows":[{{"label":"A","value":80,"text":"80%","color":"grn"}},{{"label":"B","value":20,"text":"20%","color":"red"}}]}}
     * bars: {{"type":"bars","title":"Title","cols":[{{"label":"A","value":80,"text":"80","color":"blu"}},{{"label":"B","value":40,"text":"40","color":"red"}}]}}
@@ -303,8 +304,7 @@ Return JSON with:
     * site: {{"type":"site","url":"sancharsaathi.gov.in","title":"TAFCOP","value":"FREE","note":"Check active SIMs"}}
     * stack: {{"type":"stack","big":"3 STEPS","size":150,"color":"yel","items":["Item 1","Item 2","Item 3"]}}
     * check: {{"type":"check","sub":"Short summary","cross":false}}
-  - Third-last: "comment" ({{"type":"comment","word":"{ep['keyword']}","list":{{"title":"5-POINT CHECKLIST","items":["...","...","...","...","..."]}}}})
-  - Second-last: "follow" ({{"type":"follow","button":"Following","sub":"Save karo & roz ek naya *money rule* seekho!"}})
+  - Second-last: "follow" ({{"type":"follow","button":"Following","sub":"<Easy either/or question for comments! e.g. Tumhara split kya hai: A ya B?>"}}) — ask a REAL opinion question viewers can reply to in 1 second! NEVER ask for fake "Comment SALARY" or keyword DMs!
   - Last: "next" ({{"type":"next","badge":"DAY {day_num + 1} TOMORROW","icon":"🔥","sub":"{nxt['hook']}"}}) — strong cliffhanger teasing tomorrow's Day {day_num + 1}!
 """
 
@@ -444,6 +444,14 @@ _COVER_CTA_RE = re.compile(
 )
 
 
+def _dedupe_stutters(text: str) -> str:
+    """Remove immediate repeated words (e.g., 'कल कल' -> 'कल', 'the the' -> 'the')."""
+    if not isinstance(text, str):
+        return text
+    out = re.sub(r"\b([^\s.,!?]+)\s+\1\b", r"\1", text, flags=re.I)
+    return re.sub(r"\s{2,}", " ", out).strip()
+
+
 def _clean_text_glitches(text: str) -> str:
     if not isinstance(text, str):
         return text
@@ -453,30 +461,40 @@ def _clean_text_glitches(text: str) -> str:
             out = out.replace(bad, good)
     for pat in _PLACEHOLDER_PATTERNS:
         out = re.sub(pat, "", out)
+    out = _dedupe_stutters(out)
     out = re.sub(r"\s{2,}", " ", out).strip(" -·|,;:")
     return out
 
 
 def _chunk_caption_items(captions, max_words: int = 5) -> list[str]:
+    """Flatten 1-word arrays AND split overly long strings into balanced 3-5 word phrase chunks."""
     if isinstance(captions, str):
         items = [captions]
     elif isinstance(captions, list):
         items = [str(c).strip() for c in captions if str(c).strip()]
     else:
         return []
-    out: list[str] = []
+    words: list[str] = []
     for item in items:
-        item = _clean_text_glitches(item)
-        if not item:
-            continue
-        words = item.split()
-        if len(words) <= max_words:
-            out.append(item)
-        else:
-            for i in range(0, len(words), max_words):
-                chunk = " ".join(words[i:i + max_words]).strip()
-                if chunk:
-                    out.append(chunk)
+        cleaned = _clean_text_glitches(item)
+        if cleaned:
+            words.extend(cleaned.split())
+    if not words:
+        return []
+    chunk_size = 4 if len(words) > 6 else min(max_words, len(words))
+    out: list[str] = []
+    i = 0
+    while i < len(words):
+        rem = len(words) - i
+        if rem <= max_words:
+            out.append(" ".join(words[i:]))
+            break
+        if rem == 6:
+            out.append(" ".join(words[i:i + 3]))
+            out.append(" ".join(words[i + 3:]))
+            break
+        out.append(" ".join(words[i:i + chunk_size]))
+        i += chunk_size
     return out
 
 
@@ -536,23 +554,33 @@ def _qa_and_sanitize(spec: dict, is_story: bool = False) -> dict:
 
 def _ensure_devanagari_voice(spec: dict) -> dict:
     scenes = spec.get("scenes") or []
-    missing = [i for i, sc in enumerate(scenes) if (sc.get("voice") or "").strip() and not re.search(r"[\u0900-\u097F]", sc["voice"])]
-    if not missing:
-        return spec
-    voices_in = {str(i): scenes[i]["voice"] for i in missing}
-    fix_prompt = (
-        "Convert each Hinglish/English voiceover line below into natural, high-energy conversational DEVANAGARI HINDI "
-        "(keep 'The Biz Ticker' and digits like 300, 750 as-is, never use '@', and preserve the exact meaning and punchiness). "
-        f"Return a JSON object mapping the same string keys to Devanagari Hindi strings: {json.dumps(voices_in, ensure_ascii=False)}"
-    )
-    try:
-        fixed = call_gemini(fix_prompt)
-        for i in missing:
-            val = fixed.get(str(i))
-            if isinstance(val, str) and re.search(r"[\u0900-\u097F]", val):
-                scenes[i]["voice"] = val.strip()
-    except Exception as e:
-        print(f"[warn] Devanagari voice repair skipped: {e}", file=sys.stderr, flush=True)
+    for sc in scenes:
+        if sc.get("voice"):
+            sc["voice"] = _dedupe_stutters(sc["voice"])
+    for attempt in range(2):
+        missing = [
+            i for i, sc in enumerate(scenes)
+            if (sc.get("voice") or "").strip() and not re.search(r"[\u0900-\u097F]", sc["voice"])
+        ]
+        if not missing:
+            return spec
+        voices_in = {str(i): scenes[i]["voice"] for i in missing}
+        fix_prompt = (
+            "Convert each Hinglish/English voiceover line below into natural, high-energy conversational DEVANAGARI HINDI "
+            "(keep 'The Biz Ticker' and digits like 300, 750 as-is, never use '@', never repeat a word twice, and preserve the exact meaning and punchiness). "
+            f"Return a JSON object mapping the same string keys to Devanagari Hindi strings: {json.dumps(voices_in, ensure_ascii=False)}"
+        )
+        try:
+            fixed = call_gemini(fix_prompt)
+            for i in missing:
+                val = fixed.get(str(i))
+                if isinstance(val, str) and re.search(r"[\u0900-\u097F]", val):
+                    scenes[i]["voice"] = _dedupe_stutters(val.strip())
+        except Exception as e:
+            print(f"[warn] Devanagari voice repair attempt {attempt + 1} failed: {e}", file=sys.stderr, flush=True)
+    still_missing = [i for i, sc in enumerate(scenes) if (sc.get("voice") or "").strip() and not re.search(r"[\u0900-\u097F]", sc["voice"])]
+    if still_missing:
+        print(f"[warn] Scenes still lacking Devanagari after retries: {still_missing}", file=sys.stderr, flush=True)
     return spec
 
 

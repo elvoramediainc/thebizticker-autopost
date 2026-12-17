@@ -1,22 +1,53 @@
 #!/usr/bin/env python3
-"""Free editorial image fetcher for The Biz Ticker (Wikimedia Commons, Openverse, Wikipedia)."""
+"""Royalty-free photo & video fetcher for The Biz Ticker.
+
+Priority:
+  1. Pexels Videos / Photos (if PEXELS_API_KEY is set)
+  2. Pixabay Videos / Photos (if PIXABAY_API_KEY is set)
+  3. Openverse / Wikimedia Commons / Wikipedia (filtered against old charts/diagrams)
+"""
 from __future__ import annotations
 
 import base64
 import io
 import json
+import os
+import subprocess
+import tempfile
 import urllib.parse
 import urllib.request
+from pathlib import Path
 
 from PIL import Image
 
 UA = "thebizticker-poster/3.0 (https://github.com/elvoramediainc/thebizticker-autopost)"
 _CACHE: dict[str, str] = {}
+_BAD_WORDS = (
+    "1987", "1929", "black_monday", "crash", "s&p_500", "s&p 500",
+    "coat_of_arms", "flag_of", "diagram", "svg", "icon", "logo",
+    "screenshot", "chart_around", "federal_reserve_announcement",
+)
 
 
-def _fetch_bytes(url: str, timeout: int = 15) -> tuple[bytes, str] | None:
+def _pexels_key() -> str:
+    return (os.environ.get("PEXELS_API_KEY") or "").strip()
+
+
+def _pixabay_key() -> str:
+    return (os.environ.get("PIXABAY_API_KEY") or "").strip()
+
+
+def _is_bad_candidate(text: str) -> bool:
+    low = (text or "").lower()
+    return any(w in low for w in _BAD_WORDS)
+
+
+def _fetch_bytes(url: str, timeout: int = 18, headers: dict | None = None) -> tuple[bytes, str] | None:
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "image/*,*/*;q=0.8"})
+        hdrs = {"User-Agent": UA, "Accept": "image/*,video/*,*/*;q=0.8"}
+        if headers:
+            hdrs.update(headers)
+        req = urllib.request.Request(url, headers=hdrs)
         with urllib.request.urlopen(req, timeout=timeout) as r:
             ct = (r.headers.get("content-type") or "").split(";")[0].strip().lower()
             buf = r.read()
@@ -25,11 +56,11 @@ def _fetch_bytes(url: str, timeout: int = 15) -> tuple[bytes, str] | None:
         return None
 
 
-def _to_jpeg_data_uri(buf: bytes, max_w: int = 960) -> str | None:
+def _to_jpeg_data_uri(buf: bytes, max_w: int = 1080) -> str | None:
     try:
         with Image.open(io.BytesIO(buf)) as im:
             w, h = im.size
-            if w < 320 or h < 200:
+            if w < 360 or h < 240:
                 return None
             if w > max_w:
                 nh = int(round(h * (max_w / w)))
@@ -41,6 +72,148 @@ def _to_jpeg_data_uri(buf: bytes, max_w: int = 960) -> str | None:
         return None
 
 
+def _extract_video_frame_uri(video_url: str, headers: dict | None = None) -> str | None:
+    """Download a small stock video clip and extract a crisp representative JPEG frame via ffmpeg."""
+    res = _fetch_bytes(video_url, timeout=25, headers=headers)
+    if not res:
+        return None
+    buf, _ = res
+    if len(buf) < 20_000 or len(buf) > 18_000_000:
+        return None
+    with tempfile.TemporaryDirectory(prefix="bt-vid-") as td:
+        mp4 = Path(td) / "clip.mp4"
+        jpg = Path(td) / "frame.jpg"
+        mp4.write_bytes(buf)
+        try:
+            subprocess.run(
+                [
+                    "ffmpeg", "-y", "-ss", "1.2", "-i", str(mp4),
+                    "-frames:v", "1", "-vf", "scale='min(1080,iw)':-2", "-q:v", "3", str(jpg),
+                ],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=20,
+            )
+        except Exception:
+            return None
+        if not jpg.exists():
+            return None
+        return _to_jpeg_data_uri(jpg.read_bytes())
+
+
+def _search_pexels_videos(query: str) -> list[str]:
+    key = _pexels_key()
+    if not key:
+        return []
+    urls: list[str] = []
+    try:
+        params = urllib.parse.urlencode({"query": query, "per_page": 6, "orientation": "portrait"})
+        req = urllib.request.Request(
+            f"https://api.pexels.com/videos/search?{params}",
+            headers={"Authorization": key, "User-Agent": UA},
+        )
+        with urllib.request.urlopen(req, timeout=15) as r:
+            data = json.loads(r.read().decode("utf-8", "replace"))
+        for v in data.get("videos") or []:
+            files = sorted(
+                [f for f in (v.get("video_files") or []) if f.get("file_type") == "video/mp4" and f.get("link")],
+                key=lambda x: abs((x.get("height") or 0) - 960),
+            )
+            if files:
+                urls.append(files[0]["link"])
+    except Exception:
+        pass
+    return urls
+
+
+def _search_pexels_photos(query: str) -> list[str]:
+    key = _pexels_key()
+    if not key:
+        return []
+    urls: list[str] = []
+    try:
+        params = urllib.parse.urlencode({"query": query, "per_page": 6, "orientation": "portrait"})
+        req = urllib.request.Request(
+            f"https://api.pexels.com/v1/search?{params}",
+            headers={"Authorization": key, "User-Agent": UA},
+        )
+        with urllib.request.urlopen(req, timeout=15) as r:
+            data = json.loads(r.read().decode("utf-8", "replace"))
+        for p in data.get("photos") or []:
+            src = p.get("src") or {}
+            u = src.get("large2x") or src.get("large") or src.get("medium")
+            if u:
+                urls.append(u)
+    except Exception:
+        pass
+    return urls
+
+
+def _search_pixabay_videos(query: str) -> list[str]:
+    key = _pixabay_key()
+    if not key:
+        return []
+    urls: list[str] = []
+    try:
+        params = urllib.parse.urlencode({"key": key, "q": query, "per_page": 6, "safesearch": "true"})
+        req = urllib.request.Request(f"https://pixabay.com/api/videos/?{params}", headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            data = json.loads(r.read().decode("utf-8", "replace"))
+        for h in data.get("hits") or []:
+            if _is_bad_candidate(h.get("tags", "")):
+                continue
+            vids = h.get("videos") or {}
+            chosen = (vids.get("medium") or vids.get("small") or vids.get("large") or {}).get("url")
+            if chosen:
+                urls.append(chosen)
+    except Exception:
+        pass
+    return urls
+
+
+def _search_pixabay_photos(query: str) -> list[str]:
+    key = _pixabay_key()
+    if not key:
+        return []
+    urls: list[str] = []
+    try:
+        params = urllib.parse.urlencode({
+            "key": key, "q": query, "image_type": "photo", "per_page": 6, "safesearch": "true",
+        })
+        req = urllib.request.Request(f"https://pixabay.com/api/?{params}", headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            data = json.loads(r.read().decode("utf-8", "replace"))
+        for h in data.get("hits") or []:
+            if _is_bad_candidate(h.get("tags", "")):
+                continue
+            u = h.get("largeImageURL") or h.get("webformatURL")
+            if u:
+                urls.append(u)
+    except Exception:
+        pass
+    return urls
+
+
+def _search_openverse(query: str) -> list[str]:
+    urls: list[str] = []
+    try:
+        params = urllib.parse.urlencode({"q": query, "page_size": 8, "license_type": "commercial"})
+        req = urllib.request.Request(f"https://api.openverse.org/v1/images/?{params}", headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=12) as r:
+            results = json.loads(r.read()).get("results") or []
+        for item in results:
+            title = item.get("title") or ""
+            url = item.get("url") or ""
+            if _is_bad_candidate(title) or _is_bad_candidate(url):
+                continue
+            if (item.get("width") or 0) >= 480 and url:
+                urls.append(url)
+    except Exception:
+        pass
+    return urls
+
+
 def _search_wikimedia(query: str) -> list[str]:
     urls: list[str] = []
     try:
@@ -49,7 +222,7 @@ def _search_wikimedia(query: str) -> list[str]:
             "generator": "search",
             "gsrsearch": f"{query} filetype:bitmap",
             "gsrnamespace": 6,
-            "gsrlimit": 5,
+            "gsrlimit": 6,
             "prop": "imageinfo",
             "iiprop": "url|mime|size",
             "iiurlwidth": 960,
@@ -60,14 +233,16 @@ def _search_wikimedia(query: str) -> list[str]:
             data = json.loads(r.read().decode("utf-8", "replace"))
         pages = (data.get("query") or {}).get("pages") or {}
         for p in pages.values():
+            if _is_bad_candidate(p.get("title", "")):
+                continue
             info = (p.get("imageinfo") or [{}])[0]
             mime = info.get("mime", "")
             if mime not in ("image/jpeg", "image/png", "image/webp"):
                 continue
-            if (info.get("width") or 0) < 400:
+            if (info.get("width") or 0) < 480:
                 continue
             u = info.get("thumburl") or info.get("url")
-            if u:
+            if u and not _is_bad_candidate(u):
                 urls.append(u)
     except Exception:
         pass
@@ -82,49 +257,59 @@ def _search_wikipedia_summary(query: str) -> list[str]:
         with urllib.request.urlopen(req, timeout=12) as r:
             hits = (json.loads(r.read()).get("query") or {}).get("search") or []
         for h in hits[:2]:
+            if _is_bad_candidate(h.get("title", "")):
+                continue
             slug = urllib.parse.quote(h["title"].replace(" ", "_"))
             req2 = urllib.request.Request(f"https://en.wikipedia.org/api/rest_v1/page/summary/{slug}", headers={"User-Agent": UA})
             with urllib.request.urlopen(req2, timeout=12) as r2:
                 s = json.loads(r2.read())
             u = (s.get("originalimage") or {}).get("source") or (s.get("thumbnail") or {}).get("source")
-            if u and not u.lower().endswith(".svg"):
+            if u and not u.lower().endswith(".svg") and not _is_bad_candidate(u):
                 urls.append(u)
     except Exception:
         pass
     return urls
 
 
-def _search_openverse(query: str) -> list[str]:
-    urls: list[str] = []
-    try:
-        params = urllib.parse.urlencode({"q": query, "page_size": 5})
-        req = urllib.request.Request(f"https://api.openverse.org/v1/images/?{params}", headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=12) as r:
-            results = json.loads(r.read()).get("results") or []
-        for item in results:
-            if (item.get("width") or 0) >= 400 and item.get("url"):
-                urls.append(item["url"])
-    except Exception:
-        pass
-    return urls
-
-
-def fetch_image_data_uri(query: str) -> str | None:
-    """Search free internet image sources for `query` and return a JPEG data URI."""
+def fetch_media_data_uri(query: str, prefer_video: bool = True) -> str | None:
+    """Fetch a crisp royalty-free frame from Pexels/Pixabay videos first, then photos, then editorial fallbacks."""
     q = (query or "").strip()
     if not q:
         return None
-    if q in _CACHE:
-        return _CACHE[q]
+    cache_key = f"{'v' if prefer_video else 'p'}:{q.lower()}"
+    if cache_key in _CACHE:
+        return _CACHE[cache_key]
 
-    candidates = _search_wikipedia_summary(q) + _search_openverse(q) + _search_wikimedia(q)
-    for url in candidates[:8]:
+    # 1. Try Pexels / Pixabay videos first when enabled
+    if prefer_video:
+        for vurl in (_search_pexels_videos(q) + _search_pixabay_videos(q))[:4]:
+            uri = _extract_video_frame_uri(vurl)
+            if uri:
+                _CACHE[cache_key] = uri
+                return uri
+
+    # 2. Fall back to Pexels / Pixabay photos, then Openverse / Wikimedia / Wikipedia (filtered)
+    candidates = (
+        _search_pexels_photos(q)
+        + _search_pixabay_photos(q)
+        + _search_openverse(q)
+        + _search_wikipedia_summary(q)
+        + _search_wikimedia(q)
+    )
+    for url in candidates[:10]:
+        if _is_bad_candidate(url):
+            continue
         res = _fetch_bytes(url)
         if not res:
             continue
         buf, _ = res
         uri = _to_jpeg_data_uri(buf)
         if uri:
-            _CACHE[q] = uri
+            _CACHE[cache_key] = uri
             return uri
     return None
+
+
+def fetch_image_data_uri(query: str) -> str | None:
+    """Backwards-compatible wrapper that prefers royalty-free Pexels/Pixabay video frames & photos."""
+    return fetch_media_data_uri(query, prefer_video=True)

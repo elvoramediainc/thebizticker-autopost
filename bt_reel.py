@@ -448,8 +448,8 @@ def _build_cover_html(spec: dict) -> str:
 
     tiko_path = TIKO / TIKO_BY_MOOD.get(mood, TIKO_BY_MOOD["neutral"])
     tiko_html = (
-        f'<img src="{data_uri(tiko_path)}" alt="" style="position:absolute;right:56px;bottom:340px;width:270px;height:auto;'
-        f'filter:drop-shadow(0 16px 32px rgba(0,0,0,0.65));opacity:0.95;z-index:2;">'
+        f'<img src="{data_uri(tiko_path)}" alt="" style="position:absolute;right:68px;bottom:495px;width:225px;height:auto;'
+        f'filter:drop-shadow(0 16px 32px rgba(0,0,0,0.65));opacity:0.96;z-index:2;">'
         if tiko_path.exists()
         else ""
     )
@@ -463,9 +463,20 @@ def _build_cover_html(spec: dict) -> str:
     )
 
     sub_html = (
-        f'<div style="max-width:700px;font-family:\'Inter\',\'Helvetica Neue\',Arial,sans-serif;font-weight:700;font-size:40px;line-height:1.28;'
+        f'<div style="max-width:650px;font-family:\'Inter\',\'Helvetica Neue\',Arial,sans-serif;font-weight:700;font-size:40px;line-height:1.28;'
         f'color:#F1F5F9;text-shadow:0 4px 18px rgba(0,0,0,0.88);">{_cover_stars(cover_sub, accent)}</div>'
         if cover_sub else ""
+    )
+
+    texture_layer = (
+        ""
+        if bg_img
+        else (
+            f'<div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.045) 1px,transparent 1px),'
+            f'linear-gradient(90deg,rgba(255,255,255,0.045) 1px,transparent 1px);background-size:68px 68px;opacity:0.7;"></div>'
+            f'<div style="position:absolute;right:-160px;top:380px;width:620px;height:620px;border-radius:50%;'
+            f'background:radial-gradient(closest-side,{accent}30,transparent);"></div>'
+        )
     )
 
     return f"""<!doctype html>
@@ -477,6 +488,7 @@ def _build_cover_html(spec: dict) -> str:
 <body>
 <div style="position:relative;width:1080px;height:1920px;background:linear-gradient(165deg,{bg_top} 0%,{bg_bot} 100%);overflow:hidden;">
   {photo_layer}
+  {texture_layer}
   <div style="position:absolute;inset:0;background:radial-gradient(circle at 82% 28%, {accent}28 0%, transparent 48%),linear-gradient(180deg, rgba(6,9,16,0.78) 0%, rgba(6,9,16,0.58) 38%, rgba(6,9,16,0.88) 76%, rgba(6,9,16,0.96) 100%);"></div>
   <div style="position:absolute;left:0;top:290px;width:12px;height:1340px;background:linear-gradient(180deg,transparent,{accent},transparent);opacity:0.9;"></div>
 
