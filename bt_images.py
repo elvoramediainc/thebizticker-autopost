@@ -29,6 +29,14 @@ _BAD_WORDS = (
 )
 
 
+def _coverr_key() -> str:
+    return (os.environ.get("COVERR_API_KEY") or "").strip()
+
+
+def _unsplash_key() -> str:
+    return (os.environ.get("UNSPLASH_ACCESS_KEY") or "").strip()
+
+
 def _pexels_key() -> str:
     return (os.environ.get("PEXELS_API_KEY") or "").strip()
 
@@ -100,6 +108,54 @@ def _extract_video_frame_uri(video_url: str, headers: dict | None = None) -> str
         if not jpg.exists():
             return None
         return _to_jpeg_data_uri(jpg.read_bytes())
+
+
+def _search_coverr_videos(query: str) -> list[str]:
+    key = _coverr_key()
+    if not key:
+        return []
+    urls: list[str] = []
+    for extra in ("filter=is_vertical:true&", ""):
+        try:
+            params = urllib.parse.urlencode({"query": query, "urls": "true", "api_key": key})
+            req = urllib.request.Request(
+                f"https://api.coverr.co/videos?{extra}{params}",
+                headers={"Authorization": f"Bearer {key}", "User-Agent": UA},
+            )
+            with urllib.request.urlopen(req, timeout=15) as r:
+                data = json.loads(r.read().decode("utf-8", "replace"))
+            for h in data.get("hits") or []:
+                u_obj = h.get("urls") or {}
+                u = u_obj.get("mp4_preview") or u_obj.get("mp4")
+                if u:
+                    urls.append(u)
+            if urls:
+                break
+        except Exception:
+            continue
+    return urls
+
+
+def _search_unsplash_photos(query: str) -> list[str]:
+    key = _unsplash_key()
+    if not key:
+        return []
+    urls: list[str] = []
+    try:
+        params = urllib.parse.urlencode({"query": query, "per_page": 6, "orientation": "portrait"})
+        req = urllib.request.Request(
+            f"https://api.unsplash.com/search/photos?{params}",
+            headers={"Authorization": f"Client-ID {key}", "User-Agent": UA},
+        )
+        with urllib.request.urlopen(req, timeout=15) as r:
+            data = json.loads(r.read().decode("utf-8", "replace"))
+        for item in data.get("results") or []:
+            u = (item.get("urls") or {}).get("regular")
+            if u:
+                urls.append(u)
+    except Exception:
+        pass
+    return urls
 
 
 def _search_pexels_videos(query: str) -> list[str]:
@@ -280,17 +336,19 @@ def fetch_media_data_uri(query: str, prefer_video: bool = True) -> str | None:
     if cache_key in _CACHE:
         return _CACHE[cache_key]
 
-    # 1. Try Pexels / Pixabay videos first when enabled
+    # 1. Try Coverr / Pexels / Pixabay videos first when enabled
     if prefer_video:
-        for vurl in (_search_pexels_videos(q) + _search_pixabay_videos(q))[:4]:
+        v_candidates = _search_coverr_videos(q) + _search_pexels_videos(q) + _search_pixabay_videos(q)
+        for vurl in v_candidates[:5]:
             uri = _extract_video_frame_uri(vurl)
             if uri:
                 _CACHE[cache_key] = uri
                 return uri
 
-    # 2. Fall back to Pexels / Pixabay photos, then Openverse / Wikimedia / Wikipedia (filtered)
+    # 2. Fall back to Unsplash / Pexels / Pixabay photos, then Openverse / Wikimedia / Wikipedia (filtered)
     candidates = (
-        _search_pexels_photos(q)
+        _search_unsplash_photos(q)
+        + _search_pexels_photos(q)
         + _search_pixabay_photos(q)
         + _search_openverse(q)
         + _search_wikipedia_summary(q)
