@@ -1,0 +1,265 @@
+{
+  "skip": false,
+  "style": "viral",
+  "lang": "hi",
+  "voice": "male",
+  "series": "PAISA SMART",
+  "day": 4,
+  "concept": "First Salary 50-30-20 & Emergency Fund",
+  "cover_badge": "PAISA SMART · DAY 4",
+  "cover_stat": "50-30-20",
+  "cover_headline": "Pehli *Salary* Aate Hi Ye 3 Kaam Karo!",
+  "cover_sub": "Bina plan ki salary barbad ho jati hai",
+  "topic": "PAISA SMART · DAY 4",
+  "story_title": "Paisa Smart: Day 4 — First Salary 50-30-20 & Emergency Fund",
+  "story_link": "https://thebizticker.local/paisa-smart/day-4",
+  "source_line": "Sources: Personal Finance Basics",
+  "mood": "neutral",
+  "caption": "Pehli salary aate hi sabse pehle ye 3 kaam karo! 👇\n01. 50% Needs ke liye\n02. 30% Wants ke liye\n03. 20% Savings aur Investments\n04. Emergency Fund zaroori hai\n05. The Biz Ticker par dekho roz Comment SALARY & Share with a friend! Paisa Smart • Day 4/100 | Education only, not financial advice. #PaisaSmart #Day4 #TheBizTicker #FinanceInHindi #FirstSalary #PersonalFinance #MoneyTips #Savings",
+  "scenes": [
+    {
+      "bg": "yellow",
+      "tone": "excited",
+      "voice": "पहली *सैलरी* आते ही सबसे पहले ये 3 काम करो!",
+      "caption": [
+        "Pehli",
+        "*salary*",
+        "aate",
+        "hi",
+        "sabse",
+        "pehle",
+        "ye",
+        "3",
+        "kaam",
+        "karo!"
+      ],
+      "visual": {
+        "type": "title",
+        "badge": "DAY 4",
+        "big": "PEHLI SALARY 3 KAAM",
+        "size": 170,
+        "color": "yel",
+        "sub": "Pehli salary aate hi ye 3 kaam karo!",
+        "card": "yel"
+      }
+    },
+    {
+      "bg": "blue",
+      "tone": "urgent",
+      "voice": "रूल नंबर वन है 50, 30, 20 बजटिंग फार्मूला अपनाओ!",
+      "caption": [
+        "Rule",
+        "number",
+        "one",
+        "hai",
+        "50",
+        "30",
+        "20",
+        "budgeting",
+        "formula",
+        "apnao!"
+      ],
+      "visual": {
+        "type": "hbars",
+        "title": "50-30-20 RULE",
+        "rows": [
+          {
+            "label": "NEEDS",
+            "value": 50,
+            "text": "50%",
+            "color": "blu"
+          },
+          {
+            "label": "WANTS",
+            "value": 30,
+            "text": "30%",
+            "color": "grn"
+          },
+          {
+            "label": "SAVINGS",
+            "value": 20,
+            "text": "20%",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "green",
+      "tone": "excited",
+      "voice": "पचास प्रतिशत पैसा अपनी ज़रूरत यानी घर का किराया और राशन पर खर्च करो।",
+      "caption": [
+        "Pachaas",
+        "pratishat",
+        "paisa",
+        "apni",
+        "zaroorat",
+        "yaani",
+        "ghar",
+        "ka",
+        "kiraya",
+        "aur",
+        "rashan",
+        "par",
+        "kharch",
+        "karo."
+      ],
+      "visual": {
+        "type": "check",
+        "sub": "50% Needs: Rent, groceries, bills",
+        "cross": false
+      }
+    },
+    {
+      "bg": "orange",
+      "tone": "urgent",
+      "voice": "तीस प्रतिशत पैसा अपनी चाहतों यानी शॉपिंग और बाहर खाने पर लगाओ।",
+      "caption": [
+        "Tees",
+        "pratishat",
+        "paisa",
+        "apni",
+        "chaahoton",
+        "yaani",
+        "shopping",
+        "aur",
+        "bahar",
+        "khaane",
+        "par",
+        "lagao."
+      ],
+      "visual": {
+        "type": "check",
+        "sub": "30% Wants: Shopping, dining, hobbies",
+        "cross": false
+      }
+    },
+    {
+      "bg": "purple",
+      "tone": "excited",
+      "voice": "बीस प्रतिशत पैसा सीधे सेविंग्स और इन्वेस्टमेंट्स में जाना चाहिए।",
+      "caption": [
+        "Bees",
+        "pratishat",
+        "paisa",
+        "seedhe",
+        "savings",
+        "aur",
+        "investments",
+        "mein",
+        "jaana",
+        "chahiye."
+      ],
+      "visual": {
+        "type": "check",
+        "sub": "20% Savings & Mutual Funds SIP",
+        "cross": false
+      }
+    },
+    {
+      "bg": "red",
+      "tone": "urgent",
+      "voice": "और हां, कम से कम छह महीने का एमरजेंसी फंड जरूर बनाओ!",
+      "caption": [
+        "Aur",
+        "haan",
+        "kam",
+        "se",
+        "kam",
+        "chhah",
+        "mahine",
+        "ka",
+        "emergency",
+        "fund",
+        "zaroor",
+        "banao!"
+      ],
+      "visual": {
+        "type": "stack",
+        "big": "6 MONTHS",
+        "size": 150,
+        "color": "red",
+        "items": [
+          "Emergency Fund",
+          "Safe Liquid Funds",
+          "Zero Debt Trap"
+        ]
+      }
+    },
+    {
+      "bg": "dark",
+      "tone": "excited",
+      "voice": "कमेंट में SALARY टाइप करो और पूरा चेकलिस्ट भेजो!",
+      "caption": [
+        "Comment",
+        "mein",
+        "SALARY",
+        "type",
+        "karo",
+        "aur",
+        "poora",
+        "checklist",
+        "bhejo!"
+      ],
+      "visual": {
+        "type": "comment",
+        "word": "SALARY",
+        "list": {
+          "title": "FIRST SALARY CHECKLIST",
+          "items": [
+            "50% Needs",
+            "30% Wants",
+            "20% Savings",
+            "Emergency Fund",
+            "The Biz Ticker"
+          ]
+        }
+      }
+    },
+    {
+      "bg": "green",
+      "tone": "excited",
+      "voice": "द बिज़ टिकर को फॉलो करो और हर दिन नया पैसा का नियम सीखो!",
+      "caption": [
+        "The",
+        "Biz",
+        "Ticker",
+        "ko",
+        "follow",
+        "karo",
+        "aur",
+        "har",
+        "din",
+        "naya",
+        "paisa",
+        "ka",
+        "niyam",
+        "seekho!"
+      ],
+      "visual": {
+        "type": "follow",
+        "button": "Following",
+        "sub": "Save karo & roz ek naya *money rule* seekho!"
+      }
+    },
+    {
+      "bg": "purple",
+      "tone": "urgent",
+      "voice": "कल कल का एपिसोड देखना मत भूलना!",
+      "caption": [
+        "Kal",
+        "ka",
+        "episode",
+        "dekhna",
+        "mat",
+        "bhoolna!"
+      ],
+      "visual": {
+        "type": "next",
+        "badge": "DAY 5 TOMORROW",
+        "icon": "🔥",
+        "sub": "1% hidden commission tumhare SIP se kitne lakh kha raha hai?"
+      }
+    }
+  ]
+}
