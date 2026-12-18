@@ -1,0 +1,70 @@
+{
+  "skip": false,
+  "style": "story",
+  "lang": "hi",
+  "voice": "female",
+  "story_title": "IPO Gyan Story: Grey Market Premium Warning (18 Dec 2026)",
+  "story_link": "https://thebizticker.local/ipo-gyan/2026-12-18",
+  "topic": "IPO GYAN · 18 Dec 2026",
+  "source_line": "Source: SEBI / NSE / BSE",
+  "mood": "neutral",
+  "sector": "ipo",
+  "scenes": [
+    {
+      "kicker": "IPO GYAN",
+      "headline": "GMP TRAP SE BACHO!",
+      "tone": "urgent",
+      "min_duration": 5.0,
+      "voice": "क्या आप भी ग्रे मार्केट प्रीमियम देखकर आईपीओ में पैसे लगाते हैं?",
+      "caption": [
+        "Kya aap bhi *GMP*",
+        "dekh kar *IPO* me",
+        "paise lagate hain?"
+      ],
+      "image_query": "stock market red alert",
+      "visual": {
+        "type": "photo",
+        "stat": "SEBI ALERT",
+        "note": "Beware of unofficial rates"
+      }
+    },
+    {
+      "kicker": "FULL UPDATE",
+      "headline": "SEBI KI NAYI CHETAVANI",
+      "tone": "curious",
+      "min_duration": 10.0,
+      "voice": "सेबी ने अनरेगुलेटेड जीएमपी ट्रेडिंग पर स्ट्रिक्ट वॉर्निंग दी है! अनऑफिशियल प्रीमियम पर भरोसा करना आपका नुकसान करा सकता है!",
+      "caption": [
+        "SEBI ne *unregulated* GMP",
+        "par strict warning di",
+        "hai! Fake *premiums* se",
+        "aapka bada nuksan",
+        "ho sakta hai!"
+      ],
+      "image_query": "indian stock market trading screen",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "Avoid Unregulated GMP Trading",
+          "Check Fundamentals Before Bidding"
+        ]
+      }
+    },
+    {
+      "kicker": "FOLLOW",
+      "headline": "SAVE & SHARE KARO",
+      "tone": "friendly",
+      "min_duration": 4.5,
+      "voice": "ऐसे ही तेज मार्केट और आईपीओ अपडेट्स रोज पाने के लिए अभी The Biz Ticker को फॉलो करो और शेयर करो!",
+      "caption": [
+        "Aise hi *tez updates*",
+        "ke liye The Biz",
+        "Ticker ko *Follow* karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker"
+      }
+    }
+  ]
+}
