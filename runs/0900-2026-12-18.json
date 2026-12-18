@@ -1,0 +1,130 @@
+{
+  "skip": false,
+  "lang": "hi",
+  "voice": "male",
+  "story_title": "Stock market outlook today, 18 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues - Livemint",
+  "story_link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxNTnBwZ0NHd29HajN2Z0ZiNEh2cVBpQWRvVUNaMjBzSHdWSjg5RDlWbXhzaTc0amZYYTVObEl3SHlodnJGbWdESUViWlYyWkFWQmFQVDdpaF9pN05ZTFUxMUkyOGVEOWNuRDNERGNHN0Z5X3JKb2x6NHVERFhTRF9uNzhTSWdhR05BYmp3Yzh3Wm5KVllKdF9Kek9yV1dtNFVoQU84THQzMVd4TF9JU09SWU9HNTg2ZEJnSjMzWTI0enpmMTBKb1JKUlEzLW5FZlBPR0s4MjZKNXJlYmVBbWZTVVFvb2RHMlQ1cG8wUHRTaVVVUFJqZXNQakNqVUtwNGxOSWFrWGVnckJkd9IBjwJBVV95cUxNNlFOQlBwQ2hLSVFVT05wRXFWZm9QMlRRU1IxQi1ES3piTUpydWRGYmxJSEctRlRBOVVNM2ZUT3h1SV93UW9WbngwMzM2MzhiS21Waktna1FLQmRDM25OWUhGUXlkMUNNNTBSaHRfQ0xsMjhtamFSUEdXaGFKX1R1cTFfM1VhXzRSZWpoRGIwcFBRZ1RLV0pyTUg0MjV5MGg2RlVKbng1RUphNVZDZGhHQ3F0eEJrcXJxWjFLZ0dGTkhNTHNlN2ZlZ3czczB3d215R1hQRUEwRmRBNDlDOEoyal96RVk3Qm1sM2JqS28yUk9KUzVRMDhCZ1JoS1pEcUtpZWpzN3FldEZhVTAyRkZR?oc=5",
+  "topic": "Market Open · 18 Dec 2026",
+  "source_line": "Source: Livemint",
+  "mood": "bullish",
+  "sector": "economy",
+  "share_to_feed": true,
+  "caption": "GIFT Nifty de raha hai strong green signals, toh kya aaj market recover karega? Aaj ke session me in factors par rakho nazar:\n- GIFT Nifty signs\n- Oil prices & chip stocks\n- Key stocks like Adani & Tata Motors Aaj Nifty green band hoga ya red? Green 💚 ya Red 🔴 batao niche 👇 Follow @thebizticker 📊 | Not financial advice.\nSource: Livemint #StockMarketIndia #Nifty50 #ShareMarketHindi #GIFTNifty #TheBizTicker",
+  "cover_badge": "MARKET OPEN",
+  "cover_stat": "GIFT NIFTY UP",
+  "cover_headline": "D-STREET *POSITIVE* START AAJ?",
+  "cover_sub": "GIFT Nifty aur global cues se mil rahe hain bade sanket!",
+  "first_comment": "Aaj Nifty green band hoga ya red? Green 💚 ya Red 🔴",
+  "scenes": [
+    {
+      "kicker": "MARKET OPEN 18 DEC",
+      "headline": "GIFT NIFTY *POSITIVE* SIGNALS",
+      "tone": "excited",
+      "min_duration": 3.5,
+      "voice": "डी-स्ट्रीट पर बन रही है रिकवरी की उम्मीद! क्या आज मार्केट मारेगा छलांग?",
+      "caption": [
+        "D-Street par ban rahi",
+        "hai recovery ki umeed!"
+      ],
+      "image_query": "stock market ticker india",
+      "visual": {
+        "type": "photo",
+        "stat": "GIFT NIFTY",
+        "note": "Positive start cues for D-Street",
+        "bullets": [
+          "GIFT Nifty signals gains",
+          "Global markets in focus"
+        ]
+      }
+    },
+    {
+      "kicker": "KEY DRIVERS",
+      "headline": "OIL PRICES & *CHIP STOCKS*",
+      "tone": "urgent",
+      "min_duration": 3.5,
+      "voice": "ऑयल प्राइसेस और चिप स्टॉक्स में चल रहा है बड़ा एक्शन, ध्यान से देखना!",
+      "caption": [
+        "Oil prices aur chip",
+        "stocks me chal",
+        "raha hai action!"
+      ],
+      "image_query": "microchip semiconductor stock",
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "icon": "🛢️",
+            "text": "Oil prices tracking"
+          },
+          {
+            "icon": "💻",
+            "text": "Chip stocks rally"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "STOCKS IN FOCUS",
+      "headline": "ADANI & *TATA MOTORS*",
+      "tone": "excited",
+      "min_duration": 3.5,
+      "voice": "अदानी एंटरप्राइजेस, टाटा मोटर्स और बीएसई पर रहेगी सभी की तीखी नजर!",
+      "caption": [
+        "Adani, Tata Motors aur",
+        "BSE par teekhi nazar!"
+      ],
+      "image_query": "tata motors showroom car",
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "icon": "📈",
+            "text": "Adani Enterprises"
+          },
+          {
+            "icon": "🚗",
+            "text": "Tata Motors PV"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "GLOBAL CUES",
+      "headline": "US & ASIAN *MARKETS* UPDATES",
+      "tone": "serious",
+      "min_duration": 3.5,
+      "voice": "DJIA, नैस्डैक और एशियाई बाजारों के ग्लोबल क्यूज आज सेंटीमेंट करेंगे ड्राइव!",
+      "caption": [
+        "DJIA aur Nasdaq ke",
+        "cues sentiment karenge drive!"
+      ],
+      "image_query": "wall street stock exchange",
+      "visual": {
+        "type": "photo",
+        "stat": "GLOBAL CUES",
+        "note": "US and Asian market trends",
+        "bullets": [
+          "DJIA & Nasdaq movement",
+          "Nikkei & Kospi trends"
+        ]
+      }
+    },
+    {
+      "kicker": "THE BIZ TICKER",
+      "headline": "GREEN BAND *HOGA* YA RED?",
+      "tone": "excited",
+      "min_duration": 3.5,
+      "voice": "अपने उस दोस्त को भेजो जो ट्रेड करता है! ग्रीन 💚 या रेड 🔴 कमेंट करो The Biz Ticker पर!",
+      "caption": [
+        "Green 💚 ya Red",
+        "🔴 comment karo The",
+        "Biz Ticker par!"
+      ],
+      "image_query": "mumbai stock exchange building",
+      "visual": {
+        "type": "outro",
+        "cta": "Save, Share & Follow The Biz Ticker"
+      }
+    }
+  ]
+}
