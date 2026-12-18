@@ -1,0 +1,200 @@
+{
+  "skip": false,
+  "style": "viral",
+  "lang": "hi",
+  "voice": "male",
+  "series": "PAISA SMART",
+  "day": 5,
+  "concept": "Direct vs Regular Mutual Fund",
+  "cover_badge": "PAISA SMART · DAY 5",
+  "cover_stat": "₹30 LAKH",
+  "cover_headline": "The *1% Trap* in your Mutual Funds!",
+  "cover_sub": "How hidden commission eats your wealth",
+  "topic": "PAISA SMART · DAY 5",
+  "story_title": "Paisa Smart: Day 5 — Direct vs Regular Mutual Fund",
+  "story_link": "https://thebizticker.local/paisa-smart/day-5",
+  "source_line": "Sources: SEBI / AMFI",
+  "mood": "neutral",
+  "caption": "Kya aapki SIP se har saal 1% commission kat raha hai? 👇 01. Regular Mutual Funds me 0.5% se 1.5% tak commission distributor ko jata hai.\n02. Ye commission aapke NAV se har saal quietly deduct hota hai.\n03. 25 saal me ₹10,000 monthly SIP par ye 1% lagbhag ₹30-40 Lakh ka gap bana deta hai!\n04. Direct plan me zero middleman hota hai aur pure returns aapko milte hain.\n05. Scheme ke naam me 'Direct' check karo, 'Regular' nahi. Quick vote: Aapka portfolio Direct plans me hai ya Regular me? Paisa Smart • Day 5/100 | Education only, not financial advice. #PaisaSmart #Day5 #TheBizTicker #MutualFundsIndia #DirectVsRegular #SIPIndia #FinanceInHindi #WealthCreation",
+  "scenes": [
+    {
+      "bg": "dark",
+      "tone": "urgent",
+      "voice": "क्या आपकी एसआईपी से हर साल एक पर्सेंट का छुपा हुआ कमीशन कट रहा है? पैसा स्मार्ट डे 5 में सच जानो!",
+      "caption": [
+        "SIP se *hidden commission*",
+        "kat raha hai? Direct",
+        "vs Regular *truth*!"
+      ],
+      "image_query": "frustrated investor looking at mutual fund app",
+      "visual": {
+        "type": "title",
+        "badge": "DAY 5",
+        "big": "1% COMMISSION TRAP",
+        "size": 150,
+        "color": "yel",
+        "sub": "Direct vs Regular Mutual Fund Sach!",
+        "card": "yel"
+      }
+    },
+    {
+      "bg": "red",
+      "tone": "urgent",
+      "voice": "रेगुलर प्लान में बैंक या डिस्ट्रीब्यूटर को हर साल 1.5 पर्सेंट तक कमीशन जाता है, सीधे आपकी एनएवी से!",
+      "caption": [
+        "Regular plan mein *distributor",
+        "commission* 0.5% se 1.5%",
+        "*har saal* aapke NAV",
+        "se deduct hota hai!"
+      ],
+      "visual": {
+        "type": "number",
+        "n": "1.5%",
+        "label": "ANNUAL COMMISSION CUT",
+        "sub": "Quietly deducted from Regular NAV"
+      }
+    },
+    {
+      "bg": "yellow",
+      "tone": "excited",
+      "voice": "सुनने में एक पर्सेंट छोटा लगता है, लेकिन 25 साल में 10,000 की एसआईपी पर 40 लाख से ज़्यादा का नुकसान हो सकता है!",
+      "caption": [
+        "25 saal mein ₹10K",
+        "SIP par *₹40+ Lakh*",
+        "ka gap! Compounding",
+        "ka *ulta asar*!"
+      ],
+      "image_query": "stack of indian rupee cash compounding wealth",
+      "visual": {
+        "type": "hbars",
+        "title": "25-Yr Corpus (₹10k/mo SIP)",
+        "rows": [
+          {
+            "label": "Direct (13%)",
+            "value": 85,
+            "text": "₹2.33 Cr",
+            "color": "grn"
+          },
+          {
+            "label": "Regular (12%)",
+            "value": 65,
+            "text": "₹1.89 Cr",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "purple",
+      "tone": "excited",
+      "voice": "अपनी स्टेटमेंट खोलो और नाम चेक करो! अगर नामें रेगुलर लिखा है, तो समझो कमीशन कट रहा है।",
+      "caption": [
+        "Apna portfolio statement kholo",
+        "Check karo *fund name*",
+        "'Regular' ya 'Direct'?"
+      ],
+      "visual": {
+        "type": "chips",
+        "label": "CHECK SCHEME NAME",
+        "label_color": "pur",
+        "items": [
+          {
+            "text": "❌ Regular Plan (Middleman Cut)",
+            "color": "red"
+          },
+          {
+            "text": "✅ Direct Plan (Zero Commission)",
+            "color": "grn"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "blue",
+      "tone": "excited",
+      "voice": "डायरेक्ट प्लान में कोई मिडिलमैन नहीं होता! आप सीधे एएमसी की वेबसाइट या एमएफ सेंट्रल से फ्री में ले सकते हैं।",
+      "caption": [
+        "Direct plan mein *zero",
+        "middlemen* Direct AMC website",
+        "ya *MFCentral* se start karo!"
+      ],
+      "image_query": "young professional investing on smartphone app",
+      "visual": {
+        "type": "site",
+        "url": "mfcentral.com",
+        "title": "MF CENTRAL",
+        "value": "ZERO COMMISSION",
+        "note": "Official SEBI & RTA Platform"
+      }
+    },
+    {
+      "bg": "green",
+      "tone": "urgent",
+      "voice": "अगर पहले से रेगुलर है, तो पैनिक मत करो! सिर्फ एग्ज़िट लोड और कैपिटल गेन टैक्स चेक करके डायरेक्ट में स्विच करो।",
+      "caption": [
+        "Regular se Direct switch",
+        "karne se pehle *ye",
+        "3 steps* Tax aur",
+        "exit load check!"
+      ],
+      "visual": {
+        "type": "stack",
+        "big": "3 SWITCH STEPS",
+        "size": 140,
+        "color": "yel",
+        "items": [
+          "Check Exit Load Period",
+          "Check Capital Gains Tax",
+          "Start New SIP in Direct Plan"
+        ]
+      }
+    },
+    {
+      "bg": "orange",
+      "tone": "excited",
+      "voice": "याद रखो, सेम फंड मैनेजर और सेम शेयर्स होते हैं, लेकिन डायरेक्ट प्लान में आपका रिटर्न हमेशा ज़्यादा बनता है!",
+      "caption": [
+        "Same Fund Manager Same",
+        "Portfolio Stocks lekin *Direct",
+        "mein extra return*!"
+      ],
+      "visual": {
+        "type": "check",
+        "sub": "Direct Plan = Same Risk + Higher Wealth!",
+        "cross": false
+      }
+    },
+    {
+      "bg": "dark",
+      "tone": "excited",
+      "voice": "द बिज़ टिकर को फॉलो करो! और नीचे बताओ, आपका पोर्टफोलियो डायरेक्ट में है या बैंक वाले रेगुलर में?",
+      "caption": [
+        "Follow karo *The Biz",
+        "Ticker*! Neeche vote karo",
+        "Aapka fund *Direct ya Regular*?"
+      ],
+      "visual": {
+        "type": "follow",
+        "button": "Following",
+        "sub": "Aapke funds: Direct ya Regular?"
+      }
+    },
+    {
+      "bg": "paper",
+      "tone": "excited",
+      "voice": "कल डे 6 में देखेंगे: न्यू टैक्स रिजीम या ओल्ड टैक्स रिजीम, सैलरीड युवाओं के लिए कौन सा ज़्यादा बचाता है!",
+      "caption": [
+        "Kal Day 6: *New",
+        "vs Old Tax*! Salaried",
+        "youth ke liye kaunsa",
+        "regime *zyada bachata hai*?"
+      ],
+      "visual": {
+        "type": "next",
+        "badge": "DAY 6 TOMORROW",
+        "icon": "🔥",
+        "sub": "Salaried youth ke liye kaunsa tax regime zyada bachata hai?"
+      }
+    }
+  ]
+}
