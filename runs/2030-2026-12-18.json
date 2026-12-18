@@ -1,0 +1,176 @@
+{
+  "skip": false,
+  "style": "explainer",
+  "lang": "hi",
+  "voice": "male",
+  "concept": "Profit Jump vs Share Price Fall",
+  "story_title": "Explainer: Profit Jump vs Share Price Fall (18 Dec 2026)",
+  "story_link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxONmV4NmlTdl83enJSZHNLT2RPbjY3T3hRMFdDaUg2M2VUcFN6SkNvMHpGTnM3Qnowa00temdnQWhVREVQMjBPTTkzNHRaSjJ1QVdVNGpHUlFhMGJZdVhwd1ZTYVE1cWR4VE9zUXFvd3U4ZnhyRmc4bGJ6RkxtTWYtYXc2cWlaMXVVcDZ2SncwNjVtM3BtQ2Y3ZWhYck9HZmpaT19RMDNkdThESElxME9QazBBaEZ1N2dWd1B3cnRuTDJmVzF3NUdfQVBoYnhoZ2h6R2Z1YVNPaFQwbzkxSDkw?oc=5",
+  "topic": "Explainer · Global Markets",
+  "source_line": "Sources: IndiaIPO · 18 Dec 2026",
+  "mood": "neutral",
+  "sector": "Global Equities",
+  "share_to_feed": true,
+  "caption": "Profit badha, par share price kyun gira? Jab company ka profit jump hota hai, toh aksar investors ko lagta hai share price badhega. Lekin reality mein, market 'Expectations' par chalta hai! Agar result market ki umeed se kam ho, toh profit badhne ke baad bhi stock gir sakta hai. Isse 'Sell on News' kehte hain. Carnival ya Darden, aapke hisaab se kaunsa stock aaj behtar perform karega? 📈 Apne us dost ko bhejo jo sirf profit dekh kar share khareedta hai! Follow @thebizticker 📊 | Not financial advice.\nSource: IndiaIPO #StockMarketIndia #InvestingTips #ShareMarketHindi #TheBizTicker #TradingPsychology",
+  "cover_badge": "MARKET LOGIC",
+  "cover_stat": "PROFIT ↑",
+  "cover_headline": "Profit *KYUN GIRA* Share?",
+  "cover_sub": "Profit badha phir bhi stock price down?",
+  "first_comment": "Carnival ya Darden — kaunsa stock aapke watchlist mein hai? Carnival 🚢 ya Darden 🍽️",
+  "scenes": [
+    {
+      "bg": "black",
+      "kicker": "Market Logic",
+      "headline": "Profit *BADHA* phir bhi price down?",
+      "source": "IndiaIPO",
+      "tone": "urgent",
+      "min_duration": 5.0,
+      "voice": "प्रॉफिट बढ़ा, पर शेयर प्राइस क्यों गिरा? The Biz Ticker समझाता है!",
+      "caption": [
+        "Profit badha par share",
+        "price kyun gira? The",
+        "Biz Ticker samjhata hai!"
+      ],
+      "image_query": "stock market ticker",
+      "visual": {
+        "type": "photo",
+        "stat": "Profit ↑",
+        "note": "Profit badha par price down",
+        "bullets": [
+          "Market expectations",
+          "Sell on news"
+        ]
+      }
+    },
+    {
+      "bg": "blue",
+      "kicker": "The Reality",
+      "headline": "Market *EXPECTATIONS* vs Reality",
+      "source": "IndiaIPO",
+      "tone": "excited",
+      "min_duration": 5.0,
+      "voice": "मार्केट सिर्फ प्रॉफिट नहीं देखता, वो उम्मीद करता है कि मुनाफा और बढ़ेगा!",
+      "caption": [
+        "Market sirf profit nahi",
+        "dekhta wo umeed karta",
+        "hai ki profit aur badhega!"
+      ],
+      "image_query": "business graph rising",
+      "visual": {
+        "type": "strike",
+        "not": "Profit badha",
+        "but": "Umeed se kam",
+        "highlight": 1,
+        "reveal_at": 2.2
+      }
+    },
+    {
+      "bg": "paper",
+      "kicker": "The Concept",
+      "headline": "Sell on *NEWS* ka khel",
+      "source": "IndiaIPO",
+      "tone": "excited",
+      "min_duration": 5.0,
+      "voice": "जब रिजल्ट आते हैं, बड़े खिलाड़ी प्रॉफिट बुक करके निकल जाते हैं!",
+      "caption": [
+        "Jab result aate hain",
+        "bade players profit book",
+        "karke nikal jaate hain!"
+      ],
+      "image_query": "stock trader laptop",
+      "visual": {
+        "type": "photo",
+        "stat": "Sell on News",
+        "note": "Profit booking ka asar",
+        "bullets": [
+          "Big players exit",
+          "Price correction"
+        ]
+      }
+    },
+    {
+      "bg": "blue",
+      "kicker": "Global Cues",
+      "headline": "17 Companies *REPORTING* numbers today",
+      "source": "IndiaIPO",
+      "tone": "urgent",
+      "min_duration": 5.0,
+      "voice": "आज Carnival और Darden जैसे 17 कंपनियाँ अपने नंबर्स रिपोर्ट कर रही हैं!",
+      "caption": [
+        "Aaj Carnival aur Darden",
+        "jaise 17 companies apne",
+        "numbers report kar rahe hain!"
+      ],
+      "image_query": "global stock market",
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": "Carnival",
+            "value": 17,
+            "prefix": "",
+            "suffix": " Companies"
+          },
+          {
+            "label": "Darden",
+            "value": 100,
+            "prefix": "%",
+            "suffix": " Focus"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "paper",
+      "kicker": "Pro Tip",
+      "headline": "Sirf *PROFIT* mat dekho",
+      "source": "IndiaIPO",
+      "tone": "excited",
+      "min_duration": 5.0,
+      "voice": "सिर्फ प्रॉफिट मत देखो, फ्यूचर गाइडेंस और मार्जिन पर भी नज़र रखो!",
+      "caption": [
+        "Sirf profit mat dekho",
+        "future guidance aur margin",
+        "par bhi nazar rakho!"
+      ],
+      "image_query": "financial analyst office",
+      "visual": {
+        "type": "photo",
+        "stat": "Check Margins",
+        "note": "Future guidance matters",
+        "bullets": [
+          "Check margins",
+          "Future outlook"
+        ]
+      }
+    },
+    {
+      "bg": "black",
+      "kicker": "Final Call",
+      "headline": "Carnival ya *DARDEN*?",
+      "source": "IndiaIPO",
+      "tone": "excited",
+      "min_duration": 6.0,
+      "voice": "Carnival या Darden, किसका जोखिम ज़्यादा है? अपने उस दोस्त को भेजो जो सिर्फ मुनाफा देखकर शेयर लेता है! The Biz Ticker को फॉलो करो!",
+      "caption": [
+        "Carnival ya Darden kiska",
+        "risk zyada hai? Apne",
+        "us dost ko bhejo",
+        "jo sirf profit dekh",
+        "kar share leta hai!",
+        "The Biz Ticker",
+        "ko follow karo!"
+      ],
+      "image_query": "stock market growth",
+      "visual": {
+        "type": "question",
+        "text": "Carnival ya Darden — kiska risk zyada hai?",
+        "recap": [
+          "Check expectations",
+          "Watch margins"
+        ],
+        "disclaimer": "Not investment advice."
+      }
+    }
+  ]
+}
