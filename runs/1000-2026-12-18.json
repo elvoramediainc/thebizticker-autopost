@@ -1,0 +1,73 @@
+{
+  "skip": false,
+  "style": "story",
+  "lang": "hi",
+  "voice": "female",
+  "story_title": "Breaking Story: Top Stocks to Watch Today (18 Dec 2026)",
+  "story_link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxPVl9FUUhtbzFSNXYtQkUxX2hiajBqcWc1cGd3eU4ydlhkY1FvS1FZQVI3NXBoNVozUmttX3J1dkhGVVh1Ym9GRWg4aXRhcmVGLTZId1c0b01TalRSVHMtZXhnYkFXdUJGbzJrZDRPZHlzUDl4cWx3WVgwRFBBQllSMDVVZGdfay16ZUw1NWRlclR0N2tqSDFrZFg3b3BCd25tdkcweU9pY09Nc0o0aXhDZjlEamRpZHloT0xkRVVHNWNtd1I2eHpoUkRBb0o3ZWQwZHFKZkJnazdHaUg4YkZmWUl6c2p2M1RMTHltWjJvVWxINk5URXRuMGxTZEUtemtveW5DWXdGTXZjU1J1?oc=5",
+  "topic": "BREAKING NEWS · 18 Dec 2026",
+  "source_line": "Source: Livemint",
+  "mood": "neutral",
+  "sector": "economy",
+  "scenes": [
+    {
+      "kicker": "BREAKING",
+      "headline": "STOCK MARKET FOCUS",
+      "tone": "urgent",
+      "min_duration": 4.5,
+      "voice": "रुको! आज किन स्टॉक्स पर रखनी है खास नजर? वीडियो अंत तक देखकर सेव करो!",
+      "caption": [
+        "Ruko! Aaj kin stocks",
+        "par rakhni hai *special*",
+        "nazar? Video end tak",
+        "dekh kar save karo!"
+      ],
+      "image_query": "Indian stock market trading floor",
+      "visual": {
+        "type": "photo",
+        "stat": "TOP STOCKS",
+        "note": "Active movers today"
+      }
+    },
+    {
+      "kicker": "FULL UPDATE",
+      "headline": "KEY STOCKS IN FOCUS",
+      "tone": "curious",
+      "min_duration": 9.0,
+      "voice": "अदानी एंटरप्राइजेज, बीएसई और पेटीएम आज रडार पर हैं! टाटा मोटर्स और शालीमार पेंट्स भी हैं फोकस में!",
+      "caption": [
+        "Adani Enterprises, BSE aur",
+        "Paytm aaj radar par",
+        "hain! Tata Motors aur",
+        "Shalimar Paints bhi",
+        "hain focus mein!"
+      ],
+      "image_query": "Adani office building Mumbai",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "Adani Ent & BSE in focus",
+          "Paytm & Tata Motors active"
+        ]
+      }
+    },
+    {
+      "kicker": "FOLLOW",
+      "headline": "SAVE & *SHARE* KARO",
+      "tone": "friendly",
+      "min_duration": 4.5,
+      "voice": "ऐसे ही तेज मार्केट और आईपीओ अपडेट्स रोज पाने के लिए अभी The Biz Ticker को फॉलो करो और शेयर करो!",
+      "caption": [
+        "Aise hi tez market",
+        "aur IPO updates roz",
+        "paane ke liye abhi",
+        "The Biz Ticker ko",
+        "Follow karo aur share karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker"
+      }
+    }
+  ]
+}
