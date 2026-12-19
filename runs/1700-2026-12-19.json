@@ -1,0 +1,204 @@
+{
+  "skip": false,
+  "style": "viral",
+  "lang": "hi",
+  "voice": "male",
+  "series": "PAISA SMART",
+  "day": 6,
+  "concept": "New vs Old Tax Regime",
+  "cover_badge": "PAISA SMART · DAY 6",
+  "cover_stat": "₹50,000",
+  "cover_headline": "Old vs New *Tax Regime*",
+  "cover_sub": "Salaried youth ke liye kaunsa hai behtar?",
+  "topic": "PAISA SMART · DAY 6",
+  "story_title": "Paisa Smart: Day 6 — New vs Old Tax Regime",
+  "story_link": "https://thebizticker.local/paisa-smart/day-6",
+  "source_line": "Sources: Income Tax India",
+  "mood": "neutral",
+  "caption": "Salaried youth ke liye kaunsa tax regime zyada bachata hai?\n👇 01. New regime me standard deduction ₹75,000 hai.\n02. Old regime me 80C aur 80D ke deductions milte hain.\n03. Agar 1.5 lakh se zyada investments hain, toh old regime faydemand hai.\n04. Warna zero investment walon ke liye new regime best hai.\n05. Apna tax calculation dono me check karke hi switch karein. Aap kaunsa tax regime select karte ho: Old ya New? Paisa Smart • Day 6/100 | Education only, not financial advice. #PaisaSmart #Day6 #TheBizTicker #FinanceInHindi #TaxRegime #IncomeTax #MoneyTips #PersonalFinance",
+  "scenes": [
+    {
+      "bg": "yellow",
+      "tone": "excited",
+      "voice": "सैलरीड यूथ के लिए कौन सा टैक्स रेजीम ज्यादा बचाता है?",
+      "caption": [
+        "Old vs New *Tax",
+        "Regime* kaun sa hai behtar?"
+      ],
+      "image_query": "young professional laptop salary tax",
+      "visual": {
+        "type": "title",
+        "badge": "DAY 6",
+        "big": "OLD VS NEW",
+        "size": 170,
+        "color": "yel",
+        "sub": "Salaried youth ke liye kaunsa hai behtar?",
+        "card": "yel"
+      }
+    },
+    {
+      "bg": "purple",
+      "tone": "urgent",
+      "voice": "न्यू टैक्स रेजीमें स्टैंडर्डिडक्शन अब पचहत्तर हजारुपये हो गया है!",
+      "caption": [
+        "New Regime me Standard",
+        "Deduction ₹75,000 ho gaya!"
+      ],
+      "image_query": "calculator tax saving indian rupee",
+      "visual": {
+        "type": "number",
+        "n": "₹75K",
+        "label": "STANDARD DEDUCTION",
+        "sub": "New tax regime limit"
+      }
+    },
+    {
+      "bg": "green",
+      "tone": "excited",
+      "voice": "लेकिन ओल्ड रेजीमें एटी सी और एटी डी के जबरदस्त फायदे मिलते हैं!",
+      "caption": [
+        "Old Regime me 80C",
+        "& 80D ke",
+        "benefits milte hain"
+      ],
+      "image_query": "tax saving investments mutual funds",
+      "visual": {
+        "type": "hbars",
+        "title": "Deductions",
+        "rows": [
+          {
+            "label": "80C",
+            "value": 150,
+            "text": "₹1.5 Lakh",
+            "color": "grn"
+          },
+          {
+            "label": "Standard",
+            "value": 50,
+            "text": "₹50,000",
+            "color": "blu"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "blue",
+      "tone": "urgent",
+      "voice": "अगर आपका होम लोन और इंश्योरेंस डेढ़ लाख से ज्यादा है तो ओल्ड बेटर है!",
+      "caption": [
+        "Agar investment zyada hai",
+        "toh Old Regime faydemand hai"
+      ],
+      "image_query": "home loan interest tax benefit",
+      "visual": {
+        "type": "bars",
+        "title": "Comparison",
+        "cols": [
+          {
+            "label": "OLD",
+            "value": 80,
+            "text": "With Proofs",
+            "color": "blu"
+          },
+          {
+            "label": "NEW",
+            "value": 60,
+            "text": "No Proofs",
+            "color": "grn"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "red",
+      "tone": "excited",
+      "voice": "वरना कोई डिडक्शन नहीं है तो न्यू रेजीम आपके लिए सबसे आसान है!",
+      "caption": [
+        "Warna zero investment walon",
+        "ke liye New Regime",
+        "sabse best hai"
+      ],
+      "image_query": "simple tax filing laptop",
+      "visual": {
+        "type": "flow",
+        "label": "SIMPLEST",
+        "label_color": "red",
+        "from": "📊",
+        "to": "💸",
+        "sub": "Zero investment filing"
+      }
+    },
+    {
+      "bg": "dark",
+      "tone": "urgent",
+      "voice": "हर साल मार्च में दोनों का कैलकुलेशन करके ही फाइनल स्विच करें!",
+      "caption": [
+        "Dono ka calculation check",
+        "karke hi switch karein"
+      ],
+      "image_query": "income tax portal india",
+      "visual": {
+        "type": "chips",
+        "label": "PORTAL",
+        "label_color": "yel",
+        "items": [
+          {
+            "text": "Check Both",
+            "color": "grn"
+          },
+          {
+            "text": "Save Tax",
+            "color": "pur"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "orange",
+      "tone": "excited",
+      "voice": "टैक्स बचाने के लिए सही स्लैब चुनना बहुत जरूरी है!",
+      "caption": [
+        "Sahi slab chunna bahut",
+        "zaroori hai The",
+        "Biz Ticker par!"
+      ],
+      "image_query": "financial planning happy youth",
+      "visual": {
+        "type": "check",
+        "sub": "Smart tax planning saves money",
+        "cross": false
+      }
+    },
+    {
+      "bg": "purple",
+      "tone": "excited",
+      "voice": "नीचे कमेंट करके बताओ, तुम्हारा टैक्स्लैब कैलकुलेशन क्या कहता है?",
+      "caption": [
+        "Tumhara tax regime kaun",
+        "sa hai? Old ya New?"
+      ],
+      "image_query": "comments discussion smartphone",
+      "visual": {
+        "type": "follow",
+        "button": "Following",
+        "sub": "Aapka choice kya hai: Old ya New?"
+      }
+    },
+    {
+      "bg": "red",
+      "tone": "urgent",
+      "voice": "क्रेडिट कार्ड का सिर्फ मिनिमम ड्यू भरने की गलती कभी मत करना!",
+      "caption": [
+        "Credit Card trap se",
+        "bachein! Kal dekhenge Day 7"
+      ],
+      "image_query": "credit card debt trap warning",
+      "visual": {
+        "type": "next",
+        "badge": "DAY 7 TOMORROW",
+        "icon": "🔥",
+        "sub": "Credit card ka sirf Minimum Due bharne ki galti kabhi mat karna!"
+      }
+    }
+  ]
+}
