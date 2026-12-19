@@ -1,0 +1,75 @@
+{
+  "skip": false,
+  "style": "story",
+  "lang": "hi",
+  "voice": "female",
+  "story_title": "IPO Gyan Story: Grey Market Premium Traps (19 Dec 2026)",
+  "story_link": "https://thebizticker.local/ipo-gyan/2026-12-19",
+  "topic": "IPO GYAN · 19 Dec 2026",
+  "source_line": "Source: SEBI / NSE / BSE",
+  "mood": "neutral",
+  "sector": "ipo",
+  "scenes": [
+    {
+      "kicker": "IPO GYAN",
+      "headline": "GMP Trap Se Bachen",
+      "tone": "urgent",
+      "min_duration": 4.5,
+      "voice": "क्या आप भी आईपीओ जीएमपी देखकर पैसे लगा देते हो? रुको, यह वीडियो अंत तक देखकर सेव करो!",
+      "caption": [
+        "Kya aap bhi *IPO",
+        "GMP* dekh kar paise",
+        "laga dete ho? Ruko,",
+        "yeh video end tak",
+        "dekh kar *save* karo!"
+      ],
+      "image_query": "stock market trading app graph",
+      "visual": {
+        "type": "photo",
+        "stat": "50%+",
+        "note": "Beware of fake GMP hype"
+      }
+    },
+    {
+      "kicker": "FULL UPDATE",
+      "headline": "Grey Market Ke Real Rules",
+      "tone": "curious",
+      "min_duration": 9.0,
+      "voice": "ग्रे मार्केट प्रीमियम यानी जीएमपी कोई आधिकारिक डाटा नहीं है! सेबी की नई एडवाइजरी के मुताबिक, इस पर भरोसा करना आपका बड़ा नुकसान कर सकता है।",
+      "caption": [
+        "Grey Market Premium yaani",
+        "*GMP* koi official data",
+        "nahi hai! SEBI ki",
+        "nayi advisory ke mutabiq,",
+        "is par bharosa karna",
+        "*nuksan* kar sakta hai."
+      ],
+      "image_query": "indian stock market business news",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "GMP is unregulated and unofficial",
+          "Always check fundamentals over hype"
+        ]
+      }
+    },
+    {
+      "kicker": "FOLLOW",
+      "headline": "SAVE & *SHARE* KARO",
+      "tone": "friendly",
+      "min_duration": 4.5,
+      "voice": "ऐसे ही तेज मार्केट और आईपीओ अपडेट्स रोज पाने के लिए अभी The Biz Ticker को फॉलो करो और शेयर करो!",
+      "caption": [
+        "Aise hi tez market",
+        "aur *IPO* updates roz",
+        "paane ke liye abhi",
+        "The Biz Ticker ko",
+        "*Follow* karo aur share karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker"
+      }
+    }
+  ]
+}
