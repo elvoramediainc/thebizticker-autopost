@@ -1,0 +1,174 @@
+{
+  "skip": false,
+  "style": "explainer",
+  "lang": "hi",
+  "voice": "male",
+  "concept": "Profit Jump vs Share Price Fall",
+  "story_title": "Explainer: Eternal Q2 Profit Jumps 92% (19 Dec 2026)",
+  "story_link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQdXlUeFJhNW4wWklvemNXbjM2bU4xZDhjN3pnZ01wczJUQ2dBRUNXS1VHR1A1S2xjTGNMdmtCWUhmQ0tvVk12UEhYS2hybjdCSzRMS2RZOVMwYXpKeUJ4SElZRER1Y3ZRMnFQTFhVMkpxMXdMVnhkcng0eTU0Z2wxV19oRFFsSkF5ZUNNSEFXQ0V4RXphbzJRdG1YNmNnN2FZcnlIdEFZaw?oc=5",
+  "topic": "Explainer · Corporate Earnings",
+  "source_line": "Sources: Kotak Neo · 19 Dec 2026",
+  "mood": "neutral",
+  "sector": "Consumer Tech",
+  "share_to_feed": true,
+  "cover_badge": "EARNINGS TRAP",
+  "cover_stat": "92% JUMP",
+  "cover_headline": "Profit *Bada*, Par Share *Kyun* Gira?",
+  "cover_sub": "The hidden trap behind bumper corporate results today!",
+  "first_company": "Eternal Q2 Results",
+  "first_comment": "Bumper profit par bhi share price kyun girta hai? Yes ya No comment karo 👇",
+  "caption": "Profit badha fir bhi share price kyun gira? Jab kisi company ka profit 92% se jump karta hai, toh log sochte hain ki share price aasmaan chu lega! Par aisi news ke baad bhi stock price kyun crash ho jata hai? Aaj janiye is bade market paradox ka sach The Biz Ticker ke saath! Aapke paas aisi high-profit company ke shares hain? Batao comments mein 👇 Follow @thebizticker 📊 | Not financial advice.\nSource: Kotak Neo #StockMarketIndia #ShareMarketHindi #Q2Results #TheBizTicker #InvestingFacts",
+  "scenes": [
+    {
+      "bg": "black",
+      "kicker": "MARKET MYSTERY",
+      "headline": "Profit *92%* Up, Par Fall?",
+      "source": "Kotak Neo",
+      "tone": "urgent",
+      "min_duration": 6.0,
+      "voice": "प्रॉफिट 92 प्रतिशत बढ़ा, तो शेयर प्राइस क्यों गिरा?",
+      "caption": [
+        "Profit 92 percent bada",
+        "toh share price kyun gira?"
+      ],
+      "image_query": "stock market crash red ticker",
+      "visual": {
+        "type": "photo",
+        "stat": "92% JUMP",
+        "note": "Profit bada par price gira",
+        "bullets": [
+          "Bumper Q2 earnings announced",
+          "Surprising market reaction"
+        ]
+      }
+    },
+    {
+      "bg": "blue",
+      "kicker": "THE NUMBERS",
+      "headline": "Eternal Q2 Profit *₹125 Cr*",
+      "source": "Kotak Neo",
+      "tone": "excited",
+      "min_duration": 6.0,
+      "voice": "एटर्नल का प्रॉफिट बढ़कर 125 करोड़ हो गया!",
+      "caption": [
+        "Eternal ka profit badhkar",
+        "125 Crore ho gaya!"
+      ],
+      "image_query": "financial report calculator",
+      "visual": {
+        "type": "photo",
+        "stat": "₹125 Cr",
+        "note": "Net profit up 92 percent",
+        "bullets": [
+          "Revenue rises 78 percent",
+          "Blinkit adds 308 stores"
+        ]
+      }
+    },
+    {
+      "bg": "paper",
+      "kicker": "GROWTH ENGINE",
+      "headline": "Blinkit Adds *308* Stores!",
+      "source": "Kotak Neo",
+      "tone": "excited",
+      "min_duration": 6.0,
+      "voice": "ब्लिंकिट ने एक ही क्वार्टर में 308 स्टोर्स जोड़े!",
+      "caption": [
+        "Blinkit ne ek hi",
+        "quarter mein 308 stores jode!"
+      ],
+      "image_query": "delivery warehouse india",
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": "Profit",
+            "value": 125,
+            "prefix": "₹",
+            "suffix": " Cr"
+          },
+          {
+            "label": "Stores",
+            "value": 308,
+            "prefix": "",
+            "suffix": " New"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "blue",
+      "kicker": "THE PARADOX",
+      "headline": "Expected vs *Actual* Reality",
+      "source": "The Biz Ticker",
+      "tone": "curious",
+      "min_duration": 6.0,
+      "voice": "वॉल स्ट्रीट की उम्मीद से कम निकला नंबर!",
+      "caption": [
+        "Wall Street ki ummeed",
+        "se kam nikla number!"
+      ],
+      "image_query": "stock traders analyzing charts",
+      "visual": {
+        "type": "versus",
+        "left": {
+          "name": "Expectation",
+          "label": "Street",
+          "value": "Higher",
+          "color": "dark"
+        },
+        "right": {
+          "name": "Actual",
+          "label": "Result",
+          "value": "Missed",
+          "color": "yel"
+        }
+      }
+    },
+    {
+      "bg": "paper",
+      "kicker": "PRO TRADER LESSON",
+      "headline": "Market Prices In *Future*!",
+      "source": "The Biz Ticker",
+      "tone": "excited",
+      "min_duration": 6.0,
+      "voice": "मार्केट हमेशा फ्यूचर की ग्रोथ पहले ही प्राइस कर देता है!",
+      "caption": [
+        "Market hamesha future ki",
+        "growth pehle hi price",
+        "kar deta hai!"
+      ],
+      "image_query": "business growth strategy",
+      "visual": {
+        "type": "strike",
+        "not": "Past profit drives price",
+        "but": "Future expectations rule",
+        "highlight": 1,
+        "reveal_at": 2.2
+      }
+    },
+    {
+      "bg": "black",
+      "kicker": "THE BIZ TICKER",
+      "headline": "Stay *Ahead* With Us!",
+      "source": "The Biz Ticker",
+      "tone": "excited",
+      "min_duration": 7.0,
+      "voice": "ऐसे ही मार्केट सीक्रेट्स के लिए The Biz Ticker को फॉलो करो!",
+      "caption": [
+        "Aise hi market secrets",
+        "ke liye The Biz",
+        "Ticker ko follow karo!"
+      ],
+      "visual": {
+        "type": "question",
+        "text": "Kya aapne Q2 results mein invest kiya? Yes ya No?",
+        "recap": [
+          "Eternal profit up 92%",
+          "Blinkit expansion strong"
+        ],
+        "disclaimer": "Not financial advice."
+      }
+    }
+  ]
+}
