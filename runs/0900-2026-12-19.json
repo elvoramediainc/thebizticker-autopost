@@ -1,0 +1,134 @@
+{
+  "skip": false,
+  "lang": "hi",
+  "voice": "male",
+  "story_title": "Stock Market Highlights: Sensex ends 49 pts post CAS, Nifty near 25,650; Trent rises 2%, BSE drops 2%",
+  "story_link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOeDZjME9mb2xGYUN1WVl2bXEtS1dITEJpRHVqaG5TaF9KOXpFUktQUFZ3eWVMZXNfS3R2U19DZ1cwMVFJU19CMHZQbXJtU2Y0dG1lQWlFOUpKc29oajVSTW5LaXp3ZUcyUjVhdTVMRjlDcmpZYjFCeFdjTDk3bC1xaEd2dXNyeTI3QUQ5ZmR0TElsZ2pZdF9FZEpmZEU4NWU3REMxSW9ycWZCQy11ME1CNUpKTDAyNS0yZjJobFZTMlJOalVHT2lWX0pNUWpLblZveDFaZTlmOWktdndqRWdRdkZEMmFNU1ZaYVYzcXp0OUdTeklPOXNLbndvVFJlWlp2WlJSWU51dFcwMDTSAZACQVVfeXFMUG93enRFRzkyRXlnQWl1VVgtS3M2bkUxdWx4eWVFVV8zejhZcG03cmFDVEp6eHhRTFh5cmUwbmZPdFFranlXcktneW5iQlBBM0N6a0tCRUJacEplZXBhdXkybXRRekVBcVFvbmRGT1BoNG94Vkw0SEd5dGlvSjhsZFVjSHA4elBvSGtBYTBrRW9mZXRuMWVpSm9vWVU3dDZNRll0M293VUlveE1pUllIRlcyTFR4Z2VUWUxwa2t5RzhDVzdhUG02eXZWbHdNMXp6VlQ4cldjV19sOXFJYmhCSE1aRmZRcm5OaWlJOUl5cjNpcS10bUVaZ0RPM0padWdQMjF0dVdkUGtFUUlvcknENDU?oc=5",
+  "topic": "Market Open · 19 Dec 2026",
+  "source_line": "Source: The Economic Times",
+  "mood": "neutral",
+  "sector": "economy",
+  "share_to_feed": true,
+  "cover_badge": "MARKET OPEN",
+  "cover_stat": "25,650",
+  "cover_headline": "Nifty *Kahan Jayega* Aaj?",
+  "cover_sub": "Check karo market ke naye levels!",
+  "first_comment": "Aaj Nifty green band hoga ya red? Green 💚 ya Red 🔴 👇",
+  "caption": "Nifty 25,650 ke paas settle! Kya aaj market me fir se tezi aayegi? 📊 Sensex ends 49 pts higher, Nifty holds near 25,650\n⚡ Trent gains 2% while BSE drops 2% in volatile trade\n💡 Global cues aur crude prices par sabki nazar Aaj Nifty green band hoga ya red? Green 💚 ya Red 🔴 👇\nFollow The Biz Ticker 📊 | Not financial advice.\nSource: The Economic Times #StockMarketIndia #Nifty50 #ShareMarketHindi #TheBizTicker #Sensex #TradingHindi",
+  "scenes": [
+    {
+      "kicker": "MARKET OPEN",
+      "headline": "Nifty *25,650* Ke Paas!",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "निफ्टी पिछले सेशन में 25,650 के पास बंद हुआ! क्या आज मार्केट में फिर तेजी आएगी?",
+      "caption": [
+        "Nifty pichhle session mein",
+        "25,650 ke paas band hua!"
+      ],
+      "image_query": "indian stock market trading desk",
+      "visual": {
+        "type": "counter",
+        "to": 25650,
+        "prefix": "",
+        "suffix": "",
+        "label": "Nifty 50 Level"
+      }
+    },
+    {
+      "kicker": "SENSEX UPDATE",
+      "headline": "Sensex *49 Points* Upar!",
+      "tone": "urgent",
+      "min_duration": 4.0,
+      "voice": "सेंसेक्स 49 पॉइंट्स की हल्की बढ़ोतरी के साथ क्लोज़ हुआ! क्या यह नई रैली की शुरुआत है?",
+      "caption": [
+        "Sensex 49 points ki",
+        "halki badhotar ke",
+        "sath close hua!"
+      ],
+      "image_query": "bse sensex mumbai building",
+      "visual": {
+        "type": "photo",
+        "stat": "+49 PTS",
+        "note": "Sensex closes marginally higher",
+        "bullets": [
+          "Sensex ends higher post CAS",
+          "Choppy moves in early trade"
+        ]
+      }
+    },
+    {
+      "kicker": "TOP MOVERS",
+      "headline": "Trent *2% Upar*, BSE *2% Neeche*!",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "ट्रेंट में 2 परसेंट की तेजी आई, जबकि बीएसई के शेयर्स 2 परसेंट गिर गए!",
+      "caption": [
+        "Trent mein 2 percent",
+        "tezi jabki BSE shares",
+        "2 percent gire!"
+      ],
+      "image_query": "stock trading chart mobile",
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": "Trent",
+            "value": 2,
+            "prefix": "+",
+            "suffix": "%"
+          },
+          {
+            "label": "BSE",
+            "value": -2,
+            "prefix": "",
+            "suffix": "%"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "KEY FACTORS",
+      "headline": "Crude Oil Aur *Global Cues*!",
+      "tone": "serious",
+      "min_duration": 4.0,
+      "voice": "क्रूड ऑयल प्राइसेस बढ़ने और ग्लोबल क्युस की वजह से मार्केट में थोड़ा दबाव है!",
+      "caption": [
+        "Crude oil prices badhne",
+        "aur global cues se",
+        "market mein dabav!"
+      ],
+      "image_query": "oil refinery sunset stock",
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "icon": "🛢️",
+            "text": "Crude prices rising"
+          },
+          {
+            "icon": "📉",
+            "text": "Weekly streak snapped"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "YOUR TURN",
+      "headline": "Green 💚 Ya Red 🔴?",
+      "tone": "friendly",
+      "min_duration": 4.0,
+      "voice": "कमेंट में बताओ, आज निफ्टी ग्रीन बंद होगा या रेड? The Biz Ticker को फॉलो करो!",
+      "caption": [
+        "Comment mein batao, aaj",
+        "Nifty green band",
+        "hoga ya red?"
+      ],
+      "image_query": "trader looking at phone",
+      "visual": {
+        "type": "outro",
+        "cta": "Follow The Biz Ticker 📊"
+      }
+    }
+  ]
+}
