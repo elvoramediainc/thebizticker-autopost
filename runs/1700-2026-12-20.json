@@ -1,0 +1,215 @@
+{
+  "skip": false,
+  "style": "viral",
+  "lang": "hi",
+  "voice": "male",
+  "series": "PAISA SMART",
+  "day": 7,
+  "concept": "Credit Card Minimum Due Trap",
+  "cover_badge": "PAISA SMART · DAY 7",
+  "cover_stat": "42%",
+  "cover_headline": "Credit Card *Minimum Due* Trap",
+  "cover_sub": "Bank kaise banata hai tumhe mota karzdaar",
+  "topic": "PAISA SMART · DAY 7",
+  "story_title": "Paisa Smart: Day 7 — Credit Card Minimum Due Trap",
+  "story_link": "https://thebizticker.local/paisa-smart/day-7",
+  "source_line": "Sources: RBI Credit Card Rules",
+  "mood": "neutral",
+  "caption": "Credit card ka sirf minimum due bharne ki galti kabhi mat karna!\n👇\n01. Minimum due sirf total amount ka 5 percent hota hai.\n02. Baaki bache amount par 40 percent tak ka annual interest lagta hai.\n03. Grace period khatam ho jata hai aur naye kharche par turant byaj shuru hota hai.\n04. CIBIL score par seedha bura asar padta hai.\n05. Hamesha bill ka poora payment hi karo taaki debt trap se bache raho. Aap credit card bill time par bharte ho ya minimum due? Batao comments mein! Paisa Smart • Day 7/100 | Education only, not financial advice. #PaisaSmart #Day7 #TheBizTicker #FinanceInHindi #CreditCard #RBIRules #MoneyMistakes #SmartFinance",
+  "scenes": [
+    {
+      "bg": "yellow",
+      "tone": "excited",
+      "voice": "क्रेडिट कार्ड का सिर्फ मिनिमम ड्यू भरने की गलती कभी मत करना!",
+      "caption": [
+        "Credit card ka sirf",
+        "*minimum due* mat bharo!"
+      ],
+      "image_query": "credit card bills debt",
+      "visual": {
+        "type": "title",
+        "badge": "DAY 7",
+        "big": "MINIMUM DUE TRAP",
+        "size": 140,
+        "color": "yel",
+        "sub": "RBI rules ke mutabik ye hai sabse bada nuksan",
+        "card": "yel"
+      }
+    },
+    {
+      "bg": "red",
+      "tone": "urgent",
+      "voice": "सोचते होगे कि मिनिमम ड्यू भरने से बैंक खुश है और काम चल रहा है, पर असली खेल तो यहाँ शुरू होता है!",
+      "caption": [
+        "Lagta hai kaam chal",
+        "gaya par *asli",
+        "trap* yahi hai!"
+      ],
+      "image_query": "stressed person bills",
+      "visual": {
+        "type": "number",
+        "n": "5%",
+        "label": "MINIMUM DUE AMOUNT",
+        "sub": "Sirf itna hi kat ta hai account se"
+      }
+    },
+    {
+      "bg": "dark",
+      "tone": "urgent",
+      "voice": "बैंक आपके कुल बिल का सिर्फ पाँच प्रतिशत हिस्सा ही मिनिमम ड्यू के रूप में काटता है।",
+      "caption": [
+        "Total bill ka sirf",
+        "*5 percent* payment hota hai!"
+      ],
+      "visual": {
+        "type": "hbars",
+        "title": "Bill Breakdown",
+        "rows": [
+          {
+            "label": "Paid",
+            "value": 5,
+            "text": "5%",
+            "color": "grn"
+          },
+          {
+            "label": "Pending",
+            "value": 95,
+            "text": "95%",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "purple",
+      "tone": "urgent",
+      "voice": "बाकी बचे पचानवे प्रतिशत अमाउंट पर बैंक सालाना चालीस प्रतिशत तक का भारी ब्याज वसूलता है!",
+      "caption": [
+        "Bache amount par *40%",
+        "interest* lagta hai!"
+      ],
+      "visual": {
+        "type": "bars",
+        "title": "Annual Interest Rate",
+        "cols": [
+          {
+            "label": "Normal Loan",
+            "value": 12,
+            "text": "12%",
+            "color": "blu"
+          },
+          {
+            "label": "Credit Card",
+            "value": 40,
+            "text": "40%",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "blue",
+      "tone": "urgent",
+      "voice": "इतना ही नहीं, ग्रेस पीरियड खत्म हो जाता है और नए खर्चों पर भी पहले दिन से ब्याज लगना शुरू हो जाता है।",
+      "caption": [
+        "Grace period khatam naye",
+        "kharche par bhi *interest*!"
+      ],
+      "visual": {
+        "type": "flow",
+        "label": "INTEREST TRAP",
+        "label_color": "blu",
+        "from": "💳",
+        "to": "💸",
+        "sub": "No more free credit period"
+      }
+    },
+    {
+      "bg": "orange",
+      "tone": "urgent",
+      "voice": "इससे आपका सिबिल स्कोर तेजी से गिरता है और आप बैंके कर्ज के जाल में फंसते चले जाते हैं।",
+      "caption": [
+        "CIBIL score girta hai",
+        "aur *debt trap* shuru!"
+      ],
+      "visual": {
+        "type": "gauge",
+        "title": "CIBIL Impact",
+        "min": 300,
+        "max": 900,
+        "value": 620,
+        "min_label": "300",
+        "max_label": "900",
+        "pills": [
+          {
+            "text": "Score Drops",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "green",
+      "tone": "excited",
+      "voice": "आरबीआई गाइडलाइंस के अनुसार हमेशा अपने क्रेडिट कार्ड का पूरा बिल समय पर चुकाएं।",
+      "caption": [
+        "Hamesha poora bill",
+        "*time par* bharo!"
+      ],
+      "visual": {
+        "type": "stack",
+        "big": "3 RULES",
+        "size": 130,
+        "color": "grn",
+        "items": [
+          "Pay Full Bill",
+          "Avoid Minimum Due",
+          "Protect CIBIL"
+        ]
+      }
+    },
+    {
+      "bg": "dark",
+      "tone": "excited",
+      "voice": "द बिजनेस टिकर पर ऐसे ही जरूरी अपडेट्स के लिए फॉलो करते रहें।",
+      "caption": [
+        "The Biz Ticker ko",
+        "follow karna *mat bhoolo*!"
+      ],
+      "visual": {
+        "type": "check",
+        "sub": "Stay smart with The Biz Ticker",
+        "cross": false
+      }
+    },
+    {
+      "bg": "purple",
+      "tone": "excited",
+      "voice": "आपका क्रेडिट कार्ड बिल भरने का तरीका क्या है: पूरा पेमेंट या मिनिमम ड्यू?",
+      "caption": [
+        "Tumhara style kya hai",
+        "Full payment ya minimum due?"
+      ],
+      "visual": {
+        "type": "follow",
+        "button": "Following",
+        "sub": "Tumhara payment style kya hai: Full ya Minimum?"
+      }
+    },
+    {
+      "bg": "red",
+      "tone": "excited",
+      "voice": "कल हम बात करेंगे डिजिटल अरेस्ट स्कैम की कि फेक पुलिस वीडियो कॉल आए तो दस सेकंड में कैसे पहचानें!",
+      "caption": [
+        "Day 8: Digital Arrest",
+        "Scam *Fake police* call pehchano!"
+      ],
+      "visual": {
+        "type": "next",
+        "badge": "DAY 8 TOMORROW",
+        "icon": "🔥",
+        "sub": "Fake police video call aaye toh 10 second mein kaise pehchane?"
+      }
+    }
+  ]
+}
