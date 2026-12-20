@@ -522,6 +522,10 @@ def _qa_and_sanitize(spec: dict, is_story: bool = False) -> dict:
         spec["scenes"] = scenes
 
     for idx, sc in enumerate(scenes):
+        if isinstance(sc.get("image_query"), list):
+            sc["image_query"] = next((str(x).strip() for x in sc["image_query"] if str(x).strip()), "")
+        elif sc.get("image_query") is not None and not isinstance(sc.get("image_query"), str):
+            sc["image_query"] = str(sc["image_query"]).strip()
         for field in ("kicker", "headline", "voice", "source"):
             if sc.get(field):
                 cleaned = _clean_text_glitches(sc[field])

@@ -327,9 +327,14 @@ def _search_wikipedia_summary(query: str) -> list[str]:
     return urls
 
 
-def fetch_media_data_uri(query: str, prefer_video: bool = True) -> str | None:
-    """Fetch a crisp royalty-free frame from Pexels/Pixabay videos first, then photos, then editorial fallbacks."""
-    q = (query or "").strip()
+def fetch_media_data_uri(query: str | list | None, prefer_video: bool = True) -> str | None:
+    """Fetch a crisp royalty-free frame from Coverr/Pexels/Pixabay videos first, then photos, then editorial fallbacks."""
+    if isinstance(query, list):
+        q = next((str(x).strip() for x in query if str(x).strip()), "")
+    elif isinstance(query, str):
+        q = query.strip()
+    else:
+        q = ""
     if not q:
         return None
     cache_key = f"{'v' if prefer_video else 'p'}:{q.lower()}"
