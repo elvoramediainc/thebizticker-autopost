@@ -1,0 +1,133 @@
+{
+  "skip": false,
+  "lang": "hi",
+  "voice": "male",
+  "story_title": "Stock Market Today Updates: Sensex, Nifty close marginally firmer; BSE ends over 9% firmer - BusinessLine",
+  "story_link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNVnBZRnlDeDBwWS1TUWVKTEUtUGZQMmdqLTBwMGowWFVxU2RmNnR5Skdpd2M5d19FdkdoejU3S2c4NmV3blZTdzZJVjlSeTdDMFZCZnM5c2JLNHpYZ0tvNHFJbDRuTS00ZC12M0ZLT3JsMGJCQ09pVzhXb3ZDZG9STFFpSUVfSkl6U1VUc3k4aFN5NDNobnJGZHpaeUtWekg4aGdGZEYyZjZrWmd0ZXA2bHl4TEVLZVpEMWk1Z1BjaTJHQU1iTi1B0gHOAUFVX3lxTE0xWFcydE1qVHRzOThVa2F5T3NwM05IXzhsc3l2akhNY0ZNb2Z2RG5fejI0Z2dvUmg4WHBQTTBsMEozcTA5R2c1NTNvdW93dXg0M192eVpFU2Zic29ZUldOR2E4OXdrTzZTd0hucFMzZW5vOUNpWnBSamV0VUsyeFpGX19jNVFZc2NUdEtHRmpXTUhYQWZIT2oySHVXby1vTW9ELWVEaWh1OVZCNFdNbGtJV085NWs5YkVlZ2NjOEZKcEV6MzhpM1c4NkxuaTZB?oc=5",
+  "topic": "Market Open · 20 Dec 2026",
+  "source_line": "Source: BusinessLine",
+  "mood": "bullish",
+  "sector": "economy",
+  "share_to_feed": true,
+  "cover_badge": "MARKET OPEN",
+  "cover_stat": "25,819",
+  "cover_headline": "Markets *Majboot* ya Kamzor?",
+  "cover_sub": "Dekho aaj ki opening ka haal The Biz Ticker par",
+  "first_comment": "Aaj Nifty green band hoga ya red? Green 💚 ya Red 🔴 👇",
+  "caption": "Sensex aur Nifty ka kya hai aaj ka haal? 🚀 Markets me mixed cues ke beech dekho kya chal raha hai:\n- Sensex aur Nifty pichle sessions me firmer close huye!\n- Broader markets aur BSE me zabardast action. Aaj market green me khulega ya red? Follow The Biz Ticker 📊 | Not financial advice.\nSource: BusinessLine #StockMarketIndia #Nifty50 #Sensex #ShareMarketHindi #TheBizTicker #TradingHindi",
+  "scenes": [
+    {
+      "kicker": "MARKET OPEN",
+      "headline": "Sensex & *Nifty* Update!",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "क्या सेंसेक्स और निफ्टी आज फिर मचाएंगे धमाल?!",
+      "caption": [
+        "Kya Sensex aur Nifty",
+        "aaj phir machayenge dhamaal?!"
+      ],
+      "image_query": "mumbai stock exchange building",
+      "visual": {
+        "type": "photo",
+        "stat": "25,819",
+        "note": "Nifty previous close level",
+        "bullets": [
+          "Marginally firmer close",
+          "Banking support active"
+        ]
+      }
+    },
+    {
+      "kicker": "RECENT TRENDS",
+      "headline": "*BSE* ends over 9% firmer!",
+      "tone": "urgent",
+      "min_duration": 4.0,
+      "voice": "बीएसई में आया 9 प्रतिशत से ज़्यादा का ज़बरदस्त उछाल!",
+      "caption": [
+        "BSE me aaya 9",
+        "percent se zyada ka uchhaal!"
+      ],
+      "image_query": "indian stock market screen",
+      "visual": {
+        "type": "photo",
+        "stat": "9%",
+        "note": "BSE solid momentum",
+        "bullets": [
+          "Broader indices outperforming",
+          "FMCG and pharma support"
+        ]
+      }
+    },
+    {
+      "kicker": "GLOBAL CUES",
+      "headline": "*FII* & DII action in focus!",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "एफआईआई और डीआईआई की बाइंग पर रहेगी सबकी नज़र!",
+      "caption": [
+        "FII aur DII ki",
+        "buying par rahegi sabki nazar!"
+      ],
+      "image_query": "financial traders office",
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": "FII",
+            "value": 1200,
+            "prefix": "₹",
+            "suffix": " Cr"
+          },
+          {
+            "label": "DII",
+            "value": 1800,
+            "prefix": "₹",
+            "suffix": " Cr"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "KEY SECTORS",
+      "headline": "*Banking* & FMCG leading!",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "बैंकिंग और एफएमसीजी स्टॉक्स ने संभाला है मार्केट का मोर्चा!",
+      "caption": [
+        "Banking aur FMCG stocks",
+        "ne sambhala hai",
+        "market ka morcha!"
+      ],
+      "image_query": "stock market ticker board",
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "icon": "🏦",
+            "text": "Banking stocks support"
+          },
+          {
+            "icon": "💊",
+            "text": "Pharma counters green"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "OUTRO",
+      "headline": "*Comment* your view below!",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "आज मार्केट ग्रीन बंद होगा या रेड? जल्दी कमेंट करो और The Biz Ticker को फॉलो करो!",
+      "caption": [
+        "Aaj market green ya",
+        "red? Comment karo aur",
+        "The Biz Ticker follow karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Save, Share & Follow The Biz Ticker"
+      }
+    }
+  ]
+}
