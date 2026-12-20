@@ -1,0 +1,70 @@
+{
+  "skip": false,
+  "style": "story",
+  "lang": "hi",
+  "voice": "female",
+  "story_title": "Breaking Story: Top Stocks to Watch Today (20 Dec 2026)",
+  "story_link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxPVl9FUUhtbzFSNXYtQkUxX2hiajBqcWc1cGd3eU4ydlhkY1FvS1FZQVI3NXBoNVozUmttX3J1dkhGVVh1Ym9GRWg4aXRhcmVGLTZId1c0b01TalRSVHMtZXhnYkFXdUJGbzJrZDRPZHlzUDl4cWx3WVgwRFBBQllSMDVVZGdfay16ZUw1NWRlclR0N2tqSDFrZFg3b3BCd25tdkcweU9pY09Nc0o0aXhDZjlEamRpZHloT0xkRVVHNWNtd1I2eHpoUkRBb0o3ZWQwZHFKZkJnazdHaUg4YkZmWUl6c2p2M1RMTHltWjJvVWxINk5URXRuMGxTZEUtemtveW5DWXdGTXZjU1J10gGSAkFVX3lxTE9haVplUlRkZU9TOXJsODJDV1l5Z1lIOUJiUTZxWFpHTlpNcTltYVV3d0tBemRLUDhFTm9KY3VkNjZPYmxBQVd4cXFRRWNvaUVEZzdVT2FlblV1RHUwVFBLWDNLYXVWWl84VUN3bGNOY0J2QUZOTDMtcjNaeV9GQTJMRjl3ZThCdmd3cW5HRnh6dDZ3MkRmOXhXb0I0UU5PTXJ6WTRQOElUTG9TNkZoWTM3SGg5cUFXTmJnWnR6Qnl6X0dPNE8wU3NkRUtLUFM0OVNWZWN0WkJjZF9UWEZrMEh5dGZRUVB5QWhjM0JBMnJJTnpaNFFvbFRpbXRnQzAzaFowbXlEdHpRX2RfRy1tb3RtQXc?oc=5",
+  "topic": "BREAKING NEWS · 20 Dec 2026",
+  "source_line": "Source: Livemint",
+  "mood": "neutral",
+  "sector": "economy",
+  "scenes": [
+    {
+      "kicker": "BREAKING",
+      "headline": "TOP STOCKS IN FOCUS",
+      "tone": "urgent",
+      "min_duration": 5.0,
+      "voice": "क्या आपने देखा आज के टॉप स्टॉक्स रडार पर हैं? वीडियो एंड तक देखना और सेव करना मत भूलना!",
+      "caption": [
+        "Kya aapne *dekha* top",
+        "*stocks* radar par hain?",
+        "Video *end* tak dekho!"
+      ],
+      "image_query": "Indian stock market trading floor",
+      "visual": {
+        "type": "photo",
+        "stat": "STOCKS FOCUS",
+        "note": "Top market movers"
+      }
+    },
+    {
+      "kicker": "FULL UPDATE",
+      "headline": "ADANI & PAYTM RADAR",
+      "tone": "curious",
+      "min_duration": 10.0,
+      "voice": "लाइवमिंट की रिपोर्ट के मुताबिक, अडानी एंटरप्राइजेज, बीएसई, पेटीएम और टाटा मोटर्स पीवी पर सबकी नजर बनी हुई है। ये स्टॉक्स आज बड़ा एक्शन दिखाते हुए मार्केट में हलचल मचा सकते हैं!",
+      "caption": [
+        "Adani, Paytm, BSE aur",
+        "Tata Motors par bani",
+        "hai sabki *nazar*! Ye",
+        "*stocks* machayenge market me halchal."
+      ],
+      "image_query": "Stock market graph screen",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "Adani & Paytm in focus",
+          "Tata Motors & BSE active"
+        ]
+      }
+    },
+    {
+      "kicker": "FOLLOW",
+      "headline": "SAVE & *SHARE* KARO",
+      "tone": "friendly",
+      "min_duration": 5.0,
+      "voice": "ऐसे ही तेज मार्केट और आईपीओ अपडेट्स रोज पाने के लिए अभी The Biz Ticker को फॉलो करो और शेयर करो!",
+      "caption": [
+        "Aise hi tez *market*",
+        "updates ke liye abhi",
+        "The Biz Ticker",
+        "ko Follow karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker"
+      }
+    }
+  ]
+}
