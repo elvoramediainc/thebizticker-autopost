@@ -1,0 +1,177 @@
+{
+  "skip": false,
+  "style": "explainer",
+  "lang": "hi",
+  "voice": "male",
+  "concept": "Profit Jump vs Share Price Fall",
+  "story_title": "Explainer: Profit Jumps 75% But What's Next? (20 Dec 2026)",
+  "story_link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNeVlWTk9vVUItcVRZenZ5azNIejVEZjNIdXBFTEVGLWdUQlpvR1pZTFNzMXJpeGd1MTB2bEJNUHNNRmhVODRqdThMbzcyWWMwODFlcER3ZXZOd2YzZkZsNDBOcnpjS2xFdU02cFN2T0w5VWZydklTcVFuSG5VejNvb0t6dG5UanI5OXVlbVp1QQ?oc=5",
+  "topic": "Explainer · Market Dynamics",
+  "source_line": "Sources: Kotak Neo · 20 Dec 2026",
+  "mood": "bullish",
+  "sector": "Metals & Mining",
+  "share_to_feed": true,
+  "cover_badge": "PROFIT MATH",
+  "cover_stat": "+75% JUMP",
+  "cover_headline": "Profit *Bada*, Par Share *Kyun*?",
+  "cover_sub": "Samjho quarterly results ka ye bada financial puzzle ek minute mein!",
+  "first_comment": "Tumhare paas metals stocks hain ya nahi? Yes 💚 ya No 🔴 👇",
+  "caption": "Profit bada toh share price kyun nahi bhagta? Jab companies shandar *75% profit jump* report karti hain, toh kayi baar stock mein unexpected reaction dekhne ko milta hai! Jaise Hindalco ke ₹7,013 Crore net profit ke baad bhi market cautious kyun rehta hai? Aaj The Biz Ticker par dekho iska asli financial reason! Hindalco ya Tata Steel — kiska next quarter better hoga? Follow @thebizticker 📊 | Not financial advice.\nSource: Kotak Neo #StockMarketIndia #ShareMarketHindi #Hindalco #StockAnalysis #TheBizTicker",
+  "scenes": [
+    {
+      "bg": "black",
+      "kicker": "MARKET PUZZLE",
+      "headline": "Profit *Bada*, Par Share *Kyun*?",
+      "source": "Kotak Neo",
+      "tone": "excited",
+      "min_duration": 5.0,
+      "voice": "प्रॉफिट जब रिकॉर्ड हाई हो, तब भी शेयर प्राइस क्यों गिरता है?",
+      "caption": [
+        "Profit jab record high",
+        "ho tab bhi share",
+        "price kyun girta hai?"
+      ]
+    },
+    {
+      "bg": "blue",
+      "kicker": "BIG NUMBERS",
+      "headline": "Hindalco Profit *75% Up*!",
+      "source": "Kotak Neo",
+      "tone": "urgent",
+      "min_duration": 6.0,
+      "voice": "Hindalco का नेट प्रॉफिट सर्ज होकर ₹7,013 Crore तक पहुंच गया!",
+      "caption": [
+        "Hindalco ka net profit",
+        "surge hokar ₹7,013 Crore",
+        "tak pahunch gaya!"
+      ],
+      "image_query": "stock market ticker",
+      "visual": {
+        "type": "photo",
+        "stat": "₹7,013 Cr",
+        "note": "Net profit surge in Q1 results",
+        "bullets": [
+          "Net profit surges 75%",
+          "Strong revenue growth reported"
+        ]
+      }
+    },
+    {
+      "bg": "paper",
+      "kicker": "EXPECTATION GAP",
+      "headline": "Expectation vs *Reality* Math",
+      "source": "Kotak Neo",
+      "tone": "curious",
+      "min_duration": 6.0,
+      "voice": "लेकिन अगर मार्केट की एक्पेक्टेशन और ज्यादा हो, तो स्टॉक पर प्रेशर आता है!",
+      "caption": [
+        "Lekin agar market ki",
+        "expectation aur zyada ho,",
+        "toh stock par",
+        "pressure aata hai!"
+      ],
+      "image_query": "financial calculator chart",
+      "visual": {
+        "type": "versus",
+        "left": {
+          "name": "Actual",
+          "label": "Profit Jump",
+          "value": "+75%",
+          "color": "yel"
+        },
+        "right": {
+          "name": "Street",
+          "label": "Expectation",
+          "value": "+80%",
+          "color": "dark"
+        }
+      }
+    },
+    {
+      "bg": "blue",
+      "kicker": "PRICING IN",
+      "headline": "Pehle Hi *Priced In*",
+      "source": "Kotak Neo",
+      "tone": "excited",
+      "min_duration": 6.0,
+      "voice": "बड़े इन्वेस्टर्स पहले ही अच्छे नंबर्स एंटीसिपेट करके स्टॉक खरीद चुके होते हैं!",
+      "caption": [
+        "Bade investors pehle hi",
+        "achhe numbers anticipate karke",
+        "stock kharid chuke hote hain!"
+      ],
+      "image_query": "mumbai stock exchange building",
+      "visual": {
+        "type": "formula",
+        "parts": [
+          "Good News",
+          "Advance Buying",
+          "Flat Price"
+        ],
+        "ops": [
+          "+",
+          "="
+        ],
+        "result": "No Surprise",
+        "result_label": "Market reaction",
+        "note": "The anticipation effect"
+      }
+    },
+    {
+      "bg": "paper",
+      "kicker": "FORWARD GUIDANCE",
+      "headline": "Aage Ka *Outlook* Sabse Main",
+      "source": "Kotak Neo",
+      "tone": "urgent",
+      "min_duration": 6.0,
+      "voice": "मैनेजमेंट की अगले क्वार्टर की गाइडेंस तय करती है कि स्टॉक कहां जाएगा!",
+      "caption": [
+        "Management ki agle quarter",
+        "ki guidance decide karti",
+        "hai ki stock kahan jayega!"
+      ],
+      "image_query": "business analytics office desk",
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": "Past Profit",
+            "value": 70,
+            "prefix": "₹",
+            "suffix": "00 Cr"
+          },
+          {
+            "label": "Future Outlook",
+            "value": 85,
+            "prefix": "⚡ ",
+            "suffix": " Focus"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "black",
+      "kicker": "THE BIZ TICKER",
+      "headline": "Smart Investor *Bano*!",
+      "source": "The Biz Ticker",
+      "tone": "excited",
+      "min_duration": 6.0,
+      "voice": "सिर्फ प्रॉफिट मत देखो, फ्यूचर आउटलुक भी समझो The Biz Ticker के साथ!",
+      "caption": [
+        "Sirf profit mat dekho,",
+        "future outlook bhi samjho",
+        "The Biz Ticker ke saath!"
+      ],
+      "image_query": "smart phone financial app",
+      "visual": {
+        "type": "question",
+        "text": "Hindalco ya Tata Steel — kiska next quarter better hoga?",
+        "recap": [
+          "Check market expectations",
+          "Read management guidance"
+        ],
+        "disclaimer": "Not investment advice. Educational purpose only."
+      }
+    }
+  ]
+}
