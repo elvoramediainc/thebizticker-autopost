@@ -62,14 +62,20 @@ def history_context(is_story: bool = False) -> dict:
     runs_dir = bt_poster.REPO_ROOT / "runs"
     past_explainers = []
     past_virals = []
+    past_stories = []
     if runs_dir.exists():
         for p in sorted(runs_dir.glob("*.json")):
             try:
                 d = json.loads(p.read_text())
-                if d.get("style") == "explainer" and d.get("concept"):
-                    past_explainers.append(d["concept"])
+                if d.get("style") == "explainer" or p.name.startswith("2030-"):
+                    if d.get("concept"):
+                        past_explainers.append(d["concept"])
+                    if d.get("story_title"):
+                        past_explainers.append(d["story_title"])
                 elif d.get("style") == "viral" and d.get("concept"):
                     past_virals.append(d["concept"])
+                elif d.get("style") == "story" and d.get("story_title"):
+                    past_stories.append(d["story_title"])
             except Exception:
                 pass
 
@@ -78,8 +84,9 @@ def history_context(is_story: bool = False) -> dict:
         "used_today": used_today,
         "explainer_today": explainer_today,
         "viral_day": viral_count + 1,
-        "past_explainers": past_explainers[-30:],
+        "past_explainers": list(dict.fromkeys(past_explainers))[-24:],
         "past_virals": past_virals[-30:],
+        "past_stories": past_stories[-20:],
     }
 
 
@@ -342,16 +349,48 @@ Return JSON with:
 """
 
 
+EXPLAINER_TOPICS = [
+    "OFS vs Fresh Issue in IPOs",
+    "Repo Rate & Home Loan EMI impact",
+    "FII vs DII Flows — who really moves Nifty",
+    "Stock Split vs Bonus Shares",
+    "Share Buyback Mechanics & Tax",
+    "Promoter Pledging Red Flag",
+    "EBITDA vs Net Profit Reality Check",
+    "P/E Ratio vs PEG Ratio",
+    "Rupee Fall — why IT & Pharma gain",
+    "Dividend Yield Trap explained",
+    "Market Cap vs Enterprise Value",
+    "Free Cash Flow vs Accounting Profit",
+]
+
+IPO_GYAN_TOPICS = [
+    ("OFS vs Fresh Issue", "Explain why 100% OFS means company gets zero cash vs Fresh Issue funding growth."),
+    ("QIB vs NII vs Retail Subscription", "Explain why QIB (institutional) bidding on Day 3 matters more than Day 1 hype."),
+    ("Cut-Off Price & Lot Size", "Explain why retail investors applying at lower band often miss allotment."),
+    ("Anchor Lock-In Expiry", "Explain the 30-day and 90-day anchor selling pressure after listing."),
+    ("ASBA & UPI Mandate Blocking", "Explain how money stays in your bank earning interest until allotment."),
+    ("RHP Red Flags", "Explain 3 quick checks in RHP: debt, pending litigation, promoter pledge."),
+    ("1-Lot Allotment Rule", "Explain why applying 5 lots from 1 PAN in an oversubscribed IPO rarely beats 1 lot."),
+    ("Mainboard vs SME IPO Risk", "Explain higher lot size, low liquidity, and wild swings in SME IPOs."),
+    ("Listing Gains vs Long-Term Hold", "Explain how to decide using Day-1 valuation vs peer P/E."),
+    ("Price Band & Peer Valuation", "Explain how to check if an IPO is priced higher than listed rivals."),
+    ("Shareholder Quota & Employee Discount", "Explain the legal extra-chance quota if you hold 1 parent share before RHP."),
+    ("GMP Reality Check", "Explain why unofficial grey market premiums are unregulated and often reverse."),
+]
+
+
 def prompt_explainer(ctx: dict, news_items: list[dict]) -> str:
     today = now_ist().strftime("%d %b %Y")
+    chosen_concept = EXPLAINER_TOPICS[now_ist().timetuple().tm_yday % len(EXPLAINER_TOPICS)]
     return f"""Create an 08:30 PM Daily Explainer Reel spec ("style": "explainer") for @thebizticker.
 Today: {today}
+TODAY'S ASSIGNED CONCEPT (USE THIS EXACT CONCEPT — DO NOT switch to 'profit jump vs share price fall'): {chosen_concept}
 Already posted today (DO NOT repeat): {json.dumps(ctx['used_today'])}
-Past concepts last 30 days (DO NOT repeat): {json.dumps(ctx['past_explainers'])}
-Recent India news: {json.dumps(news_items[:20], ensure_ascii=False)}
+Past explainers (STRICTLY BANNED — DO NOT repeat or paraphrase): {json.dumps(ctx['past_explainers'])}
+Recent India news (tie the concept to a relevant hook if one fits): {json.dumps(news_items[:20], ensure_ascii=False)}
 
-Pick ONE searchable money/business concept (e.g. market value vs profit, OFS vs fresh issue, P/E ratio, repo rate & EMI, buyback, stock split, promoter pledging, FII vs DII, EBITDA vs profit) tied to a real story above that passes the puzzle test.
-Use ONLY confirmed numbers from the news items. No buy/sell advice.
+Use ONLY confirmed numbers from the news items or clearly labeled illustrative examples (e.g. '₹100 Cr example'). No buy/sell advice.
 
 {_common_reel_rules()}
 
@@ -360,9 +399,9 @@ Return JSON with:
 - "style": "explainer"
 - "lang": "hi"
 - "voice": "madhur"
-- "concept": concept name
-- "story_title": "Explainer: <short title> ({today})"
-- "story_link": exact link of the chosen news item
+- "concept": "{chosen_concept}"
+- "story_title": "Explainer: <short unique title> ({today})"
+- "story_link": exact link of the chosen news item or "https://thebizticker.local/explainer/{now_ist().strftime('%Y-%m-%d')}"
 - "topic": "Explainer · <Category>"
 - "source_line": "Sources: <sources> · {today}"
 - "mood": "bullish" | "bearish" | "neutral"
@@ -385,14 +424,18 @@ def prompt_video_story(slot: str, ctx: dict, news_items: list[dict]) -> str:
     date_slug = now_ist().strftime("%Y-%m-%d")
     is_breaking = slot == "1000"
     story_link_hint = "exact link of news item" if is_breaking else f"https://thebizticker.local/ipo-gyan/{date_slug}"
-    focus = (
-        "Pick ONE small, punchy breaking India business/market news item from the last few hours."
-        if is_breaking
-        else "Pick ONE crisp, high-value 'IPO Gyan' tip (e.g. GMP trap, OFS vs Fresh Issue, QIB subscription check, lot size / cut-off price, lock-in expiry) that retail investors search for."
-    )
+    if is_breaking:
+        focus = "Pick ONE small, punchy breaking India business/market news item from the last few hours."
+    else:
+        topic_name, topic_angle = IPO_GYAN_TOPICS[now_ist().timetuple().tm_yday % len(IPO_GYAN_TOPICS)]
+        focus = (
+            f"TODAY'S ASSIGNED IPO GYAN TOPIC (USE THIS EXACT TOPIC — DO NOT switch to GMP unless it is today's assigned topic):\n"
+            f"- Topic: {topic_name}\n- Angle: {topic_angle}"
+        )
     return f"""Create a 20-SECOND Instagram Video Story spec ("style": "story") for @thebizticker.
 Today: {today}
 Already posted today (DO NOT repeat): {json.dumps(ctx['used_today'])}
+Past stories (DO NOT repeat): {json.dumps(ctx.get('past_stories', []))}
 Recent India news: {json.dumps(news_items[:15], ensure_ascii=False)}
 
 {focus}
@@ -627,7 +670,7 @@ def main() -> int:
         news = bt_poster.fetch_news("India business stock market breaking news today", limit=20, hide_posted=True)
         spec = call_gemini(prompt_video_story("1000", ctx, news.get("items", [])))
     else:  # 1600
-        news = bt_poster.fetch_news("India IPO GMP allotment listing SEBI news", limit=15, hide_posted=False)
+        news = bt_poster.fetch_news("India IPO allotment listing SEBI DRHP RHP", limit=15, hide_posted=True)
         spec = call_gemini(prompt_video_story("1600", ctx, news.get("items", [])))
 
     if spec.get("skip"):
@@ -661,6 +704,9 @@ def main() -> int:
         r["publish"] = bt_poster.publish_video_story(spec, r["video_url"])
     else:
         r["publish"] = bt_poster.publish_reel(spec, r["video_url"], r.get("cover_url"))
+        fc = (r["publish"] or {}).get("first_comment") or {}
+        if fc.get("error"):
+            print(f"[warn] first_comment failed: {bt_poster.redact(str(fc['error']))}", file=sys.stderr, flush=True)
     print(bt_poster.redact(json.dumps(r, indent=2, ensure_ascii=False)))
     return 0
 
