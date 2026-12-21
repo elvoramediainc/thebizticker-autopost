@@ -1,0 +1,190 @@
+{
+  "skip": false,
+  "style": "viral",
+  "lang": "hi",
+  "voice": "male",
+  "series": "PAISA SMART",
+  "day": 8,
+  "concept": "Digital Arrest Scam Reality",
+  "cover_badge": "PAISA SMART · DAY 8",
+  "cover_stat": "₹0",
+  "cover_headline": "Fake Police Video Call *Trap*!",
+  "cover_sub": "10 second mein kaise pehchane digital arrest?",
+  "topic": "PAISA SMART · DAY 8",
+  "story_title": "Paisa Smart: Day 8 — Digital Arrest Scam Reality",
+  "story_link": "https://thebizticker.local/paisa-smart/day-8",
+  "source_line": "Sources: I4C / MHA 1930",
+  "mood": "neutral",
+  "caption": "Digital arrest ke naam par lakhon loot rahe hain scammers! Agar aapko bhi aisi koi call aaye, toh yeh 5 baatein yaad rakho. 👇 01. Police ya CBI kabhi video call par arrest nahi karti.\n02. Court hearing kabhi WhatsApp ya Skype par nahi hoti.\n03. Koi bhi agency paisa transfer karne ke liye nahi kehti.\n04. Turant cyber helpline 1930 par call karo.\n05. Apna aadhar ya bank details bilkul share mat karo. Aapke hisaab se sabse bada red flag kya hai: Video call ya Paisa demand? Paisa Smart • Day 8/100 | Education only, not financial advice. #PaisaSmart #Day8 #TheBizTicker #FinanceInHindi #DigitalArrest #CyberCrime #ScamAlert #MHA1930",
+  "scenes": [
+    {
+      "bg": "red",
+      "tone": "urgent",
+      "voice": "नकली पुलिस का वीडियो कॉल आए तो 10 सेकंड में कैसे पहचानें?",
+      "caption": [
+        "Fake *video call*",
+        "aaye toh *savdhan*!"
+      ],
+      "image_query": "police scam alert india",
+      "visual": {
+        "type": "title",
+        "badge": "DAY 8",
+        "big": "DIGITAL ARREST SCAM",
+        "size": 150,
+        "color": "yel",
+        "sub": "Fake police video call aane par kya karein?",
+        "card": "red"
+      }
+    },
+    {
+      "bg": "dark",
+      "tone": "urgent",
+      "voice": "पहला नियम! पुलिस कभी भी व्हाट्सएप या स्काइप पर वीडियो कॉल करके डिजिटल अरेस्ट नहीं करती!",
+      "caption": [
+        "Police kabhi *video call*",
+        "par arrest *nahi* karti!"
+      ],
+      "image_query": "fake police video call",
+      "visual": {
+        "type": "check",
+        "sub": "Police never arrests on video call",
+        "cross": true
+      }
+    },
+    {
+      "bg": "purple",
+      "tone": "urgent",
+      "voice": "दूसरा नियम! कोई भी कोर्ट या सीबीआई ऑफिस पैसे ट्रांसफर करने की मांग नहीं करता है!",
+      "caption": [
+        "Paisa transfer ki *demand*",
+        "matlab pure *fraud*!"
+      ],
+      "image_query": "bank fraud alert",
+      "visual": {
+        "type": "hbars",
+        "title": "SCAM TACTICS USED",
+        "rows": [
+          {
+            "label": "Video Call",
+            "value": 90,
+            "text": "90%",
+            "color": "red"
+          },
+          {
+            "label": "Money Demand",
+            "value": 95,
+            "text": "95%",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "blue",
+      "tone": "urgent",
+      "voice": "तीसरा नियम! तुरंत फोन काट दो और घबराओ बिल्कुल मत, ये सिर्फ एक डर पैदा करने का तरीका है!",
+      "caption": [
+        "Turant phone *kaat do*",
+        "aur darein *nahi*!"
+      ],
+      "image_query": "scared person phone",
+      "visual": {
+        "type": "flow",
+        "label": "STEP 1",
+        "label_color": "blu",
+        "from": "📱",
+        "to": "🛑",
+        "sub": "Disconnect the call immediately"
+      }
+    },
+    {
+      "bg": "orange",
+      "tone": "urgent",
+      "voice": "चौथा नियम! तुरंत भारत सरकार के नेशनल साइबर क्राइम हेल्पलाइन नंबर 1930 पर कॉल करके शिकायत दर्ज कराओ!",
+      "caption": [
+        "Cyber helpline *1930*",
+        "par call karo!"
+      ],
+      "image_query": "emergency helpline number",
+      "visual": {
+        "type": "number",
+        "n": "1930",
+        "label": "CYBER CRIME HELPLINE",
+        "sub": "MHA official reporting number"
+      }
+    },
+    {
+      "bg": "green",
+      "tone": "excited",
+      "voice": "पाँचवा नियम! अपनी पर्सनल डिटेल्स, आधार नंबर या बैंक डिटेल्स किसी भी अनजान कॉलर के साथ शेयर मत करो!",
+      "caption": [
+        "Apni personal *details* kisi",
+        "ko *share* mat karo!"
+      ],
+      "image_query": "data privacy security",
+      "visual": {
+        "type": "chips",
+        "label": "SAFETY RULES",
+        "label_color": "grn",
+        "items": [
+          {
+            "text": "No Aadhaar Share",
+            "color": "grn"
+          },
+          {
+            "text": "No Bank OTP",
+            "color": "pur"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "yellow",
+      "tone": "excited",
+      "voice": "द बिज़ टिकर के साथ हमेशा अपडेट रहो और ऐसे स्कैम से खुद को और अपने परिवार को बचाओ!",
+      "caption": [
+        "The Biz Ticker *ke",
+        "saath* hamesha *safe* raho!"
+      ],
+      "image_query": "smart investor community",
+      "visual": {
+        "type": "site",
+        "url": "cybercrime.gov.in",
+        "title": "REPORT FRAUD",
+        "value": "24x7",
+        "note": "Official I4C reporting portal"
+      }
+    },
+    {
+      "bg": "dark",
+      "tone": "excited",
+      "voice": "तुम्हारे हिसाब से स्कैमर्स का सबसे बड़ा हथियार क्या है? वीडियो कॉल का डर या पैसों की डिमांड?",
+      "caption": [
+        "Tumhara split kya hai",
+        "Video call ya Paisa demand?"
+      ],
+      "image_query": "comment discussion community",
+      "visual": {
+        "type": "follow",
+        "button": "Following",
+        "sub": "Tumhara split kya hai: Video call ya Paisa demand?"
+      }
+    },
+    {
+      "bg": "red",
+      "tone": "excited",
+      "voice": "कल हम बात करेंगे टर्म इंश्योरेंस और यूलिप के बारे में! इंश्योरेंस और इन्वेस्टमेंट मिक्स करने से कितना बड़ा लॉस होता है?",
+      "caption": [
+        "Kal dekhenge Term",
+        "vs ULIP *loss*!"
+      ],
+      "image_query": "insurance vs investment",
+      "visual": {
+        "type": "next",
+        "badge": "DAY 9 TOMORROW",
+        "icon": "🔥",
+        "sub": "Insurance aur investment mix karne se kitna bada loss hota hai?"
+      }
+    }
+  ]
+}
