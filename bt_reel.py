@@ -323,6 +323,10 @@ def build_html(spec: dict, out_dir: Path) -> Path:
         if isinstance(v, dict):
             if v.get("logo_url") and not v.get("logo"):
                 v["logo"] = b.url_data_uri(v["logo_url"]) or ""
+            if v.get("logo_query") and not v.get("logo"):
+                v["logo"] = bt_images.fetch_logo_data_uri(v["logo_query"]) or ""
+            if v.get("person_query") and not v.get("image"):
+                v["image"] = bt_images.fetch_person_data_uri(v["person_query"]) or ""
             if v.get("image_query") and not v.get("image"):
                 v["image"] = bt_images.fetch_image_data_uri(v["image_query"]) or ""
             for x in v.values():
@@ -335,6 +339,10 @@ def build_html(spec: dict, out_dir: Path) -> Path:
             sc["caption"] = []
         if isinstance(sc.get("visual"), str):
             sc["visual"] = {"type": "text", "sub": sc["visual"]}
+        if sc.get("logo_query") and not sc.get("image"):
+            sc["image"] = bt_images.fetch_logo_data_uri(sc["logo_query"]) or ""
+        if sc.get("person_query") and not sc.get("image"):
+            sc["image"] = bt_images.fetch_person_data_uri(sc["person_query"]) or ""
         if sc.get("image_query") and not sc.get("image"):
             sc["image"] = bt_images.fetch_image_data_uri(sc["image_query"]) or ""
         embed(sc.get("visual") or {})

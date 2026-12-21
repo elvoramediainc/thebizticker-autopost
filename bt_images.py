@@ -373,6 +373,98 @@ def fetch_media_data_uri(query: str | list | None, prefer_video: bool = True) ->
     return None
 
 
+def _to_logo_data_uri(buf: bytes, max_w: int = 840) -> str | None:
+    """Composite a transparent/dark logo cleanly onto a crisp white card backdrop."""
+    try:
+        with Image.open(io.BytesIO(buf)) as im:
+            im = im.convert("RGBA")
+            w, h = im.size
+            if w < 120 or h < 60:
+                return None
+            if w > max_w:
+                nh = int(round(h * (max_w / w)))
+                im = im.resize((max_w, nh), Image.Resampling.LANCZOS)
+                w, h = im.size
+            pad_x, pad_y = int(w * 0.16), int(h * 0.22)
+            canvas = Image.new("RGB", (w + 2 * pad_x, h + 2 * pad_y), (248, 250, 252))
+            canvas.paste(im, (pad_x, pad_y), im)
+            out = io.BytesIO()
+            canvas.save(out, "JPEG", quality=90, optimize=True)
+            return "data:image/jpeg;base64," + base64.b64encode(out.getvalue()).decode()
+    except Exception:
+        return None
+
+
+def fetch_logo_data_uri(company_name: str | list | None) -> str | None:
+    """Fetch a company logo from Wikimedia Commons / Wikipedia (allows 'logo' filenames)."""
+    name = next((str(x).strip() for x in company_name if str(x).strip()), "") if isinstance(company_name, list) else (company_name.strip() if isinstance(company_name, str) else "")
+    if not name:
+        return None
+    cache_key = f"logo:{name.lower()}"
+    if cache_key in _CACHE:
+        return _CACHE[cache_key]
+    candidates: list[str] = []
+    # Wikimedia Commons bitmap logo search
+    try:
+        params = urllib.parse.urlencode({
+            "action": "query",
+            "generator": "search",
+            "gsrsearch": f"{name} logo filetype:bitmap",
+            "gsrnamespace": 6,
+            "gsrlimit": 6,
+            "prop": "imageinfo",
+            "iiprop": "url|mime|size",
+            "iiurlwidth": 840,
+            "format": "json",
+        })
+        req = urllib.request.Request(f"https://commons.wikimedia.org/w/api.php?{params}", headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            pages = (json.loads(r.read().decode("utf-8", "replace")).get("query") or {}).get("pages") or {}
+        for p in pages.values():
+            info = (p.get("imageinfo") or [{}])[0]
+            if info.get("mime") in ("image/png", "image/jpeg", "image/webp") and (info.get("width") or 0) >= 160:
+                u = info.get("thumburl") or info.get("url")
+                if u:
+                    candidates.append(u)
+    except Exception:
+        pass
+    # Fallback: Wikipedia page summary thumbnail
+    candidates.extend(_search_wikipedia_summary(name))
+    for url in candidates[:8]:
+        if url.lower().endswith(".svg"):
+            continue
+        res = _fetch_bytes(url)
+        if not res:
+            continue
+        uri = _to_logo_data_uri(res[0])
+        if uri:
+            _CACHE[cache_key] = uri
+            return uri
+    return None
+
+
+def fetch_person_data_uri(person_name: str | list | None) -> str | None:
+    """Fetch a founder/CEO/executive headshot from Wikipedia REST summary or Wikimedia Commons."""
+    name = next((str(x).strip() for x in person_name if str(x).strip()), "") if isinstance(person_name, list) else (person_name.strip() if isinstance(person_name, str) else "")
+    if not name:
+        return None
+    cache_key = f"person:{name.lower()}"
+    if cache_key in _CACHE:
+        return _CACHE[cache_key]
+    candidates = _search_wikipedia_summary(name) + _search_wikimedia(f"{name} portrait") + _search_unsplash_photos(f"{name} executive")
+    for url in candidates[:8]:
+        if url.lower().endswith(".svg") or _is_bad_candidate(url):
+            continue
+        res = _fetch_bytes(url)
+        if not res:
+            continue
+        uri = _to_jpeg_data_uri(res[0])
+        if uri:
+            _CACHE[cache_key] = uri
+            return uri
+    return None
+
+
 def fetch_image_data_uri(query: str) -> str | None:
     """Backwards-compatible wrapper that prefers royalty-free Pexels/Pixabay video frames & photos."""
     return fetch_media_data_uri(query, prefer_video=True)

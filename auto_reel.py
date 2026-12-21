@@ -17,7 +17,7 @@ import bt_reel
 
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
-ALL_SLOTS = ["0900", "1000", "1100", "1600", "1700", "1900", "2030"]
+ALL_SLOTS = ["0900", "1000", "1100", "1300", "1600", "1700", "1900", "2030"]
 STORY_SLOTS = {"1000", "1600"}
 
 
@@ -38,6 +38,7 @@ def history_context(is_story: bool = False) -> dict:
     today_ist = now_ist().date()
     used_today = []
     viral_count = 0
+    boardroom_count = 0
     explainer_today = False
     gap_ok = True
     target_kind = "story" if is_story else "reel"
@@ -49,6 +50,8 @@ def history_context(is_story: bool = False) -> dict:
         ts = parse_iso(entry.get("at", ""))
         if title.startswith("Viral:") or title.startswith("Paisa Smart:"):
             viral_count += 1
+        if title.startswith("Boardroom Buzz:"):
+            boardroom_count += 1
         if not ts:
             continue
         if entry.get("kind", target_kind) == target_kind and (now_utc - ts).total_seconds() < 1800:
@@ -63,6 +66,7 @@ def history_context(is_story: bool = False) -> dict:
     past_explainers = []
     past_virals = []
     past_stories = []
+    past_boardroom = []
     if runs_dir.exists():
         for p in sorted(runs_dir.glob("*.json")):
             try:
@@ -76,6 +80,8 @@ def history_context(is_story: bool = False) -> dict:
                     past_virals.append(d["concept"])
                 elif d.get("style") == "story" and d.get("story_title"):
                     past_stories.append(d["story_title"])
+                elif p.name.startswith("1300-") and d.get("story_title"):
+                    past_boardroom.append(d["story_title"])
             except Exception:
                 pass
 
@@ -84,9 +90,11 @@ def history_context(is_story: bool = False) -> dict:
         "used_today": used_today,
         "explainer_today": explainer_today,
         "viral_day": viral_count + 1,
+        "boardroom_ep": boardroom_count + 1,
         "past_explainers": list(dict.fromkeys(past_explainers))[-24:],
         "past_virals": past_virals[-30:],
         "past_stories": past_stories[-20:],
+        "past_boardroom": past_boardroom[-24:],
     }
 
 
@@ -349,6 +357,58 @@ Return JSON with:
 """
 
 
+BOARDROOM_ANGLES = [
+    "new leadership hires, CEO/CXO appointments, OR exits/transitions",
+    "revenue/profit jumps, earnings surprises, OR big funding rounds & valuations",
+    "major product launches, business pivots, M&A/acquisitions, OR strategic partnerships",
+]
+
+
+def prompt_boardroom(ctx: dict, news_items: list[dict]) -> str:
+    today = now_ist().strftime("%d %b %Y")
+    ep_num = ctx.get("boardroom_ep", 1)
+    angle = BOARDROOM_ANGLES[(ep_num - 1) % len(BOARDROOM_ANGLES)]
+    return f"""Create Episode {ep_num} of our twice-weekly "Boardroom Buzz" Reel series (Wed & Sun 13:00 IST) for @thebizticker.
+Today: {today}
+ROTATING FOCUS FOR THIS EPISODE: {angle}
+Scope: BIG & MEDIUM-SIZED Indian or India-relevant companies — cover BOTH new leadership additions/hires AND exits, revenue/profit swings, new funding rounds, major product launches, acquisitions, partnerships, and expansion bets people actually watch.
+Already posted today (DO NOT repeat): {json.dumps(ctx['used_today'])}
+Past Boardroom Buzz episodes (DO NOT repeat): {json.dumps(ctx.get('past_boardroom', []))}
+Recent news: {json.dumps(news_items[:25], ensure_ascii=False)}
+
+Use ONLY confirmed numbers, names, and companies from the news items above. No buy/sell advice.
+
+{_common_reel_rules()}
+
+MANDATORY VISUAL MIX (REQUIRED):
+- Scene 1 (0-2s hook): Surprising number/question hook + MUST include "logo_query": "<Exact Company Name>" so the official company logo shows cleanly!
+- Scene 2 or 3: MUST include "person_query": "<Exact CEO / Founder / Executive Name>" when a real leader is named in the story (otherwise a clean "image_query" for their HQ/product).
+- Remaining scenes: Include "image_query" (2-4 clean visual English stock-video keywords for Coverr/Unsplash B-roll matching the sector/product/office).
+
+Return JSON with:
+- "skip": false
+- "style": "boardroom"
+- "series": "BOARDROOM BUZZ"
+- "ep": {ep_num}
+- "lang": "hi"
+- "voice": "madhur"
+- "story_title": "Boardroom Buzz: Ep {ep_num} — <Company & crisp move> ({today})"
+- "story_link": exact link of chosen news item
+- "topic": "BOARDROOM BUZZ · EP {ep_num}"
+- "cover_badge": "BOARDROOM BUZZ · EP {ep_num}"
+- "source_line": "Source: <publisher>"
+- "mood": "bullish" | "bearish" | "neutral"
+- "sector": sector key
+- "share_to_feed": true
+- "caption": Hinglish caption (Hook + 👇, 2-4 crisp facts with revenue/funding/leadership numbers, 1 easy opinion question, Follow @thebizticker, Source, 4-6 hashtags including #BoardroomBuzz #IndianBusiness #TheBizTicker)
+- "scenes": 5-6 tight scenes (35-48s total). Each scene has: "kicker", "headline" (<=7 words, *stars* for highlight), "tone" ("excited"/"urgent"/"curious"), "min_duration": 3.5, "voice" (high-energy Devanagari Hindi), "caption" (balanced 3-5 word Roman Hinglish phrase chunks), optional "logo_query" / "person_query" / "image_query", and "visual" (JSON object, NEVER string), choosing from:
+  - {{"type":"photo","stat":"<big figure e.g. ₹2,500 Cr or NEW CEO>","note":"<4-6 word Hinglish note>","bullets":["<real fact 1>","<real fact 2>"]}}
+  - {{"type":"counter","to":500,"prefix":"₹","suffix":" Cr","label":"Funding / Revenue / Deal"}}
+  - {{"type":"bars","items":[{{"label":"A","value":100,"prefix":"₹","suffix":" Cr"}},{{"label":"B","value":40,"prefix":"₹","suffix":" Cr"}}]}}
+  - {{"type":"outro","cta":"Follow @thebizticker"}} (final scene)
+"""
+
+
 EXPLAINER_TOPICS = [
     "OFS vs Fresh Issue in IPOs",
     "Repo Rate & Home Loan EMI impact",
@@ -565,10 +625,11 @@ def _qa_and_sanitize(spec: dict, is_story: bool = False) -> dict:
         spec["scenes"] = scenes
 
     for idx, sc in enumerate(scenes):
-        if isinstance(sc.get("image_query"), list):
-            sc["image_query"] = next((str(x).strip() for x in sc["image_query"] if str(x).strip()), "")
-        elif sc.get("image_query") is not None and not isinstance(sc.get("image_query"), str):
-            sc["image_query"] = str(sc["image_query"]).strip()
+        for qf in ("image_query", "logo_query", "person_query"):
+            if isinstance(sc.get(qf), list):
+                sc[qf] = next((str(x).strip() for x in sc[qf] if str(x).strip()), "")
+            elif sc.get(qf) is not None and not isinstance(sc.get(qf), str):
+                sc[qf] = str(sc[qf]).strip()
         for field in ("kicker", "headline", "voice", "source"):
             if sc.get(field):
                 cleaned = _clean_text_glitches(sc[field])
@@ -655,6 +716,13 @@ def main() -> int:
     elif args.slot == "1100":
         news = bt_poster.fetch_news("India stock market business corporate results deal today", limit=25, hide_posted=True)
         spec = call_gemini(prompt_news_reel(ctx, news.get("items", [])))
+    elif args.slot == "1300":
+        news = bt_poster.fetch_news(
+            "India company CEO appointed resigns revenue profit funding round acquisition product launch",
+            limit=25,
+            hide_posted=True,
+        )
+        spec = call_gemini(prompt_boardroom(ctx, news.get("items", [])))
     elif args.slot == "1700":
         spec = call_gemini(prompt_viral(ctx))
     elif args.slot == "1900":
