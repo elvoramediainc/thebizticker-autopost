@@ -1,0 +1,133 @@
+{
+  "skip": false,
+  "lang": "hi",
+  "voice": "male",
+  "story_title": "Stock market outlook today, Dec 21: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues - Livemint",
+  "story_link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNa2NYTUctVkxuNmxwOU9HeXNEQnFDVGJQZzlZQml1QTBKSmRlajhJSEpkQ1hmTVdWb1VIQXRuUk9RR1NIME5ZeGE4VGNELWsxUXlkSnJCUjBSUTlTeklSZXlDSWktdlF2LVBMZk5TVU5xWDAxQmdOYUYxbXZEMER1bVdNOFhWbnRZU1E1VnVkTzBDbWhzSkRNbVRJbzd3czV3QTdlZ3VmOW1uUXVJdjNyd0dwbTB6MGd3ZHdLZ05rWG00bS01WUM2bTR5V1hQMW9PWk9PWENxN1Z6R29NVndlQXcyOHk1VmsxSlg4cDRHYTV0b0JyMTZraDN3QWg0NW92eEhQdNIBigJBVV95cUxPRGhGMUl2Mi1mZnkxdXQ5X2RXVnpIa0N1dTZKbGktSGJrZ0NGRk5RTU00Q0lzSGFyS0tDX3ZVVkgzU3g2Z0ZBeDVwNU1oYkpKWXM3NVFCWXdJa19NZnItN1NINkxvZkZXbHpDb3gzOWYwS2YtS1M5cFNBVkNUOHu0bkJxdUtWZTE0RGs2Nk5zZk1YNFNFOWZqREhyMnNIU2NuU0hkeWVjVG9xaEJ6LUY0YXBTM2lxdHl3T1NTeVY5czItejRRVndPLWhXa3psalJpbVhCYnh6TjFuVnBLdHNKZlR2Q3NRQ3IzQzVhOXFZTERid1l1UFlkTHpCSDFRXzBiNTk1TEZ1Z2g0UQ?oc=5",
+  "topic": "Market Open · 21 Dec 2026",
+  "source_line": "Source: Livemint",
+  "mood": "bullish",
+  "sector": "economy",
+  "share_to_feed": true,
+  "cover_badge": "MARKET OPEN",
+  "cover_stat": "25,932",
+  "cover_headline": "D-Street *Green* Shuruwat Karega?",
+  "cover_sub": "GIFT Nifty aur global cues kya kehte hain?",
+  "first_comment": "Aaj Nifty green band hoga ya red? Green 💚 ya Red 🔴 comment karo 👇",
+  "caption": "Kya aaj D-Street me positive shuruwat hogi? 🚀 GIFT Nifty ke signals aur global cues bata rahe hain market ka mood! FII flows aur US inflation data par sabki nazar hai. Aaj Nifty green band hoga ya red? Green 💚 ya Red 🔴 niche batao 👇 Follow @thebizticker 📊 | Not financial advice.\nSource: Livemint #StockMarketIndia #Nifty50 #ShareMarketHindi #TheBizTicker #Sensex #StockMarketNews",
+  "scenes": [
+    {
+      "kicker": "Market Open",
+      "headline": "D-Street *Positive* Shuruwat?",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "GIFT Nifty ke signals se kya aaj market me green shuruwat hogi?",
+      "caption": [
+        "GIFT Nifty ke signals",
+        "se kya aaj",
+        "market green shuruwat?"
+      ],
+      "image_query": "stock market ticker",
+      "visual": {
+        "type": "photo",
+        "stat": "25,932",
+        "note": "Nifty previous close cue",
+        "bullets": [
+          "GIFT Nifty signals gains",
+          "Positive global cues"
+        ]
+      }
+    },
+    {
+      "kicker": "Key Factors",
+      "headline": "Ye *5 Factors* Market Chalayenge!",
+      "tone": "urgent",
+      "min_duration": 4.0,
+      "voice": "FII inflows, US inflation data aur global cues par poori nazar rakho!",
+      "caption": [
+        "FII inflows, US inflation",
+        "data aur global",
+        "cues par nazar!"
+      ],
+      "image_query": "mumbai skyline office",
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "icon": "📈",
+            "text": "GIFT Nifty Cues"
+          },
+          {
+            "icon": "💰",
+            "text": "FII Inflow Trends"
+          },
+          {
+            "icon": "🌍",
+            "text": "Global Markets"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "Stocks in Focus",
+      "headline": "*Patanjali Foods* Aur NSE Raho Focus Me!",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "Patanjali Foods aur Kotak Mahindra jaise stocks aaj sabse zyada action me rahenge!",
+      "caption": [
+        "Patanjali Foods aur Kotak",
+        "Mahindra stocks aaj",
+        "action me rahenge!"
+      ],
+      "image_query": "young professional laptop",
+      "visual": {
+        "type": "photo",
+        "stat": "Focus",
+        "note": "Top active stocks today",
+        "bullets": [
+          "Patanjali Foods active",
+          "Kotak Mahindra in focus"
+        ]
+      }
+    },
+    {
+      "kicker": "Market Schedule",
+      "headline": "Christmas Par *Market Closed* Rahega!",
+      "tone": "serious",
+      "min_duration": 4.0,
+      "voice": "Yaad rakho, is hafte Friday ko Christmas ki wajah se market band rahega!",
+      "caption": [
+        "Yaad rakho, is hafte",
+        "Friday ko Christmas par",
+        "market band rahega!"
+      ],
+      "image_query": "indian rupee cash",
+      "visual": {
+        "type": "photo",
+        "stat": "25 Dec",
+        "note": "Upcoming market holiday",
+        "bullets": [
+          "No trading on Friday",
+          "Plan positions early"
+        ]
+      }
+    },
+    {
+      "kicker": "The Biz Ticker",
+      "headline": "Aaj Market *Green* Hoga Ya Red?",
+      "tone": "excited",
+      "min_duration": 4.5,
+      "voice": "Kya lagta hai The Biz Ticker, aaj Nifty green me close hoga ya red me?",
+      "caption": [
+        "Kya lagta hai The",
+        "Biz Ticker aaj Nifty",
+        "green ya red?"
+      ],
+      "image_query": "stock market green red",
+      "visual": {
+        "type": "outro",
+        "cta": "Save, Share & Follow The Biz Ticker"
+      }
+    }
+  ]
+}
