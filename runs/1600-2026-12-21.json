@@ -1,0 +1,72 @@
+{
+  "skip": false,
+  "style": "story",
+  "lang": "hi",
+  "voice": "female",
+  "story_title": "IPO Gyan Story: Grey Market Premium Trap (21 Dec 2026)",
+  "story_link": "https://thebizticker.local/ipo-gyan/2026-12-21",
+  "topic": "IPO GYAN · 21 Dec 2026",
+  "source_line": "Source: SEBI / NSE / BSE",
+  "mood": "neutral",
+  "sector": "ipo",
+  "scenes": [
+    {
+      "kicker": "IPO GYAN",
+      "headline": "GMP Trap Se Bacho!",
+      "tone": "urgent",
+      "min_duration": 4.5,
+      "voice": "क्या आप भी आईपीओ में जीएमपी देखकर पैसे लगाते हैं?",
+      "caption": [
+        "Kya aap bhi IPO",
+        "me *GMP* dekh kar",
+        "paise lagate hain?"
+      ],
+      "image_query": "stock market trading app",
+      "visual": {
+        "type": "photo",
+        "stat": "GMP TRAP",
+        "note": "Beware of unofficial rates!"
+      }
+    },
+    {
+      "kicker": "FULL UPDATE",
+      "headline": "Real Risk Of Grey Market",
+      "tone": "curious",
+      "min_duration": 8.0,
+      "voice": "सेबी की नई एडवाइजरी के बाद, अनौपचारिक ग्रे मार्केट प्रीमियम पर भारी रोक लग चुकी है! लिस्टिंगेन्स के लिए सिर्फ जीएमपी पर डिपेंड रहना अब बड़ा रिस्क बन सकता है।",
+      "caption": [
+        "SEBI ki nayi advisory",
+        "ke baad unofficial *Grey",
+        "Market* premiums par rok!",
+        "Listing gains ke liye",
+        "sirf GMP risk hai."
+      ],
+      "image_query": "SEBI office building India",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "SEBI curbing unofficial GMP tracking",
+          "Always check fundamentals, not just hype"
+        ]
+      }
+    },
+    {
+      "kicker": "FOLLOW",
+      "headline": "SAVE & *SHARE* KARO",
+      "tone": "friendly",
+      "min_duration": 4.0,
+      "voice": "ऐसे ही तेज़ मार्केट और आईपीओ अपडेट्स रोज़ पाने के लिए अभी The Biz Ticker को फॉलो करो और शेयर करो!",
+      "caption": [
+        "Aise hi tez market",
+        "aur IPO updates roz",
+        "paane ke liye *The",
+        "Biz Ticker* ko Follow",
+        "karo aur share karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker"
+      }
+    }
+  ]
+}
