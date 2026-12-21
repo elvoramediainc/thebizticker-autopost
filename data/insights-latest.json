@@ -1,25 +1,25 @@
 {
- "generated": "2026-12-18 01:25 IST",
+ "generated": "2026-12-21 11:00 IST",
  "days": 7,
  "followers": 8,
- "followers_gained": null,
+ "followers_gained": 0,
  "account": {
-  "reach": 1353,
-  "views": 2813,
-  "profile_views": 85,
-  "accounts_engaged": 17,
-  "total_interactions": 206,
+  "reach": 2291,
+  "views": 4053,
+  "profile_views": 62,
+  "accounts_engaged": 26,
+  "total_interactions": 251,
   "website_clicks": 0,
-  "reach_follower": 8,
-  "reach_non_follower": 1347
+  "reach_non_follower": 2288,
+  "reach_follower": 8
  },
  "totals": {
-  "saves": 4,
+  "saves": 6,
   "shares": 2,
   "comments": 0,
-  "likes": 161
+  "likes": 189
  },
- "posts": 29,
+ "posts": 33,
  "best": [
   {
    "when": "Mon 14 Dec 15:57",
@@ -27,8 +27,8 @@
    "type": "Reel",
    "hook": "Business news, minus the confusion 📊",
    "permalink": "https://www.instagram.com/reel/Dg7PKH6vc3C/",
-   "reach": 489,
-   "views": 608,
+   "reach": 490,
+   "views": 611,
    "likes": 8,
    "comments": 0,
    "saves": 0,
@@ -36,6 +36,22 @@
    "follows": null,
    "profile_visits": null,
    "avg_watch_s": 3.1
+  },
+  {
+   "when": "Wed 16 Dec 21:36",
+   "slot": "21:36 manual",
+   "type": "Reel",
+   "hook": "⚠️ Profit bada, par share price kyun gira? Isko save aur share karo!",
+   "permalink": "https://www.instagram.com/reel/DhA_jtjPrxV/",
+   "reach": 167,
+   "views": 195,
+   "likes": 8,
+   "comments": 0,
+   "saves": 1,
+   "shares": 0,
+   "follows": null,
+   "profile_visits": null,
+   "avg_watch_s": 4.4
   },
   {
    "when": "Mon 14 Dec 15:15",
@@ -52,50 +68,18 @@
    "follows": null,
    "profile_visits": null,
    "avg_watch_s": 5.1
-  },
-  {
-   "when": "Wed 16 Dec 21:36",
-   "slot": "21:36 manual",
-   "type": "Reel",
-   "hook": "⚠️ Profit bada, par share price kyun gira? Isko save aur share karo!",
-   "permalink": "https://www.instagram.com/reel/DhA_jtjPrxV/",
-   "reach": 143,
-   "views": 164,
-   "likes": 6,
-   "comments": 0,
-   "saves": 1,
-   "shares": 0,
-   "follows": null,
-   "profile_visits": null,
-   "avg_watch_s": 4.7
   }
  ],
  "worst": [
   {
-   "when": "Sun 13 Dec 14:01",
-   "slot": "14:00 Feed",
+   "when": "Mon 14 Dec 15:01",
+   "slot": "15:01 manual",
    "type": "Post",
-   "hook": "PepsiCo aims to double its India business in five years and plans investments of",
-   "permalink": "https://www.instagram.com/p/Dg4dK8WDPsF/",
-   "reach": 6,
-   "views": 17,
+   "hook": "About 268 IndiGo flights were cancelled in one morning. Here's why ✈️",
+   "permalink": "https://www.instagram.com/p/Dg7Iw8GnFJ7/",
+   "reach": 9,
+   "views": 23,
    "likes": 5,
-   "comments": 0,
-   "saves": 0,
-   "shares": 0,
-   "follows": 0,
-   "profile_visits": 1,
-   "avg_watch_s": null
-  },
-  {
-   "when": "Sat 12 Dec 23:57",
-   "slot": "23:57 manual",
-   "type": "Post",
-   "hook": "Citigroup has injected a record $2.4 billion into its India operations as it dou",
-   "permalink": "https://www.instagram.com/p/Dg28lHdD3Ul/",
-   "reach": 6,
-   "views": 14,
-   "likes": 3,
    "comments": 0,
    "saves": 0,
    "shares": 0,
@@ -118,18 +102,44 @@
    "follows": 0,
    "profile_visits": 0,
    "avg_watch_s": null
+  },
+  {
+   "when": "Sun 20 Dec 12:06",
+   "slot": "12:00 Feed",
+   "type": "Post",
+   "hook": "This Indian toy brand just raised ₹600 crore. Most of its sales come from abroad",
+   "permalink": "https://www.instagram.com/p/DhKRfE3jg-k/",
+   "reach": 3,
+   "views": 13,
+   "likes": 4,
+   "comments": 0,
+   "saves": 0,
+   "shares": 0,
+   "follows": 0,
+   "profile_visits": 1,
+   "avg_watch_s": null
   }
  ],
  "by_slot": [
   {
    "slot": "15:57 manual",
    "posts": 1,
-   "reach": 489,
-   "views": 608,
+   "reach": 490,
+   "views": 611,
    "saves": 0,
    "shares": 2,
    "comments": 0,
-   "avg_reach": 489.0
+   "avg_reach": 490.0
+  },
+  {
+   "slot": "21:36 manual",
+   "posts": 1,
+   "reach": 167,
+   "views": 195,
+   "saves": 1,
+   "shares": 0,
+   "comments": 0,
+   "avg_reach": 167.0
   },
   {
    "slot": "15:15 manual",
@@ -142,94 +152,114 @@
    "avg_reach": 153.0
   },
   {
-   "slot": "21:36 manual",
+   "slot": "20:42 manual",
    "posts": 1,
-   "reach": 143,
-   "views": 164,
+   "reach": 106,
+   "views": 127,
    "saves": 1,
    "shares": 0,
    "comments": 0,
-   "avg_reach": 143.0
+   "avg_reach": 106.0
   },
   {
-   "slot": "20:10 manual",
+   "slot": "20:52 manual",
    "posts": 1,
-   "reach": 100,
-   "views": 130,
+   "reach": 105,
+   "views": 121,
    "saves": 0,
    "shares": 0,
    "comments": 0,
-   "avg_reach": 100.0
-  },
-  {
-   "slot": "11:00 Viral Reel",
-   "posts": 2,
-   "reach": 158,
-   "views": 205,
-   "saves": 0,
-   "shares": 0,
-   "comments": 0,
-   "avg_reach": 79.0
-  },
-  {
-   "slot": "17:00 Explainer Reel",
-   "posts": 4,
-   "reach": 315,
-   "views": 394,
-   "saves": 2,
-   "shares": 0,
-   "comments": 0,
-   "avg_reach": 78.8
-  },
-  {
-   "slot": "12:00 Feed",
-   "posts": 2,
-   "reach": 155,
-   "views": 213,
-   "saves": 0,
-   "shares": 0,
-   "comments": 0,
-   "avg_reach": 77.5
-  },
-  {
-   "slot": "19:00 News Reel",
-   "posts": 3,
-   "reach": 146,
-   "views": 201,
-   "saves": 0,
-   "shares": 0,
-   "comments": 0,
-   "avg_reach": 48.7
-  },
-  {
-   "slot": "09:00 Feed",
-   "posts": 5,
-   "reach": 192,
-   "views": 289,
-   "saves": 1,
-   "shares": 0,
-   "comments": 0,
-   "avg_reach": 38.4
+   "avg_reach": 105.0
   },
   {
    "slot": "21:00 manual",
    "posts": 1,
-   "reach": 35,
-   "views": 44,
+   "reach": 102,
+   "views": 83,
+   "saves": 0,
+   "shares": 0,
+   "comments": 0,
+   "avg_reach": 102.0
+  },
+  {
+   "slot": "20:10 manual",
+   "posts": 1,
+   "reach": 101,
+   "views": 132,
+   "saves": 0,
+   "shares": 0,
+   "comments": 0,
+   "avg_reach": 101.0
+  },
+  {
+   "slot": "17:00 Explainer Reel",
+   "posts": 8,
+   "reach": 784,
+   "views": 929,
+   "saves": 2,
+   "shares": 0,
+   "comments": 0,
+   "avg_reach": 98.0
+  },
+  {
+   "slot": "21:01 manual",
+   "posts": 1,
+   "reach": 97,
+   "views": 113,
+   "saves": 0,
+   "shares": 0,
+   "comments": 0,
+   "avg_reach": 97.0
+  },
+  {
+   "slot": "11:00 Viral Reel",
+   "posts": 2,
+   "reach": 190,
+   "views": 240,
+   "saves": 0,
+   "shares": 0,
+   "comments": 0,
+   "avg_reach": 95.0
+  },
+  {
+   "slot": "09:00 Feed",
+   "posts": 7,
+   "reach": 512,
+   "views": 660,
+   "saves": 2,
+   "shares": 0,
+   "comments": 0,
+   "avg_reach": 73.1
+  },
+  {
+   "slot": "12:00 Feed",
+   "posts": 3,
+   "reach": 158,
+   "views": 228,
+   "saves": 0,
+   "shares": 0,
+   "comments": 0,
+   "avg_reach": 52.7
+  },
+  {
+   "slot": "19:00 News Reel",
+   "posts": 2,
+   "reach": 100,
+   "views": 132,
+   "saves": 0,
+   "shares": 0,
+   "comments": 0,
+   "avg_reach": 50.0
+  },
+  {
+   "slot": "14:00 Feed",
+   "posts": 2,
+   "reach": 70,
+   "views": 122,
    "saves": 0,
    "shares": 0,
    "comments": 0,
    "avg_reach": 35.0
-  },
-  {
-   "slot": "14:00 Feed",
-   "posts": 4,
-   "reach": 77,
-   "views": 159,
-   "saves": 0,
-   "shares": 0,
-   "comments": 0,
-   "avg_reach": 19.2
   },
   {
    "slot": "15:01 manual",
@@ -240,64 +270,34 @@
    "shares": 0,
    "comments": 0,
    "avg_reach": 9.0
-  },
-  {
-   "slot": "22:16 manual",
-   "posts": 1,
-   "reach": 7,
-   "views": 24,
-   "saves": 0,
-   "shares": 0,
-   "comments": 0,
-   "avg_reach": 7.0
-  },
-  {
-   "slot": "01:34 manual",
-   "posts": 1,
-   "reach": 7,
-   "views": 37,
-   "saves": 0,
-   "shares": 0,
-   "comments": 0,
-   "avg_reach": 7.0
-  },
-  {
-   "slot": "23:57 manual",
-   "posts": 1,
-   "reach": 6,
-   "views": 14,
-   "saves": 0,
-   "shares": 0,
-   "comments": 0,
-   "avg_reach": 6.0
   }
  ],
  "by_type": [
   {
    "type": "Reel",
-   "posts": 16,
-   "reach": 1756,
-   "views": 2169,
-   "saves": 4,
+   "posts": 27,
+   "reach": 2995,
+   "views": 3614,
+   "saves": 6,
    "shares": 2,
    "comments": 0,
-   "avg_reach": 109.8
+   "avg_reach": 110.9
   },
   {
    "type": "Post",
-   "posts": 13,
-   "reach": 236,
-   "views": 514,
+   "posts": 6,
+   "reach": 149,
+   "views": 280,
    "saves": 0,
    "shares": 0,
    "comments": 0,
-   "avg_reach": 18.2
+   "avg_reach": 24.8
   }
  ],
  "takeaways": [
-  "Best post: \"Business news, minus the confusion 📊\" (Reel, 15:57 manual), reach 489. Make more like it.",
-  "Reels reached most on average (109.8 vs 18.2 for Posts).",
-  "Best time slot: 15:57 manual (avg reach 489.0); weakest: 23:57 manual (avg reach 6.0).",
-  "Reels: average watch time 5.6s."
+  "Best post: \"Business news, minus the confusion 📊\" (Reel, 15:57 manual), reach 490. Make more like it.",
+  "Reels reached most on average (110.9 vs 24.8 for Posts).",
+  "Best time slot: 15:57 manual (avg reach 490.0); weakest: 15:01 manual (avg reach 9.0).",
+  "Reels: average watch time 4.9s."
  ]
 }
