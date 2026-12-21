@@ -1,0 +1,193 @@
+{
+  "skip": false,
+  "style": "explainer",
+  "lang": "hi",
+  "voice": "male",
+  "concept": "Profit vs Share Price",
+  "story_title": "Explainer: Swiggy Share Price Crash (21 Dec 2026)",
+  "story_link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPc01IbjVUU2ZnazY4NkMtRG5tbHZ2OHFiX3QxVGVIVmVNUjJZRVN6U2NKZEJnWkVYcjRjNnZGaEUtNkY0bHBaNmUtYkRXaEtnbTVnYjJ6S1VHOTB6cEppbExhVGhEUFVVNlJlZkZmNW5iZzY0Y0ktbnVIc3k1dzlVS2FrbUJobnh5T1BkR2RBell0eWxNX0Y0TmxDZnl6eXE1Q3NPQnEtQTg?oc=5",
+  "topic": "Explainer · Market Dynamics",
+  "source_line": "Sources: Kotak Neo · 21 Dec 2026",
+  "mood": "neutral",
+  "sector": "Consumer Tech",
+  "share_to_feed": true,
+  "caption": "Swiggy ke shares 14% kyun gire? Jab company ka profit badhta hai, toh share price kyun girta hai? Market mein aksar achhe results ke baad bhi profit booking hoti hai. Kya aapne kabhi aise girte hue stocks mein invest kiya hai? Apne us dost ko bhejo jo hamesha girte stocks dhundhta hai! Follow @thebizticker 📊 | Not financial advice. Source: Kotak Neo #StockMarketIndia #Swiggy #Investing #ShareMarketHindi #TheBizTicker #MarketLogic",
+  "cover_badge": "MARKET LOGIC",
+  "cover_stat": "14%",
+  "cover_headline": "Swiggy *KYUN GIRA*?",
+  "cover_sub": "Profit badha par share price kyun tuta?",
+  "first_comment": "Kya aapne kabhi girte hue stocks mein invest kiya hai? Haan ya Na? 👇",
+  "scenes": [
+    {
+      "bg": "black",
+      "kicker": "Market Reality",
+      "headline": "Swiggy *14% Gira*?",
+      "source": "Kotak Neo",
+      "tone": "urgent",
+      "min_duration": 5.0,
+      "voice": "स्विगी के शेयर्स चौदह प्रतिशत गिर गए! The Biz Ticker पर जानिए इसका असली कारण।",
+      "caption": [
+        "Swiggy ke shares 14%",
+        "gir gaye! The Biz",
+        "Ticker par janiye",
+        "iska asli karan."
+      ],
+      "image_query": "stock market ticker",
+      "visual": {
+        "type": "photo",
+        "stat": "14%",
+        "note": "Swiggy share price reaction",
+        "bullets": [
+          "Q2 results impact",
+          "Market sentiment shift"
+        ]
+      }
+    },
+    {
+      "bg": "blue",
+      "kicker": "The Puzzle",
+      "headline": "Profit *Bada*, Price *Gira*?",
+      "source": "Kotak Neo",
+      "tone": "curious",
+      "min_duration": 6.0,
+      "voice": "अक्सर अच्छे परिणाम के बाद भी शेयर भाव क्यों गिरता है? यह कैसे होता है?",
+      "caption": [
+        "Aksar achhe results ke",
+        "baad bhi share price",
+        "girta hai. Yeh",
+        "kaise hota hai?"
+      ],
+      "image_query": "business graph falling",
+      "visual": {
+        "type": "strike",
+        "not": "Results kharab the",
+        "but": "Profit booking hui",
+        "highlight": 1,
+        "reveal_at": 2.2
+      }
+    },
+    {
+      "bg": "paper",
+      "kicker": "Market Logic",
+      "headline": "Profit *Booking* Kya Hai?",
+      "source": "Kotak Neo",
+      "tone": "excited",
+      "min_duration": 6.0,
+      "voice": "जब बड़े निवेशक अपना मुनाफा निकालते हैं, तब आपूर्ति बढ़ती है, और दाम गिर जाते हैं!",
+      "caption": [
+        "Jab bade investors apna",
+        "profit nikalte hain toh",
+        "supply badh jati hai",
+        "price girta hai!"
+      ],
+      "image_query": "investor looking at laptop",
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": "Supply",
+            "value": 80,
+            "prefix": "",
+            "suffix": "%"
+          },
+          {
+            "label": "Demand",
+            "value": 20,
+            "prefix": "",
+            "suffix": "%"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "blue",
+      "kicker": "The Math",
+      "headline": "Expectations *vs* Reality",
+      "source": "Kotak Neo",
+      "tone": "excited",
+      "min_duration": 6.0,
+      "voice": "बाज़ार हमेशा भविष्य देखता है। यदि उम्मीद से कम विकास हो, तो स्टॉक टूटेगा!",
+      "caption": [
+        "Market hamesha future dekhta",
+        "hai. Agar umeed se",
+        "kam growth hai",
+        "toh stock girega!"
+      ],
+      "image_query": "stock market analysis",
+      "visual": {
+        "type": "versus",
+        "left": {
+          "name": "Expectation",
+          "label": "Market Goal",
+          "value": "High",
+          "color": "yel"
+        },
+        "right": {
+          "name": "Reality",
+          "label": "Actual Result",
+          "value": "Lower",
+          "color": "dark"
+        }
+      }
+    },
+    {
+      "bg": "paper",
+      "kicker": "Key Lesson",
+      "headline": "Smart *Investing* Tips",
+      "source": "Kotak Neo",
+      "tone": "excited",
+      "min_duration": 6.0,
+      "voice": "सिर्फायदा मत देखो, मूल्यांकन और आगामी बढ़त पर भी ध्यान दो, The Biz Ticker!",
+      "caption": [
+        "Sirf profit mat dekho",
+        "valuation aur future growth",
+        "par bhi dhyan do",
+        "The Biz Ticker!"
+      ],
+      "image_query": "young professional laptop",
+      "visual": {
+        "type": "formula",
+        "parts": [
+          "Profit",
+          "Growth",
+          "Valuation"
+        ],
+        "ops": [
+          "+",
+          "=",
+          "Value"
+        ],
+        "result": "Stock Price",
+        "result_label": "Market Price",
+        "note": "Long term view is key"
+      }
+    },
+    {
+      "bg": "black",
+      "kicker": "Engagement",
+      "headline": "Aapka *View*?",
+      "source": "Kotak Neo",
+      "tone": "excited",
+      "min_duration": 7.0,
+      "voice": "क्या आपने कभी गिरते शेयरों में निवेश किया है? अपने उस मित्र को भेजो जो गिरते शेयर ढूंढता है! Follow The Biz Ticker!",
+      "caption": [
+        "Kya aapne kabhi girte",
+        "hue stocks mein invest",
+        "kiya hai? Apne us",
+        "dost ko bhejo jo",
+        "girte stocks dhundhta hai!",
+        "Follow The Biz Ticker!"
+      ],
+      "image_query": "social media share",
+      "visual": {
+        "type": "question",
+        "text": "Girte hue stock mein buy karna sahi hai ya galat?",
+        "recap": [
+          "Profit booking normal hai",
+          "Future growth check karein"
+        ],
+        "disclaimer": "Not investment advice."
+      }
+    }
+  ]
+}
