@@ -1,0 +1,72 @@
+{
+  "skip": false,
+  "style": "story",
+  "lang": "hi",
+  "voice": "female",
+  "story_title": "IPO Gyan Story: Listing Gains vs Long-Term Hold (22 Dec 2026)",
+  "story_link": "https://thebizticker.local/ipo-gyan/2026-12-22",
+  "topic": "IPO GYAN · 22 Dec 2026",
+  "source_line": "Source: SEBI / NSE / BSE",
+  "mood": "neutral",
+  "sector": "ipo",
+  "scenes": [
+    {
+      "kicker": "IPO GYAN",
+      "headline": "Listing Gain Ya Long Term?",
+      "tone": "urgent",
+      "min_duration": 4.5,
+      "voice": "आईपीओ मिलने के बाद कन्फ्यूजन है कि बेचें या रखें?",
+      "caption": [
+        "IPO milne ke baad",
+        "confusion hai ki",
+        "*beche* ya rakhein?"
+      ],
+      "image_query": "stock market profit target",
+      "visual": {
+        "type": "photo",
+        "stat": "Hold or Sell?",
+        "note": "Decision Guide"
+      }
+    },
+    {
+      "kicker": "FULL UPDATE",
+      "headline": "Day-1 Valuation vs Peer PE",
+      "tone": "curious",
+      "min_duration": 9.0,
+      "voice": "अगर Day-1 वैल्यूएशन ओवरएक्सटेंडेड लगे तो लिस्टिंगेन ले लो! अगर पीयर्स के मुकाबले पी/ई सस्ता और ग्रोथ स्ट्रॉन्ग हो, तो लॉन्ग-टर्म के लिए होल्ड करो।",
+      "caption": [
+        "Agar Day-1 valuation overextended",
+        "lage toh *listing gain*",
+        "le lo! Agar peers",
+        "ke mukable P/E sasta",
+        "toh long-term ke",
+        "liye *hold* karo."
+      ],
+      "image_query": "financial data analysis charts",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "Check Day-1 Valuation & Overextension",
+          "Compare P/E Ratios with Industry Peers"
+        ]
+      }
+    },
+    {
+      "kicker": "FOLLOW",
+      "headline": "SAVE & *SHARE* KARO",
+      "tone": "friendly",
+      "min_duration": 4.0,
+      "voice": "ऐसे ही तेज मार्केट और आईपीओ अपडेट्स रोज पाने के लिए अभी The Biz Ticker को फॉलो करो और शेयर करो!",
+      "caption": [
+        "Aise hi tez market",
+        "updates roz paane ke",
+        "liye *Follow* karo",
+        "aur share karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker"
+      }
+    }
+  ]
+}
