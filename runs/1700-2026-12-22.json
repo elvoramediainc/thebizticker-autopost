@@ -1,0 +1,204 @@
+{
+  "skip": false,
+  "style": "viral",
+  "lang": "hi",
+  "voice": "male",
+  "series": "PAISA SMART",
+  "day": 9,
+  "concept": "Term Insurance vs ULIP",
+  "cover_badge": "PAISA SMART · DAY 9",
+  "cover_stat": "₹50,000",
+  "cover_headline": "Insurance aur investment *mix* mat karo!",
+  "cover_sub": "Term insurance vs ULIP ka sach",
+  "topic": "PAISA SMART · DAY 9",
+  "story_title": "Paisa Smart: Day 9 — Term Insurance vs ULIP",
+  "story_link": "https://thebizticker.local/paisa-smart/day-9",
+  "source_line": "Sources: IRDAI",
+  "mood": "neutral",
+  "caption": "Insurance aur investment ko mix karne se kitna bada loss hota hai? IRDAI ke rules ke mutabiq samajhte hain! 👇 01. Term plan mein sirf protection milti hai, premium bahut kam hota hai.\n02. ULIP mein insurance aur investment mix hota hai, charges high hote hain.\n03. Agent ke commission ke chakkar mein returns kam ho jaate hain.\n04. Hamesha 'Pure Term Plan' lo aur bache hue paise mutual fund mein invest karo.\n05. The Biz Ticker ke sath apne paise ko smart tarike se grow karo. Aapka current plan kaun sa hai: Term insurance ya ULIP? Paisa Smart • Day 9/100 | Education only, not financial advice. #PaisaSmart #Day9 #TheBizTicker #FinanceInHindi #TermInsurance #ULIP #IRDAI #PersonalFinance",
+  "scenes": [
+    {
+      "bg": "red",
+      "tone": "urgent",
+      "voice": "इन्श्योरेंस और इन्वेस्टमेंट मिक्स करने से कितना बड़ा लॉस होता है?",
+      "caption": [
+        "Insurance aur investment",
+        "mix mat karo!"
+      ],
+      "image_query": "angry investor money loss",
+      "visual": {
+        "type": "title",
+        "badge": "DAY 9",
+        "big": "BIG LOSS",
+        "size": 170,
+        "color": "yel",
+        "sub": "IRDAI ke rules se samjho sach",
+        "card": "yel"
+      }
+    },
+    {
+      "bg": "dark",
+      "tone": "excited",
+      "voice": "आईआरडीएआई के मुताबिक टर्म इन्श्योरेंसिर्फ सुरक्षा के लिए होता है!",
+      "caption": [
+        "Term plan sirf",
+        "protection ke liye!"
+      ],
+      "image_query": "insurance shield protection",
+      "visual": {
+        "type": "number",
+        "n": "1",
+        "label": "TERM INSURANCE",
+        "sub": "Pure risk cover protection"
+      }
+    },
+    {
+      "bg": "purple",
+      "tone": "urgent",
+      "voice": "वहीं यूएलआईपी में इन्श्योरेंस और इन्वेस्टमेंट को मिला दिया जाता है!",
+      "caption": [
+        "ULIP mein investment",
+        "aur insurance mix"
+      ],
+      "image_query": "mixed puzzle coins",
+      "visual": {
+        "type": "chips",
+        "label": "ULIP SETUP",
+        "label_color": "pur",
+        "items": [
+          {
+            "text": "High Charges",
+            "color": "red"
+          },
+          {
+            "text": "Low Returns",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "blue",
+      "tone": "excited",
+      "voice": "दोनों का रिटर्न कंपेयर करके देखते हैं, कौन सा बेहतर है!",
+      "caption": [
+        "Term vs ULIP returns comparison"
+      ],
+      "image_query": "financial comparison chart",
+      "visual": {
+        "type": "hbars",
+        "title": "COST & EFFICIENCY",
+        "rows": [
+          {
+            "label": "Term Plan",
+            "value": 90,
+            "text": "90% Efficient",
+            "color": "grn"
+          },
+          {
+            "label": "ULIP Plan",
+            "value": 40,
+            "text": "40% Efficient",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "orange",
+      "tone": "urgent",
+      "voice": "एजेंट के कमीशन के चक्कर में आपके पैसे कट जाते हैं!",
+      "caption": [
+        "Agent commission khata hai paisa!"
+      ],
+      "image_query": "hidden fees charges",
+      "visual": {
+        "type": "bars",
+        "title": "CHARGES BREAKDOWN",
+        "cols": [
+          {
+            "label": "Term",
+            "value": 10,
+            "text": "Low",
+            "color": "grn"
+          },
+          {
+            "label": "ULIP",
+            "value": 75,
+            "text": "High",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "green",
+      "tone": "excited",
+      "voice": "हमेशा प्योर टर्म प्लान लो और बचे हुए पैसे म्यूच्यूअल फंड में इन्वेस्ट करो!",
+      "caption": [
+        "Term lo aur",
+        "invest alag karo!"
+      ],
+      "image_query": "smart investing strategy",
+      "visual": {
+        "type": "stack",
+        "big": "3 STEPS",
+        "size": 150,
+        "color": "yel",
+        "items": [
+          "Buy Pure Term",
+          "Save on Premium",
+          "Invest in MF"
+        ]
+      }
+    },
+    {
+      "bg": "dark",
+      "tone": "excited",
+      "voice": "द बिज़ टिकर के साथ अपने पैसों को स्मार्ट तरीके से मैनेज करो!",
+      "caption": [
+        "The Biz Ticker ke",
+        "sath bano smart!"
+      ],
+      "image_query": "professional growth",
+      "visual": {
+        "type": "flow",
+        "label": "SMART RULE",
+        "label_color": "blu",
+        "from": "🛡️",
+        "to": "📈",
+        "sub": "Keep Insurance & Investment Separate"
+      }
+    },
+    {
+      "bg": "purple",
+      "tone": "excited",
+      "voice": "कमेंट करके बताओ, तुम्हारे पास कौन सा प्लान है?",
+      "caption": [
+        "Tumhara plan kaun sa hai?"
+      ],
+      "image_query": "comment discussion social",
+      "visual": {
+        "type": "follow",
+        "button": "Following",
+        "sub": "Tumhara plan kya hai: Term ya ULIP?"
+      }
+    },
+    {
+      "bg": "red",
+      "tone": "urgent",
+      "voice": "जीएमपी देख के आईपीओ अप्लाई करना बंद करो, कल देखेंगे पांचीज़ें!",
+      "caption": [
+        "Day 10 tomorrow",
+        "IPO 5-Point Check!"
+      ],
+      "image_query": "stock market bell ring",
+      "visual": {
+        "type": "next",
+        "badge": "DAY 10 TOMORROW",
+        "icon": "🔥",
+        "sub": "GMP dekh ke IPO apply karna band karo — pehle ye 5 cheezein dekho!"
+      }
+    }
+  ]
+}
