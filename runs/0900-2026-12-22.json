@@ -1,0 +1,137 @@
+{
+  "skip": false,
+  "lang": "hi",
+  "voice": "male",
+  "story_title": "Sensex today | Stock Market Live: Sensex shed 376.58 pts or 0.45% to 83,277.82, and Nifty 50 declined 166 pts or 0.65% to end at 25,562.55.",
+  "story_link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPWDVtNEtjZmJQVFJSRk4yZ0R1anVTUk84RHRaaHFrazRyT1FPcUlzd0M2TWNsWFFISElpeGJoLW90dlNscjlwZ0JTbWpGbVRBVlZ3SjQ2UXlDZ2cyZEFUZGhHVnRDLWF1elJvZkNMX2p5VW03OU5ZdEhYZzc1dUxLMFlSSkxScGxNMDVqcmtUZm1CMnZnNHdudEVETmZtUjE5SGFnY3hMVVZ0WHdMOUVpeU93M2IxREYxek9uZnZHR3lmV2JPU3ZZSFVn?oc=5",
+  "topic": "Market Open · 22 Dec 2026",
+  "source_line": "Source: BusinessLine",
+  "mood": "bearish",
+  "sector": "economy",
+  "share_to_feed": true,
+  "cover_badge": "MARKET OPEN",
+  "cover_stat": "376 PTS",
+  "cover_headline": "Sensex *kyun gira* aaj?",
+  "cover_sub": "Check karo global cues aur Nifty levels!",
+  "first_comment": "Aaj Nifty green band hoga ya red? Green 💚 ya Red 🔴 comment karo 👇",
+  "caption": "Sensex aur Nifty me kyu aayi badi girawat? - Sensex 376 points girkar 83,277 par hua band!\n- Nifty 50 decline hokar 25,562 level tak phuncha!\n- Global cues aur high oil prices ka market par asar! Aaj Nifty green band hoga ya red? Green 💚 ya Red 🔴 comment karo 👇 Follow @thebizticker 📊 | Not financial advice.\nSource: BusinessLine #StockMarketIndia #Nifty50 #Sensex #ShareMarketHindi #TheBizTicker",
+  "scenes": [
+    {
+      "kicker": "MARKET OPEN ALERT",
+      "headline": "Sensex *aur Nifty* me heavy fall!",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "सेंसेक्स और निफ्टी में अचानक इतनी बड़ी गिरावट क्यों आई है?",
+      "caption": [
+        "Sensex aur Nifty me",
+        "achanak itni badi girawat",
+        "kyun aayi hai?"
+      ],
+      "image_query": "stock market red ticker crash",
+      "visual": {
+        "type": "photo",
+        "stat": "376 PTS",
+        "note": "Sensex opening pressure",
+        "bullets": [
+          "Sensex down 376 pts",
+          "Nifty slips to 25,562"
+        ]
+      }
+    },
+    {
+      "kicker": "INDEX UPDATE",
+      "headline": "Sensex *83,277* aur Nifty *25,562* par!",
+      "tone": "urgent",
+      "min_duration": 4.0,
+      "voice": "कल के ट्रेड में सेंसेक्स 376 पॉइंट्स टूट कर 83,277 पर क्लोज हुआ!",
+      "caption": [
+        "Kal ke trade mein",
+        "Sensex 376 points toot",
+        "kar 83,277 par close hua!"
+      ],
+      "image_query": "mumbai stock exchange building",
+      "visual": {
+        "type": "counter",
+        "to": 83277,
+        "prefix": "",
+        "suffix": " pts",
+        "label": "Sensex Close Level"
+      }
+    },
+    {
+      "kicker": "KEY TRIGGERS",
+      "headline": "Global cues *aur oil prices* ka pressure!",
+      "tone": "serious",
+      "min_duration": 4.0,
+      "voice": "भू-राजनीतिक तनाव और महंगे कच्चे तेल के कारण मूड खराब है!",
+      "caption": [
+        "Geopolitical tensions aur high",
+        "oil prices ki wajah",
+        "se sentiment weak hai!"
+      ],
+      "image_query": "oil refinery petroleum plant",
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "icon": "⚠️",
+            "text": "Rising oil prices pressure"
+          },
+          {
+            "icon": "📉",
+            "text": "Weak global market cues"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "FII & GLOBAL",
+      "headline": "GIFT Nifty *aur FII flows* par rakho nazar!",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "आज सुबह गिफ्ट निफ्टी और वैश्विक बाजारों की चाल पर सबकी नजर है!",
+      "caption": [
+        "Aaj subah GIFT Nifty",
+        "aur international markets ki",
+        "chaal par sabki nazar hai!"
+      ],
+      "image_query": "financial traders office monitors",
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": "Sensex",
+            "value": 83277,
+            "prefix": "",
+            "suffix": ""
+          },
+          {
+            "label": "Nifty",
+            "value": 25562,
+            "prefix": "",
+            "suffix": ""
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "THE BIZ TICKER",
+      "headline": "Aaj market *green* ya *red*?",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "आज निफ्टी हरे निशान में बंद होगा या लाल? अपने यार को भेजो और The Biz Ticker को फॉलो करो!",
+      "caption": [
+        "Aaj Nifty green band",
+        "hoga ya red? Apne",
+        "dost ko bhejo aur",
+        "The Biz Ticker",
+        "ko follow karo!"
+      ],
+      "image_query": "smartphone stock trading app",
+      "visual": {
+        "type": "outro",
+        "cta": "Share & Follow The Biz Ticker"
+      }
+    }
+  ]
+}
