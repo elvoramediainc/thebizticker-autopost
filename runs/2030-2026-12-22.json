@@ -1,0 +1,192 @@
+{
+  "skip": false,
+  "style": "explainer",
+  "lang": "hi",
+  "voice": "male",
+  "concept": "Rupee Fall — why IT & Pharma gain",
+  "story_title": "Explainer: Rupee Fall & IT-Pharma Gain (22 Dec 2026)",
+  "story_link": "https://thebizticker.local/explainer/2026-12-22",
+  "topic": "Explainer · Currency & Markets",
+  "source_line": "Sources: Business Standard & Market Data · 22 Dec 2026",
+  "mood": "bullish",
+  "sector": "IT & Pharma",
+  "share_to_feed": true,
+  "caption": "Rupaiya girta hai toh IT aur Pharma companies kyun khush hoti hain? 📈 Jab Indian Rupee weak hota hai, toh dollar mein aane wali earnings rupee mein convert hote waqt multiply ho jati hain! IT giants aur pharma exporters ka revenue seedha boost hota hai. TCS ya Infosys — agla bada move kiska hoga? 👇 Follow @thebizticker 📊 | Not financial advice.\nSource: Business Standard #RupeeFall #StockMarketIndia #ITStocks #Pharma #TheBizTicker",
+  "cover_badge": "RUPEE FALL",
+  "cover_stat": "USD GAIN",
+  "cover_headline": "Rupaiya *Kyun Gira*?",
+  "cover_sub": "Dekho kaise IT aur Pharma stocks dollar se kama rahe hain mota munafa!",
+  "first_comment": "TCS ya Infosys — agla bada move kiska hoga? TCS 💙 ya Infosys 💚",
+  "scenes": [
+    {
+      "bg": "black",
+      "kicker": "CURRENCY SHOCK",
+      "headline": "Rupaiya *Kyun Gira*?",
+      "source": "The Biz Ticker",
+      "tone": "excited",
+      "min_duration": 5.0,
+      "voice": "रुपया कमजोर हुआ है, पर आईटी और फार्मा स्टॉक्स क्यों उछल रहे हैं?!",
+      "caption": [
+        "Rupaiya kamzor hua hai",
+        "par IT aur Pharma",
+        "stocks kyun uchal rahe hain?!"
+      ],
+      "image_query": "indian rupee currency fall",
+      "visual": {
+        "type": "photo",
+        "stat": "USD/INR",
+        "note": "Weak rupee impact",
+        "bullets": [
+          "Rupee falls against USD",
+          "Export sectors react"
+        ]
+      }
+    },
+    {
+      "bg": "blue",
+      "kicker": "EXPORTER ADVANTAGE",
+      "headline": "Dollar *Earnings* Boom!",
+      "source": "Market Data",
+      "tone": "curious",
+      "min_duration": 6.0,
+      "voice": "जब आप डॉलर में कमाते हो और खर्चे रुपये में करते हो, तो प्रॉफिट बढ़ता ही है!",
+      "caption": [
+        "Jab aap dollar mein",
+        "kamaate ho aur kharche",
+        "rupee mein karte ho",
+        "toh profit badhta hi hai!"
+      ],
+      "image_query": "it office india computers",
+      "visual": {
+        "type": "versus",
+        "left": {
+          "name": "USD Earnings",
+          "label": "Inflow",
+          "value": "High",
+          "color": "yel"
+        },
+        "right": {
+          "name": "INR Expenses",
+          "label": "Cost",
+          "value": "Low",
+          "color": "dark"
+        }
+      }
+    },
+    {
+      "bg": "paper",
+      "kicker": "MATH MAGIC",
+      "headline": "Conversion *Multiplier*!",
+      "source": "Financial Logic",
+      "tone": "excited",
+      "min_duration": 6.0,
+      "voice": "एक डॉलर के बदले ज्यादा रुपये मिलते हैं, तो टोटल रेवेन्यू ऑटोमैटिकली अप हो जाता है!",
+      "caption": [
+        "Ek dollar ke badle",
+        "zyada rupee milte hain",
+        "toh total revenue automatically",
+        "up ho jata hai!"
+      ],
+      "image_query": "financial currency exchange chart",
+      "visual": {
+        "type": "formula",
+        "parts": [
+          "1 USD",
+          "Exchange Rate",
+          "Total Revenue"
+        ],
+        "ops": [
+          "=",
+          "×"
+        ],
+        "result": "Higher INR",
+        "result_label": "Converted Value",
+        "note": "Weak rupee boosts top line"
+      }
+    },
+    {
+      "bg": "blue",
+      "kicker": "SECTOR FOCUS",
+      "headline": "IT & *Pharma* Winners",
+      "source": "Sector Analysis",
+      "tone": "excited",
+      "min_duration": 6.0,
+      "voice": "TCS, Infosys और मेजर फार्मा कंपनियां अपनी 70 परसेंट से ज्यादा इनकम डॉलर में लेती हैं!",
+      "caption": [
+        "TCS, Infosys aur major",
+        "pharma companies apni 70",
+        "percent se zyada income",
+        "dollar mein leti hain!"
+      ],
+      "image_query": "pharma laboratory medicine india",
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": "IT Exports",
+            "value": 75,
+            "prefix": "",
+            "suffix": "% USD"
+          },
+          {
+            "label": "Pharma Exports",
+            "value": 60,
+            "prefix": "",
+            "suffix": "% USD"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "paper",
+      "kicker": "MARKET REALITY",
+      "headline": "Not All *Sectors* Gain",
+      "source": "The Biz Ticker",
+      "tone": "urgent",
+      "min_duration": 6.0,
+      "voice": "पर याद रखो, जो कंपनियां ऑयल या रॉ मटेरियल इंपोर्ट करती हैं, उनके लिए ये बुरी खबर है!",
+      "caption": [
+        "Par yaad rakho, jo",
+        "companies oil ya raw",
+        "material import karti hain",
+        "unke liye ye",
+        "buri khabar hai!"
+      ],
+      "image_query": "stock market red candles",
+      "visual": {
+        "type": "strike",
+        "not": "Every stock benefits",
+        "but": "Only dollar earners win",
+        "highlight": 1,
+        "reveal_at": 2.2
+      }
+    },
+    {
+      "bg": "black",
+      "kicker": "THE BIZ TICKER",
+      "headline": "Apna *View* Bhejo!",
+      "source": "The Biz Ticker",
+      "tone": "excited",
+      "min_duration": 6.0,
+      "voice": "TCS या Infosys — अगला बड़ा मूव किसका होगा? कमेंट में बताओ और The Biz Ticker को फॉलो करो!",
+      "caption": [
+        "TCS ya Infosys —",
+        "agla bada move kiska",
+        "hoga? Comment mein batao",
+        "aur The Biz Ticker",
+        "ko follow karo!"
+      ],
+      "image_query": "mobile phone social media follow",
+      "visual": {
+        "type": "question",
+        "text": "TCS ya Infosys — kiska return zyada hoga?",
+        "recap": [
+          "Rupee fall = IT gain",
+          "Dollar earnings boost revenue",
+          "Check import-heavy stocks too"
+        ],
+        "disclaimer": "Not financial advice. Educational purpose only."
+      }
+    }
+  ]
+}
