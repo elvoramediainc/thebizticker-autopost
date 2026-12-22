@@ -1,0 +1,72 @@
+{
+  "skip": false,
+  "style": "story",
+  "lang": "hi",
+  "voice": "female",
+  "story_title": "Breaking Story: Top Stocks to Watch Today (22 Dec 2026)",
+  "story_link": "https://news.google.com/rss/articles/CBMi4AJBVV95cUxQaVMxZ01tR19TMXFMSHpuZG1KNWdxVkFOUmRxdjNyLXF6WTFudEpkNUhuQ1RWZEJVTGM4UktyS2FNLXBIVDZMM05ucjlCRWNrd3pwLWRwT0p5SHMyVjhWcTFFd25fbUxHQUdJMHRpWlBUX0JzSFNPRXJHWk45NFEtek0tSEhYdnBuc0VETnpBVVVnd2dXVTZUWmhDeWlfeEVQaGpQc292NmM5bzJ3SnFFSGx0WDhXRFpFd3FsZmZPbjYzQTdKdmhMT1VxZ3I3S2tRZzRwTkxGNDFSUmlRZ2xPalZ1UWxwbVBiRmxsOUpEZXhObFJ4RUdpQ0Q4bU1ZMzFtZWRmQjRvVm9ua2tZR2pkSi1QVjVOWFp4NUJ5MDNhQmtiTjE5vnF0TERCVGs0Z0gyMnhFSVdTSkY5R25RWWJnUFpqeG9YdUVQTWhZWWRBbnVTR2gwNFNYR2E4OTdYZkRh0gHmAkFVX3lxTE1fOXhhaEdEUUpWY1N2bU92cDUxOVZYRVN3M3RRQXVzNTd4Q0NBVUJfOC1aZEl0ZWRKMEMycC1oX0hCNWR0Qm1uSGZlRzYxQm0wT0kzeko5WFFXT1MxWHFRNi1FV2FJbkdMX1dwMWh2aXJsZ3owMUt6VXc5bnhEa3NIbHQwdzNZN3JtSGpYc3pGX042ZDJhelAxN0ZRYWxfLjhDOGo3bElJRmpiNGNxSWpXQ2FFRC1qdTZjRkRlSXVHV081S25kT3BBTXVfT0pkUmYzTlZsQTZ6c3JyV0VmQl9hZVNqQUN0MGd4TkNVUzM0ay1qeDgwX0dvQTJiUUJpd0xjSUdMRGZSaWktOWN0UWRxbVNuaEZabkhDc2FCdnZTWlRCUHlFQ3V5SHFycF84dW9SMUNlazljd0prb2pQNEJKOHNjRF9ienNkLW1DcFNKTEJsM0dQdUNyZmpWRDNteWR6d3lJRHc?oc=5",
+  "topic": "BREAKING NEWS · 22 Dec 2026",
+  "source_line": "Source: The Times of India",
+  "mood": "neutral",
+  "sector": "economy",
+  "scenes": [
+    {
+      "kicker": "BREAKING",
+      "headline": "STOCKS TO WATCH TODAY",
+      "tone": "urgent",
+      "min_duration": 5.0,
+      "voice": "क्या आपने आज के टॉप स्टॉक्स चेकिए? वीडियो अंत तक देखो और सेव करो!",
+      "caption": [
+        "Kya *aapne* aaj ke",
+        "top stocks *check* kiye?",
+        "Video end tak *dekho*",
+        "aur save karo!"
+      ],
+      "image_query": "indian stock market trading desk",
+      "visual": {
+        "type": "photo",
+        "stat": "TOP STOCKS",
+        "note": "Market Advisory"
+      }
+    },
+    {
+      "kicker": "FULL UPDATE",
+      "headline": "RECOMMENDATIONS FOR DEC 22",
+      "tone": "curious",
+      "min_duration": 10.0,
+      "voice": "आज के सेशन में कई बड़े शेयर फोकस में हैं। सही स्टॉक चुनने के लिए एक्सपर्ट रिकमेंडेशंस ज़रूर देखें!",
+      "caption": [
+        "Aaj ke session mein",
+        "kai bade shares *focus*",
+        "mein hain. Sahi stock",
+        "*chunne* ke liye expert",
+        "recommendations *zaroor* dekhein!"
+      ],
+      "image_query": "stock market growth chart india",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "Expert buy & sell picks",
+          "Key market trends today"
+        ]
+      }
+    },
+    {
+      "kicker": "FOLLOW",
+      "headline": "SAVE & SHARE KARO",
+      "tone": "friendly",
+      "min_duration": 4.5,
+      "voice": "ऐसे ही तेज़ मार्केट और आईपीओ अपडेट्स रोज़ पाने के लिए अभी The Biz Ticker को फॉलो करो और शेयर करो!",
+      "caption": [
+        "Aise hi tez *market*",
+        "updates roz paane ke",
+        "*liye* abhi The Biz",
+        "Ticker ko *Follow* karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker"
+      }
+    }
+  ]
+}
