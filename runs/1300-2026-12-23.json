@@ -1,0 +1,106 @@
+{
+  "skip": false,
+  "style": "boardroom",
+  "series": "BOARDROOM BUZZ",
+  "ep": 1,
+  "lang": "hi",
+  "voice": "male",
+  "story_title": "Boardroom Buzz: Ep 1 — Godrej Consumer CEO Sudhir Sitapati quits (23 Dec 2026)",
+  "story_link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNbHJPSVo4SVI0eHhKVFJmZXdhM1hacEF0Vlk1dllRTVAyYVo0S3BlTjN4ck4wOWZ4OU9KaE1Ld2hrM0tkV0RmUGlqTTZIR3RrRVBYdnl0OTNqZFJqank1MjdUYVAxdFhtN2NZWmhCM3o3OTFXTE9lbEM4UXJlY3VIUXlBQVN0amZHcUxVRUc1ekMwcDNCbUduNFBJM0pmR010c1N3SjYxMmV0NVFQaHFQRWxJME04dlJ6TkxEQW5VZ3VuTUxS0gHKAUFVX3lxTE4yZnRIMjNmdTB4RGpWT3g4TEROeERidGN6Q0xwdUJ3OU5HZmItT1FGUFhaLTRYNURRRW03Ny1ERTVzTjB3RUtpSG94MjdfUUdEcEJuTGxBR0NSUVViTGlNUl9TbGdDci1iQi1kZkR1YmgzZlVXMVdwVUZSbnRCQ0ZRNHNwVlhtVEhvZjg3cF9qSE5QSGE0b1BQLURfbVJicWNHaEdQbmowTG9tZG9mdjhVYlg2YWhPbWFhOEV6MWhicTBldGV1amM5aEE?oc=5",
+  "topic": "BOARDROOM BUZZ · EP 1",
+  "cover_badge": "BOARDROOM BUZZ · EP 1",
+  "cover_stat": "EXIT SHOCK",
+  "cover_headline": "Godrej Consumer *CEO Quits* Surprise!",
+  "cover_sub": "Sudhir Sitapati resigns days after reappointment!",
+  "first_comment": "Sudhir Sitapati ka resignation sudden kyun hua? Yes 👍 ya No 👎 comment karo 👇",
+  "source_line": "Source: Livemint",
+  "mood": "bearish",
+  "sector": "FMCG",
+  "share_to_feed": true,
+  "caption": "🚨 Godrej Consumer CEO Sudhir Sitapati quits unexpectedly! • Resignation comes just days after reappointment\n• Major leadership exit shakes Indian FMCG sector\n• Watch for next steps from Godrej boardroom Sudhir Sitapati ka sudden exit sahi hai ya galat? Apni rai do 👇 Follow @thebizticker 📊 | Not financial advice.\nSource: Livemint #BoardroomBuzz #GodrejConsumer #IndianBusiness #CorporateNews #TheBizTicker",
+  "scenes": [
+    {
+      "kicker": "BREAKING EXIT",
+      "headline": "Godrej Consumer *CEO Quits* Shock!",
+      "tone": "urgent",
+      "min_duration": 3.5,
+      "voice": "ग्रेज कंज्यूमर के CEO सुधीर सिटापति ने अचानक दे दिया इस्तीफा!",
+      "caption": [
+        "Godrej Consumer ke CEO",
+        "Sudhir Sitapati ne",
+        "achanak diya istifa!"
+      ],
+      "logo_query": "Godrej Consumer Products",
+      "visual": {
+        "type": "photo",
+        "stat": "CEO RESIGN",
+        "note": "Sudhir Sitapati quits unexpectedly!",
+        "bullets": [
+          "Sudhir Sitapati leaves Godrej Consumer",
+          "Surprise exit shakes FMCG sector"
+        ]
+      }
+    },
+    {
+      "kicker": "TIMING SHOCK",
+      "headline": "Days After *Reappointment* Exit!",
+      "tone": "excited",
+      "min_duration": 3.5,
+      "voice": "रिपॉइंटमेंट के कुछ ही दिनों बाद ये बड़ा फैसला हैरान करने वाला है!",
+      "caption": [
+        "Reappointment ke kuch hi",
+        "dino baad ye bada",
+        "faisla hairan karne wala hai!"
+      ],
+      "person_query": "Sudhir Sitapati",
+      "visual": {
+        "type": "photo",
+        "stat": "DAYS LATER",
+        "note": "Resigned right after reappointment!",
+        "bullets": [
+          "Reappointed just days prior",
+          "Sudden twist in leadership"
+        ]
+      }
+    },
+    {
+      "kicker": "INDUSTRY IMPACT",
+      "headline": "FMCG Giant Faces *Leadership Void*",
+      "tone": "urgent",
+      "min_duration": 3.5,
+      "voice": "अब बोर्डरूमें आगे क्या होगा? नजरें टिकी हैं अगली चाल पर!",
+      "caption": [
+        "Ab boardroom mein aage",
+        "kya hoga? Nazrein tiki",
+        "hain agli chaal par!"
+      ],
+      "image_query": "corporate boardroom meeting india",
+      "visual": {
+        "type": "photo",
+        "stat": "BIG SHAKEUP",
+        "note": "FMCG boardroom faces transition!",
+        "bullets": [
+          "Transition phase for Godrej Consumer",
+          "Markets watching closely"
+        ]
+      }
+    },
+    {
+      "kicker": "YOUR TAKE",
+      "headline": "Sudhir Sitapati *Resignation* Sudden?",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "क्या ये फैसला सही था? अपने दोस्त को भेजो और The Biz Ticker को फॉलो करो!",
+      "caption": [
+        "Kya ye faisla sahi",
+        "tha? Apne dost ko",
+        "bhejo aur The Biz",
+        "Ticker ko follow karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker"
+      }
+    }
+  ]
+}
