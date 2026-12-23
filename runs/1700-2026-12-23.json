@@ -1,0 +1,173 @@
+{
+  "skip": false,
+  "style": "viral",
+  "lang": "hi",
+  "voice": "male",
+  "series": "PAISA SMART",
+  "day": 10,
+  "concept": "SEBI GMP Ban & IPO 5-Point Check",
+  "cover_badge": "PAISA SMART · DAY 10",
+  "cover_stat": "5 CHEEZEIN",
+  "cover_headline": "GMP dekh ke *IPO* apply karna band karo!",
+  "cover_sub": "Pehle ye 5 official rules check karo!",
+  "topic": "PAISA SMART · DAY 10",
+  "story_title": "Paisa Smart: Day 10 — SEBI GMP Ban & IPO 5-Point Check",
+  "story_link": "https://thebizticker.local/paisa-smart/day-10",
+  "source_line": "Sources: SEBI / RHP",
+  "mood": "neutral",
+  "caption": "GMP dekh ke IPO apply karne ka zamana gaya! SEBI ke naye rules ke baad, kisi bhi IPO mein paisa lagane se pehle ye 5 cheezein zaroor check karo. 👇 01. RHP Document\n02. Promoters Holding\n03. Debt to Equity Ratio\n04. P/E Valuation\n05. Purpose of Issue Aap IPO apply karte waqt sabse zyada kya dekhte ho: GMP ya Financials? Paisa Smart • Day 10/100 | Education only, not financial advice. #PaisaSmart #Day10 #TheBizTicker #IPOIndia #SEBI #FinanceInHindi #StockMarketIndia #Investing101",
+  "scenes": [
+    {
+      "bg": "red",
+      "tone": "urgent",
+      "voice": "जीएमपी देखकर आईपीओ में पैसा लगाना बंद करो! सेबी के नए नियमों के बाद, पहले ये पांचीजें देखना जरूरी है!",
+      "caption": [
+        "GMP dekh ke *IPO*",
+        "apply karna *band* karo!"
+      ],
+      "image_query": "stock market red alert screen",
+      "visual": {
+        "type": "title",
+        "badge": "DAY 10",
+        "big": "STOP GMP TRAP",
+        "size": 170,
+        "color": "yel",
+        "sub": "Pehle ye 5 official rules check karo!",
+        "card": "yel"
+      }
+    },
+    {
+      "bg": "dark",
+      "tone": "excited",
+      "voice": "पॉइंट नंबर वन! ग्रे मार्केट प्रीमियम यानी जीएमपी पर भरोसा मत करो, सीधा कंपनी का आरएचपी डॉक्यूमेंट पढ़ो!",
+      "caption": [
+        "RHP document *read* karo!"
+      ],
+      "image_query": "financial prospectus document",
+      "visual": {
+        "type": "check",
+        "sub": "Read RHP Document",
+        "cross": false
+      }
+    },
+    {
+      "bg": "purple",
+      "tone": "excited",
+      "voice": "पॉइंट नंबर दो! प्रमोटर्स की होल्डिंग चेक करो, क्या कंपनी के पास मजबूत हिस्सेदारी है?",
+      "caption": [
+        "Promoters holding *check* karo!"
+      ],
+      "image_query": "corporate meeting boardroom",
+      "visual": {
+        "type": "number",
+        "n": "75%",
+        "label": "MAX PROMOTER HOLDING",
+        "sub": "Strong ownership check"
+      }
+    },
+    {
+      "bg": "blue",
+      "tone": "excited",
+      "voice": "पॉइंट नंबर तीन! कंपनी पर कर्ज कितना है? डेटू इक्विटी रेशियो हमेशा एक से कम होना चाहिए!",
+      "caption": [
+        "Debt to equity *ratio* dekho!"
+      ],
+      "image_query": "balance sheet calculator",
+      "visual": {
+        "type": "hbars",
+        "title": "Debt vs Equity Ratio",
+        "rows": [
+          {
+            "label": "Safe Debt",
+            "value": 30,
+            "text": "Below 1.0",
+            "color": "grn"
+          },
+          {
+            "label": "High Risk",
+            "value": 90,
+            "text": "Above 2.0",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "green",
+      "tone": "excited",
+      "voice": "पॉइंट नंबर चार! वैल्यूएशन देखो, क्या कंपनी का पीई रेशियो अपने सेक्टर के मुकाबले सस्ता है या महंगा?",
+      "caption": [
+        "P/E valuation *compare* karo!"
+      ],
+      "image_query": "stock chart analysis green",
+      "visual": {
+        "type": "gauge",
+        "title": "P/E Valuation Check",
+        "min": 10,
+        "max": 100,
+        "value": 35,
+        "min_label": "10 P/E",
+        "max_label": "100 P/E",
+        "pills": [
+          {
+            "text": "Sector Average",
+            "color": "grn"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "orange",
+      "tone": "excited",
+      "voice": "पॉइंट नंबर पांच! कंपनी आईपीओ से जुटाए गए पैसों का इस्तेमाल कहां करेगी, कर्ज चुकाने में या बिजनेस बढ़ाने में?",
+      "caption": [
+        "Purpose of issue *verify* karo!"
+      ],
+      "image_query": "business growth strategy",
+      "visual": {
+        "type": "stack",
+        "big": "5 CHEEZEIN",
+        "size": 150,
+        "color": "yel",
+        "items": [
+          "RHP Check",
+          "Promoter Holding",
+          "Low Debt Ratio",
+          "Fair P/E",
+          "Clear Fund Usage"
+        ]
+      }
+    },
+    {
+      "bg": "dark",
+      "tone": "excited",
+      "voice": "द बिजनेस टिकर को फॉलो करो और कमेंट करके बताओ — आप आईपीओ लगाते वक्त सबसे पहले क्या देखते हो, जीएमपी या फंडामेंटल्स?",
+      "caption": [
+        "Aapka *opinion* kya hai?",
+        "Neeche *comment* karo!"
+      ],
+      "image_query": "social media engagement mobile",
+      "visual": {
+        "type": "follow",
+        "button": "Following",
+        "sub": "Aapka split kya hai: GMP ya Fundamentals?"
+      }
+    },
+    {
+      "bg": "red",
+      "tone": "urgent",
+      "voice": "कल दिन ग्यारह में बात करेंगे बैंक अकाउंट में मिनिमम बैलेंस ना रखने पर कितना जुर्माना कटता है!",
+      "caption": [
+        "Kal aayega *Day 11*!",
+        "Miss mat *karna*!"
+      ],
+      "image_query": "bank passbook fine alert",
+      "visual": {
+        "type": "next",
+        "badge": "DAY 11 TOMORROW",
+        "icon": "🔥",
+        "sub": "Bank account mein minimum balance nahi rakha toh kitna fine kat-ta hai?"
+      }
+    }
+  ]
+}
