@@ -1,0 +1,74 @@
+{
+  "skip": false,
+  "style": "story",
+  "lang": "hi",
+  "voice": "female",
+  "story_title": "IPO Gyan Story: Price Band & Peer Valuation (23 Dec 2026)",
+  "story_link": "https://thebizticker.local/ipo-gyan/2026-12-23",
+  "topic": "IPO GYAN · 23 Dec 2026",
+  "source_line": "Source: SEBI / NSE / BSE",
+  "mood": "neutral",
+  "sector": "ipo",
+  "scenes": [
+    {
+      "kicker": "IPO GYAN",
+      "headline": "Overpriced IPO Se Bachein!",
+      "tone": "urgent",
+      "min_duration": 5.0,
+      "voice": "क्या आपको पता है कि IPO में पैसा लगाने से पहले पीयर वैल्युएशन कैसे चेक करें? वीडियो अंत तक ज़रूर देखें और सेव करें!",
+      "caption": [
+        "Kya aapko pata hai",
+        "ki *IPO* me paisa",
+        "lagane se pehle peer",
+        "valuation *kaise check* karein?",
+        "Video save karein!"
+      ],
+      "image_query": "stock market valuation chart",
+      "visual": {
+        "type": "photo",
+        "stat": "PEER CHECK",
+        "note": "Know valuations"
+      }
+    },
+    {
+      "kicker": "FULL UPDATE",
+      "headline": "Price Band & Peer Valuation",
+      "tone": "curious",
+      "min_duration": 10.0,
+      "voice": "राइवल्स के पी-ई रेश्यो से कम्पेयर करें! देखें कि कंपनी अपने कॉम्पिटिटर्स के मुकाबले सस्ती है या महंगी।",
+      "caption": [
+        "Rivals ke *P-E ratio*",
+        "se compare karein! Dekhein",
+        "ki company apne competitors",
+        "ke *mukable* sasti",
+        "hai ya mehngi."
+      ],
+      "image_query": "financial comparison analysis graph",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "Compare P-E ratio with listed rivals",
+          "Check if issue price is too high"
+        ]
+      }
+    },
+    {
+      "kicker": "FOLLOW",
+      "headline": "SAVE & *SHARE* KARO",
+      "tone": "friendly",
+      "min_duration": 5.0,
+      "voice": "ऐसे ही तेज़ मार्केट और IPO अपडेट्स रोज़ पाने के लिए अभी The Biz Ticker को फॉलो करो और शेयर करो!",
+      "caption": [
+        "Aise hi *tez market*",
+        "aur IPO updates roz",
+        "paane ke liye abhi",
+        "*The Biz Ticker* ko",
+        "Follow karo aur share karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker"
+      }
+    }
+  ]
+}
