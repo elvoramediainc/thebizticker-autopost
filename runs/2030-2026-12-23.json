@@ -1,0 +1,192 @@
+{
+  "skip": false,
+  "style": "explainer",
+  "lang": "hi",
+  "voice": "male",
+  "concept": "Dividend Yield Trap explained",
+  "story_title": "Explainer: Dividend Yield Trap Explained (23 Dec 2026)",
+  "story_link": "https://thebizticker.local/explainer/2026-12-23",
+  "topic": "Explainer · Stock Market",
+  "source_line": "Sources: The Economic Times · 23 Dec 2026",
+  "mood": "neutral",
+  "sector": "Banking & Finance",
+  "share_to_feed": true,
+  "cover_badge": "HIGH YIELD",
+  "cover_stat": "10% DIV",
+  "cover_headline": "Dividend Yield Trap *Kya Hai*?",
+  "cover_sub": "High dividend stocks se pehle ye zarur check karo!",
+  "first_comment": "Kya aapne kabhi high dividend stock kharida hai? Yes 💚 ya No 🔴",
+  "caption": "⚠️ High dividend dekhkar paise lagane se pehle ye video zaroor dekhna! 10% ya 12% dividend yield dekhna hamesha acha nahi hota. Kai baar stock ka price girne ki wajah se yield high dikhti hai! Aise stocks me paisa fass sakta hai jahan fundamental weak ho. Aap high dividend stocks prefer karte ho ya growth stocks? Neeche comment me batao 👇 Follow @thebizticker 📊 | Not financial advice.\nSource: The Economic Times #DividendYield #StockMarketIndia #ShareMarketHindi #TheBizTicker #InvestingTips",
+  "scenes": [
+    {
+      "bg": "black",
+      "kicker": "EXPLAINER",
+      "headline": "Dividend Yield *Trap* Kya Hai?",
+      "source": "The Biz Ticker",
+      "tone": "excited",
+      "min_duration": 5.0,
+      "voice": "10% डिविडेंड देखकर स्टॉक खरीदने चले हो? रुको पहले ये ट्रैप समझ लो!",
+      "caption": [
+        "10% dividend dekh kar",
+        "stock kharidne chale ho?",
+        "Ruko pehle ye",
+        "trap samajh lo!"
+      ],
+      "image_query": "stock market trading app finance",
+      "visual": {
+        "type": "photo",
+        "stat": "10%+",
+        "note": "High Yield Trap",
+        "bullets": [
+          "Dekhne me attractive",
+          "Asliyat me khatarnak"
+        ]
+      }
+    },
+    {
+      "bg": "blue",
+      "kicker": "THE ILLUSION",
+      "headline": "High Yield Ka *Asli* Matlab",
+      "source": "Market Data",
+      "tone": "curious",
+      "min_duration": 5.0,
+      "voice": "जब किसी स्टॉका प्राइस बहुत गिर जाता है, तब उसका डिविडेंड यील्ड आर्टिफ़िशियली हाई दिखने लगता है!",
+      "caption": [
+        "Jab kisi stock ka",
+        "price bahut gir jata",
+        "hai tab uska dividend",
+        "yield high dikhne lagta hai!"
+      ],
+      "image_query": "stock chart downward trend",
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": "Share Price",
+            "value": 40,
+            "prefix": "₹",
+            "suffix": ""
+          },
+          {
+            "label": "Dividend Yield",
+            "value": 12,
+            "prefix": "",
+            "suffix": "%"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "paper",
+      "kicker": "PRICE FALL",
+      "headline": "Price Girne Se *Yield* Kyun Badhti Hai?",
+      "source": "Financial Logic",
+      "tone": "urgent",
+      "min_duration": 5.0,
+      "voice": "फॉर्मूला सिंपल है! डिविडेंड अमाउंट सेम रहता है, पर शेयर प्राइस गिरने से यील्ड परसेंटेज बढ़ जाती है!",
+      "caption": [
+        "Formula simple hai! Dividend",
+        "amount same rehta hai",
+        "par price girne se",
+        "yield percentage badh jati hai!"
+      ],
+      "image_query": "calculator financial report",
+      "visual": {
+        "type": "formula",
+        "parts": [
+          "Dividend",
+          "Share Price",
+          "Yield %"
+        ],
+        "ops": [
+          "÷",
+          "="
+        ],
+        "result": "High %",
+        "result_label": "Fake High Yield",
+        "note": "Price crash effect"
+      }
+    },
+    {
+      "bg": "blue",
+      "kicker": "THE DANGER",
+      "headline": "Capital Loss Vs *Dividend* Gain",
+      "source": "Risk Analysis",
+      "tone": "urgent",
+      "min_duration": 5.0,
+      "voice": "सोचो! अगर स्टॉका प्राइस 30% गिर गया, तो 8% डिविडेंड मिलने का क्या फायदा हुआ?",
+      "caption": [
+        "Socho! Agar stock ka",
+        "price 30% gir gaya",
+        "toh 8% dividend ka",
+        "kya fayda hua?"
+      ],
+      "image_query": "stock market loss red numbers",
+      "visual": {
+        "type": "versus",
+        "left": {
+          "name": "Dividend",
+          "label": "Gain",
+          "value": "+8%",
+          "color": "yel"
+        },
+        "right": {
+          "name": "Stock Price",
+          "label": "Loss",
+          "value": "-30%",
+          "color": "dark"
+        }
+      }
+    },
+    {
+      "bg": "paper",
+      "kicker": "CHECKLIST",
+      "headline": "Dividend Trap Se *Bachein* Kaise?",
+      "source": "Smart Investing",
+      "tone": "excited",
+      "min_duration": 5.0,
+      "voice": "हमेशा कंपनी का पेआउट रेशियो चेक करो और देखो कि बिजनेस ग्रोथ कर रहा है या नहीं!",
+      "caption": [
+        "Hamesha company ka payout",
+        "ratio check karo aur",
+        "dekho ki business growth",
+        "kar raha hai ya nahi!"
+      ],
+      "image_query": "business analytics dashboard",
+      "visual": {
+        "type": "strike",
+        "not": "Sirf High Dividend Dekho",
+        "but": "Pehle Business Growth Check Karo",
+        "highlight": 1,
+        "reveal_at": 2.2
+      }
+    },
+    {
+      "bg": "black",
+      "kicker": "FINAL VERDICT",
+      "headline": "Aapka *Sawal* The Biz Ticker Par",
+      "source": "The Biz Ticker",
+      "tone": "excited",
+      "min_duration": 6.0,
+      "voice": "क्या आपने कभी हाई डिविडेंड स्टॉक खरीदा है? अपने दोस्त को ये भेजो और The Biz Ticker को फॉलो करो!",
+      "caption": [
+        "Kya aapne kabhi high",
+        "dividend stock kharida hai?",
+        "Apne dost ko ye",
+        "bhejo aur The Biz",
+        "Ticker follow karo!"
+      ],
+      "image_query": "mobile phone social media share",
+      "visual": {
+        "type": "question",
+        "text": "High dividend stock pasand hai ya growth stock? Comment me batao 👇",
+        "recap": [
+          "Check Payout Ratio",
+          "Avoid Falling Prices",
+          "Follow The Biz Ticker"
+        ],
+        "disclaimer": "Not financial advice. Educational purpose only."
+      }
+    }
+  ]
+}
