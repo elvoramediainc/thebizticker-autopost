@@ -1,0 +1,72 @@
+{
+  "skip": false,
+  "style": "story",
+  "lang": "hi",
+  "voice": "female",
+  "story_title": "Breaking Story: Jio Financial & Vedanta In Focus Today (23 Dec 2026)",
+  "story_link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxQU1FCdzNubU96Sm01RTQ2aFVCTVdYZVIwd3RoZ2tQQ0Rpc0JsR3BzQmRoZzF2U2dtUU1KcXJUNG9ObUJqd2lYSjFGeTlJU2UxY2hfRi1rTjgxcXczdVduV29JaTZaSmU0Tm1oVEpZaHJfYThOUGNIQmg1UVlObUk3bnhrVS1GMk5XYTlMeEZxeEdfWWRZSzRkNTgzcHc3a3dKbEpWYjBzamZkaG5wWmVKTk0yb1FaYjlMQnAya0lZZmhhZWFRSkVkZ2ZZMEdjRnRIYmpvS04yVHBwVFRDMk5GeTRZUXo2elV4ZUE2N1B2c3RjNG9qNEF2MEJYZ2dta1ZhUk5YZUpuRWcxeDR1c2Jz0gGUAkFVX3lxTFBvUF8zdzh3dVQ2aUtMRF9NN0c4QUdyYVZERnRvQ2Q1RHk4bExrb0RvNFVMdU42VWUtU2QwakdIcHJDX2hWdy1rQXpuUkhQVERpRGVhSHdrSEFkeWhlVVAxRjJzNW1IU1diQl90SzdNa0haMWlpbURJUkN2OXJBZjdtWVkweS1MODc2c3gza3drbkRzUDc2SnpoUDNpX05hb2ZOS2t5RmRGREpBbjY0N04tZVBWUXF0czhzcmJyRHc2dEFnQUdTdTRzNlo4NnV4SElIS3Zma2U2Y0dGbmR2dXd6dXU3dTh0a1AtaEVDMmxhSEhNUm4tbEVhTGdRZDlYRThrZkEtOXNySVRuQzA3WGhQRDVIdg?oc=5",
+  "topic": "BREAKING NEWS · 23 Dec 2026",
+  "source_line": "Source: Livemint",
+  "mood": "neutral",
+  "sector": "economy",
+  "scenes": [
+    {
+      "kicker": "BREAKING",
+      "headline": "TOP STOCKS IN FOCUS TODAY",
+      "tone": "urgent",
+      "min_duration": 5.0,
+      "voice": "मार्केट में आज कौनसे बड़े शेयरों पर नज़र रखनी चाहिए? वीडियो अंत तक ज़रूर देखो!",
+      "caption": [
+        "Market mein aaj kaunse",
+        "bade shares *nazar rakhni",
+        "chahiye*? Video end",
+        "tak *zaroor dekho*!"
+      ],
+      "image_query": "indian stock market trading screen",
+      "visual": {
+        "type": "photo",
+        "stat": "STOCKS FOCUS",
+        "note": "Top stocks today"
+      }
+    },
+    {
+      "kicker": "FULL UPDATE",
+      "headline": "JIO & VEDANTA RADAR",
+      "tone": "curious",
+      "min_duration": 10.0,
+      "voice": "जियो फाइनेंशियल और वेदांता एल्युमिनियम के शेयरों पर निवेशकों की बड़ी नज़र है! बीएसई भी आज फोकस में है।",
+      "caption": [
+        "Jio Financial aur Vedanta",
+        "Aluminium ke shares par",
+        "*badi nazar* hai! BSE",
+        "bhi aaj *focus mein* hai."
+      ],
+      "image_query": "business office corporate building",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "Jio Financial & Vedanta Aluminium active",
+          "BSE shares in focus on Dec 23"
+        ]
+      }
+    },
+    {
+      "kicker": "FOLLOW",
+      "headline": "SAVE & SHARE KARO",
+      "tone": "friendly",
+      "min_duration": 5.0,
+      "voice": "ऐसे ही तेज़ मार्केट और आईपीओ अपडेट्स रोज़ पाने के लिए अभी The Biz Ticker को फॉलो करो और शेयर करो!",
+      "caption": [
+        "Aise hi tez market",
+        "aur IPO updates roz",
+        "paane ke liye *The",
+        "Biz Ticker* ko Follow",
+        "karo aur *share karo*!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker"
+      }
+    }
+  ]
+}
