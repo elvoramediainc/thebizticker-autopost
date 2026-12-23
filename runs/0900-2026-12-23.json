@@ -1,0 +1,155 @@
+{
+  "skip": false,
+  "lang": "hi",
+  "voice": "male",
+  "story_title": "Stock market outlook today, Dec 23: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
+  "story_link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxObHBybVZOZHQ4Q21BYnc3MzA1WFBQZEJwM19DVGVTcmJBNUFaQUU0WGU3akd5NEJuWk0zU0dwRHVnUXlzM2EwRE9mM2ZxaGdJcGY3OGhNQ1MzNnVnaEx2blBBZG4tZTNZQlBkUC1YMnlldDFNVGhGOVdkVVY1bFBuZHhMWUlZNV9EMGplUEMxdjZOeDZBYUVheDNOM3lvQlYtR3NvUUJDaE9telNuLUdscjFWM3FKbWdvb1ZZdzU3ZHhGc1hMZEJYWVRhSWJkUUM5eW43U01BSS1BR2hCbzNoMV9JNElrNXlvWUJ5czVNRlJPUUliR2lVRko2SU5nMl8yS2xSUNIBigJBVV95cUxPX2lCZHczX0R6Z0ZocUhKTS05VF8wZzZGbkFldXUxTlZEVnlSQkdraVJldndLTVpkUnFGSFBHaDNzRmM4TnV0MWlVSmVpRGpwbzVhTzIyYWxwa0JXdVF6d3M5QVd3LS1lb0twNWp5MVdRSXdzdW52R1did0RrNF9xR2NuNzVxVjFfMjRLZ1FzZ29RUnRoYkpxem1xOGpza29PNXNqQjh3c29ITHNwOEdmSTYtU3ZsNVgxNFJxWjByclM4eGNtSlRkanpRd0dROXVON0ZkdGo4VU1Jb3NnWUxXdllnaE9FeHlmQk9uU25VRkRqNzdmWTFnWkg4UUtZdWZPQVZQSUxvd3Jrdw?oc=5",
+  "topic": "Market Open · 23 Dec 2026",
+  "source_line": "Source: Livemint",
+  "mood": "bearish",
+  "sector": "economy",
+  "share_to_feed": true,
+  "cover_badge": "MARKET OPEN",
+  "cover_stat": "446 PTS",
+  "cover_headline": "Sensex *Kyun Gira* Aaj?",
+  "cover_sub": "Check global cues & Nifty levels now!",
+  "first_comment": "Aaj Nifty green band hoga ya red? Green 💚 ya Red 🔴 batao 👇",
+  "caption": "⚠️ Sensex me 446 points ki badi giravat ke baad, aaj 23 December 2026 ko market me kya hoga? Global cues aur GIFT Nifty ke signals yahan dekho! 📉 Dabav ke peeche oil prices aur bond yields hain\n🌏 Nikkei, Kospi aur Wall Street ka mix asar\n📊 Nifty 25,500 ke kareeb bana hua hai Aaj Nifty green band hoga ya red? Comment me batao 👇 Follow @thebizticker 📊 | Not financial advice.\nSource: Livemint #StockMarketIndia #Nifty50 #ShareMarketHindi #Sensex #TheBizTicker #StockMarketLive",
+  "scenes": [
+    {
+      "kicker": "MARKET FLASH",
+      "headline": "Sensex *446 Points* Crashed!",
+      "tone": "urgent",
+      "min_duration": 3.5,
+      "voice": "सेंसेक्स चार सौ छियासी पॉइंट क्यों गिरा? क्या है आज का अपडेट?",
+      "caption": [
+        "Sensex chaar sau chachis",
+        "point kyun gira?"
+      ],
+      "image_query": "stock market crash red ticker",
+      "visual": {
+        "type": "photo",
+        "stat": "446 PTS",
+        "note": "Sensex me bhari giravat",
+        "bullets": [
+          "Badi bikwali ka asar",
+          "Market me hachakhar"
+        ]
+      }
+    },
+    {
+      "kicker": "NIFTY LEVELS",
+      "headline": "Nifty *25,500* Ke Neeche!",
+      "tone": "excited",
+      "min_duration": 3.5,
+      "voice": "निफ्टी पचास हजार पांच सौ के नीचे आ गया है दोस्तों!",
+      "caption": [
+        "Nifty pachaas hazaar paanch",
+        "sau ke neeche!"
+      ],
+      "image_query": "indian stock market trading floor",
+      "visual": {
+        "type": "counter",
+        "to": 25500,
+        "prefix": "",
+        "suffix": " pts",
+        "label": "Nifty 50 Index"
+      }
+    },
+    {
+      "kicker": "MAIN REASONS",
+      "headline": "Oil Prices Aur *Bond Yields* Up!",
+      "tone": "serious",
+      "min_duration": 4.0,
+      "voice": "ऑयल प्राइसेस और बॉन्ड यील्ड्स बढ़ने से मार्केट पर दबाव बना है!",
+      "caption": [
+        "Oil prices aur bond",
+        "yields badhne se dabav!"
+      ],
+      "image_query": "crude oil barrel chart finance",
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "icon": "🛢️",
+            "text": "Oil prices climbing high"
+          },
+          {
+            "icon": "📈",
+            "text": "Bond yields on rise"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "GLOBAL CUES",
+      "headline": "Nikkei Aur *Kospi* Me Tezi!",
+      "tone": "excited",
+      "min_duration": 3.5,
+      "voice": "निक्केई और कोस्पी में तेजी दिख रही है, पर डी-स्ट पर क्रिसमस चीयर गायब है!",
+      "caption": [
+        "Nikkei aur Kospi me",
+        "tezi dikh rahi!"
+      ],
+      "image_query": "global stock market screen world",
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": "Nikkei",
+            "value": 225,
+            "prefix": "+",
+            "suffix": ""
+          },
+          {
+            "label": "Kospi",
+            "value": 150,
+            "prefix": "+",
+            "suffix": ""
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "STOCKS IN FOCUS",
+      "headline": "Jio Financial & *BSE* Watch!",
+      "tone": "excited",
+      "min_duration": 3.5,
+      "voice": "जिओ फाइनेंशियल और बीएसई के शेयर्स पर आज सबकी नजर रहेगी!",
+      "caption": [
+        "Jio Financial aur BSE",
+        "par sabki nazar!"
+      ],
+      "image_query": "mumbai financial district skyline",
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "icon": "💼",
+            "text": "Jio Financial focus"
+          },
+          {
+            "icon": "📉",
+            "text": "BSE shares in action"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "WHAT'S NEXT",
+      "headline": "Aaj Market *Green* Hoga Ya Red?",
+      "tone": "friendly",
+      "min_duration": 4.0,
+      "voice": "आज मार्केट ग्रीन बंद होगा या रेड? अपने दोस्त को भेजो और The Biz Ticker को फॉलो करो!",
+      "caption": [
+        "Aaj market green",
+        "hoga ya red?"
+      ],
+      "image_query": "trader looking at smartphone smiling",
+      "visual": {
+        "type": "outro",
+        "cta": "Green 💚 ya Red 🔴? Follow The Biz Ticker"
+      }
+    }
+  ]
+}
