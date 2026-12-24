@@ -1,0 +1,183 @@
+{
+  "skip": false,
+  "style": "viral",
+  "lang": "hi",
+  "voice": "male",
+  "series": "PAISA SMART",
+  "day": 11,
+  "concept": "Zero-Balance vs MAB Penalty",
+  "cover_badge": "PAISA SMART · DAY 11",
+  "cover_stat": "₹10,000",
+  "cover_headline": "Minimum Balance Na Rakhne Par *Fine*",
+  "cover_sub": "Zero-balance aur MAB ka sach जानिए",
+  "topic": "PAISA SMART · DAY 11",
+  "story_title": "Paisa Smart: Day 11 — Zero-Balance vs MAB Penalty",
+  "story_link": "https://thebizticker.local/paisa-smart/day-11",
+  "source_line": "Sources: RBI Savings Rules",
+  "mood": "neutral",
+  "caption": "Bank account mein minimum balance nahi rakha toh har mahine hidden charges kat-te hain! 👇 01. Normal savings account mein MAB yaani Monthly Average Balance rakhna zaroori hota hai.\n02. MAB maintain na karne par banks 100 se 750 rupaye tak penalty kaat lete hain.\n03. Metro, urban, semi-urban aur rural branches ke hisaab se limit alag-alag hoti hai.\n04. Agar balance zero ho gaya aur penalty lagti gayi, toh account negative balance mein bhi ja sakta hai.\n05. Isse bachne ke liye Zero-Balance BSBD account ya fir digital banks ka use karein. Aapka bank account mein minimum balance kitna hona chahiye: Fixed MAB ya Zero-Balance? Paisa Smart • Day 11/100 | Education only, not financial advice. #PaisaSmart #Day11 #TheBizTicker #FinanceInHindi #BankingBasics #RBIRules #MoneyMistakes",
+  "scenes": [
+    {
+      "bg": "yellow",
+      "tone": "urgent",
+      "voice": "बैंक अकाउंट में मिनिमम बैलेंस नहीं रखा तो कितना फाइन कटता है?",
+      "caption": [
+        "Bank account mein minimum",
+        "balance nahi rakha toh",
+        "kitna fine kat-ta hai?"
+      ],
+      "image_query": "indian currency bank fine",
+      "visual": {
+        "type": "title",
+        "badge": "DAY 11",
+        "big": "MAB PENALTY TRAP",
+        "size": 170,
+        "color": "yel",
+        "sub": "Bank account fine rules जानिए",
+        "card": "yel"
+      }
+    },
+    {
+      "bg": "red",
+      "tone": "urgent",
+      "voice": "हर बैंकी एक लिमिट होती है जिसे मंथली एवरेज बैलेंस यानी एमएबी कहते हैं!",
+      "caption": [
+        "Har bank ki ek",
+        "limit hoti hai jise",
+        "MAB kehte hain!"
+      ],
+      "image_query": "bank passbook statement",
+      "visual": {
+        "type": "bars",
+        "title": "MAB REQUIREMENT",
+        "cols": [
+          {
+            "label": "Metro",
+            "value": 10000,
+            "text": "₹10K",
+            "color": "red"
+          },
+          {
+            "label": "Rural",
+            "value": 1000,
+            "text": "₹1K",
+            "color": "grn"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "dark",
+      "tone": "urgent",
+      "voice": "अगर बैलेंस इससे कम हुआ तो बैंक चुपचापेनल्टी काट लेता है!",
+      "caption": [
+        "Agar balance kam hua",
+        "toh bank chupचाप penalty",
+        "kaat leta hai!"
+      ],
+      "image_query": "bank SMS alert",
+      "visual": {
+        "type": "number",
+        "n": "₹750",
+        "label": "MAX PENALTY PER MONTH",
+        "sub": "RBI approved charges"
+      }
+    },
+    {
+      "bg": "purple",
+      "tone": "excited",
+      "voice": "मेट्रो और अर्बन ब्रांच में ये लिमिट दस हजारुपये तक हो सकती है!",
+      "caption": [
+        "Metro aur urban branch",
+        "mein ye limit 10000",
+        "rupaye tak hoti hai!"
+      ],
+      "image_query": "mumbai bank building",
+      "visual": {
+        "type": "gauge",
+        "title": "BRANCH TYPE LIMITS",
+        "min": 1000,
+        "max": 10000,
+        "value": 5000,
+        "min_label": "₹1,000",
+        "max_label": "₹10,000",
+        "pills": [
+          {
+            "text": "Check Rules",
+            "color": "pur"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "blue",
+      "tone": "excited",
+      "voice": "इससे बचने का सबसे बढ़िया तरीका है जीरो बैलेंस बीएसबीडी अकाउंट खोलना!",
+      "caption": [
+        "Isse bachne ka sabse",
+        "badhiya tareeqa zero",
+        "balance account hai!"
+      ],
+      "image_query": "happy mobile banking user",
+      "visual": {
+        "type": "stack",
+        "big": "3 STEPS",
+        "size": 150,
+        "color": "blu",
+        "items": [
+          "Check existing MAB",
+          "Switch to BSBD",
+          "Avoid hidden fees"
+        ]
+      }
+    },
+    {
+      "bg": "green",
+      "tone": "excited",
+      "voice": "आरबीआई के नियमों के मुताबिक हर नागरिको जीरो बैलेंस अकाउंट का अधिकार है!",
+      "caption": [
+        "RBI ke niyamo ke",
+        "mutabik zero balance account",
+        "ka adhikar hai!"
+      ],
+      "image_query": "RBI building Mumbai",
+      "visual": {
+        "type": "check",
+        "sub": "RBI Savings Rules Protect You",
+        "cross": false
+      }
+    },
+    {
+      "bg": "orange",
+      "tone": "excited",
+      "voice": "द बिजनेस टिकर पर ऐसे ही जरूरी फाइनेंस नियम रोज सीखो!",
+      "caption": [
+        "The Biz Ticker par",
+        "aise hi finance",
+        "rules roz seekho!"
+      ],
+      "image_query": "growth arrow chart",
+      "visual": {
+        "type": "follow",
+        "button": "Following",
+        "sub": "Tumhara split kya hai: Fixed MAB ya Zero-Balance?"
+      }
+    },
+    {
+      "bg": "red",
+      "tone": "urgent",
+      "voice": "गारंटीड बीस परसेंट मंथली रिटर्न वाले टेलीग्राम ग्रुप्स का असली सच कल देखेंगे!",
+      "caption": [
+        "Telegram groups ka guaranteed",
+        "return sach kal dekhenge!"
+      ],
+      "image_query": "telegram warning scam",
+      "visual": {
+        "type": "next",
+        "badge": "DAY 12 TOMORROW",
+        "icon": "🔥",
+        "sub": "Guaranteed 20% monthly return wale Telegram groups ka asli sach!"
+      }
+    }
+  ]
+}
