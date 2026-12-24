@@ -1,0 +1,158 @@
+{
+  "skip": false,
+  "style": "explainer",
+  "lang": "hi",
+  "voice": "male",
+  "concept": "Market Cap vs Enterprise Value",
+  "story_title": "Explainer: Market Cap vs Enterprise Value (24 Dec 2026)",
+  "story_link": "https://thebizticker.local/explainer/2026-12-24",
+  "topic": "Explainer · Stock Valuations",
+  "source_line": "Sources: The Economic Times, Kotak Neo · 24 Dec 2026",
+  "mood": "bullish",
+  "sector": "FINANCE",
+  "share_to_feed": true,
+  "cover_badge": "EXPLAINER",
+  "cover_stat": "EV vs MCAP",
+  "cover_headline": "Market Cap *Kyun Nahi* Hai Sachhi Valuation?",
+  "cover_sub": "Jaano Enterprise Value ka asli sach The Biz Ticker par!",
+  "first_comment": "Tumhare paas debt wali company hai ya debt-free? Comment karo 👇",
+  "caption": "Market Cap aur Enterprise Value mein kya fark hai? 🤔 Badi companies ka share price dekh kar sirf Market Cap pata chalta hai, par asli cost yaani Enterprise Value mein debt aur cash bhi judte hain! 📊 Kya aapne kabhi debt wali company buy ki hai? Apne us dost ko bhejo jo stocks analyze karta hai! 🚀 Follow The Biz Ticker 📊 | Not financial advice.\nSource: The Economic Times #MarketCap #EnterpriseValue #StockMarketIndia #ShareMarketHindi #TheBizTicker #Investing101",
+  "scenes": [
+    {
+      "bg": "black",
+      "kicker": "BIG MISTAKE",
+      "headline": "Market Cap *Asli* Sach Hai Kya?",
+      "source": "The Biz Ticker",
+      "tone": "excited",
+      "min_duration": 5.0,
+      "voice": "सिर्फ मार्केट कैप देखकर स्टॉक खरीदना सबसे बड़ी बेवकूफी है द बिज़ टिकर पर!",
+      "caption": [
+        "Sirf Market Cap dekh",
+        "kar stock kharidna sabse",
+        "badi bewakoofi hai",
+        "The Biz Ticker!"
+      ],
+      "visual": {
+        "type": "strike",
+        "not": "Sirf Market Cap",
+        "but": "Enterprise Value dekho!",
+        "highlight": 1,
+        "reveal_at": 2.2
+      }
+    },
+    {
+      "bg": "blue",
+      "kicker": "VALUATION 101",
+      "headline": "Market Cap *Matlab* Share Price Into Shares",
+      "source": "Kotak Neo",
+      "tone": "curious",
+      "min_duration": 6.0,
+      "voice": "मार्केट कैप का मतलब है टोटल शेयर्स गुना शेयर प्राइस! पर क्या यह पूरी सच्चाई है?",
+      "image_query": "stock market ticker",
+      "visual": {
+        "type": "formula",
+        "parts": [
+          "Share Price",
+          "Total Shares",
+          "Market Cap"
+        ],
+        "ops": [
+          "×",
+          "="
+        ],
+        "result": "₹10,000 Cr",
+        "result_label": "Market Cap",
+        "note": "Bas equity value batata hai"
+      }
+    },
+    {
+      "bg": "paper",
+      "kicker": "THE HIDDEN COST",
+      "headline": "Company Par *Debt* Bhi To Hai!",
+      "source": "The Economic Times",
+      "tone": "urgent",
+      "min_duration": 6.0,
+      "voice": "सोचो एक कंपनी पर 5000 करोड़ का कर्जा है! क्या मार्केट कैप यह बताता है?",
+      "image_query": "indian rupee cash",
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": "Market Cap",
+            "value": 10000,
+            "prefix": "₹",
+            "suffix": " Cr"
+          },
+          {
+            "label": "Total Debt",
+            "value": 4000,
+            "prefix": "₹",
+            "suffix": " Cr"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "blue",
+      "kicker": "THE REAL FORMULA",
+      "headline": "Enterprise Value = *Market Cap* + Debt - Cash",
+      "source": "The Biz Ticker",
+      "tone": "excited",
+      "min_duration": 6.0,
+      "voice": "असली कॉस्ट है एंटरप्राइज वैल्यू! मार्केट कैप में डेट जोड़ो और कैश हटाओ!",
+      "image_query": "mumbai skyline office",
+      "visual": {
+        "type": "versus",
+        "left": {
+          "name": "Market Cap",
+          "label": "Sirf Equity",
+          "value": "₹10,000 Cr",
+          "color": "dark"
+        },
+        "right": {
+          "name": "Enterprise Value",
+          "label": "True Cost",
+          "value": "₹14,000 Cr",
+          "color": "yel"
+        }
+      }
+    },
+    {
+      "bg": "paper",
+      "kicker": "WHY IT MATTERS",
+      "headline": "Acquisition Mein *EV* Hi Kaaam Aata Hai!",
+      "source": "Kotak Neo",
+      "tone": "curious",
+      "min_duration": 6.0,
+      "voice": "जब कोई कंपनी दूसरी को खरीदती है, तो उसे पूरा कर्जा भी चुकाना पड़ता है!",
+      "image_query": "young professional laptop",
+      "visual": {
+        "type": "photo",
+        "stat": "EV > MCAP",
+        "note": "Karza company ko chukana padta hai",
+        "bullets": [
+          "Debt adds to purchase cost",
+          "Cash reduces purchase cost"
+        ]
+      }
+    },
+    {
+      "bg": "black",
+      "kicker": "SMART TAKEAWAY",
+      "headline": "Ab *Pehle* EV Check Karo Phir Invest Karo!",
+      "source": "The Biz Ticker",
+      "tone": "excited",
+      "min_duration": 6.0,
+      "voice": "अगली बार कोई स्टॉक लो, तो उसका एंटरप्राइज वैल्यू जरूर देखना द बिज़ टिकर पर!",
+      "visual": {
+        "type": "question",
+        "text": "Company ka *debt* check karke invest karte ho ya sirf Market Cap dekh kar?",
+        "recap": [
+          "Market Cap = Equity Value",
+          "Enterprise Value = True Cost"
+        ],
+        "disclaimer": "Not financial advice. Follow The Biz Ticker for daily finance explainers."
+      }
+    }
+  ]
+}
