@@ -17,8 +17,8 @@ import bt_reel
 
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
-ALL_SLOTS = ["0900", "1000", "1100", "1300", "1600", "1700", "1900", "2030"]
-STORY_SLOTS = {"1000", "1600"}
+ALL_SLOTS = ["0900", "1000", "1100", "1300", "1300_xmas", "1600", "1700", "1900", "2030"]
+STORY_SLOTS = {"1000", "1300_xmas", "1600"}
 
 
 def now_ist() -> dt.datetime:
@@ -693,6 +693,272 @@ def _ensure_devanagari_voice(spec: dict) -> dict:
     return spec
 
 
+def xmas_story_24dec() -> dict:
+    """One-time Christmas Eve Video Story (Thu 24 Dec 2026, 13:00 IST)."""
+    return {
+        "skip": False,
+        "style": "story",
+        "christmas": True,
+        "lang": "hi",
+        "voice": "female",
+        "story_title": "Christmas Eve Special: Santa's Secret = Compounding (24 Dec 2026)",
+        "story_link": "https://thebizticker.local/christmas-eve-2026",
+        "topic": "🎄 CHRISTMAS EVE · 24 DEC",
+        "source_line": "The Biz Ticker Festive Special",
+        "mood": "bullish",
+        "sector": "economy",
+        "scenes": [
+            {
+                "kicker": "🎄 CHRISTMAS EVE",
+                "headline": "SANTA KA *ASLI SECRET* KYA?",
+                "tone": "excited",
+                "min_duration": 4.8,
+                "voice": "सांता एक रात में दुनिया घूम लेता है, पर वेल्थ का असली जादू एक रात में नहीं होता!",
+                "caption": [
+                    "Santa ek raat mein ghoome,",
+                    "par *wealth* ek raat mein",
+                    "kabhi nahi banti!",
+                ],
+                "image_query": "christmas tree lights",
+                "visual": {
+                    "type": "photo",
+                    "stat": "1% DAILY",
+                    "note": "Compounding ka festive magic",
+                },
+            },
+            {
+                "kicker": "COMPOUNDING GIFT",
+                "headline": "CHHOTI *SIP*, BADA GIFT",
+                "tone": "curious",
+                "min_duration": 8.2,
+                "voice": "जैसे जिंगल बेल्स की एक धुन बड़ा माहौल बनाती है, वैसे ही रोज़ का छोटा निवेश समय के साथ कम्पाउंड होकर बड़ा गिफ्ट बनता है!",
+                "caption": [
+                    "Jingle bells ki tarah,",
+                    "chhoti *SIP* time ke saath",
+                    "*compound* hokar bada gift",
+                    "ban jaati hai!",
+                ],
+                "image_query": "santa claus gifts",
+                "visual": {
+                    "type": "photo",
+                    "bullets": [
+                        "Time beats timing",
+                        "Consistency = best gift",
+                    ],
+                },
+            },
+            {
+                "kicker": "THE BIZ TICKER",
+                "headline": "MERRY *CHRISTMAS EVE*!",
+                "tone": "friendly",
+                "min_duration": 4.5,
+                "voice": "इस क्रिसमस ईव पर स्मार्ट मनी हैबिट चुनिए, अभी The Biz Ticker को फॉलो और शेयर कीजिए!",
+                "caption": [
+                    "Is Christmas Eve par",
+                    "*smart money* habit chuno,",
+                    "*The Biz Ticker* follow karo!",
+                ],
+                "image_query": "golden jingle bells christmas",
+                "visual": {"type": "outro", "cta": "Follow @thebizticker 🎄"},
+            },
+        ],
+    }
+
+
+def xmas_story_25dec() -> dict:
+    """One-time Christmas Morning Video Story (Fri 25 Dec 2026, 10:00 IST)."""
+    return {
+        "skip": False,
+        "style": "story",
+        "christmas": True,
+        "lang": "hi",
+        "voice": "female",
+        "story_title": "Christmas Morning Special: 3 Smart Money Gifts for 2027 (25 Dec 2026)",
+        "story_link": "https://thebizticker.local/christmas-morning-2026",
+        "topic": "🎅 MERRY CHRISTMAS · 25 DEC",
+        "source_line": "The Biz Ticker Festive Special",
+        "mood": "bullish",
+        "sector": "economy",
+        "scenes": [
+            {
+                "kicker": "🎅 MERRY CHRISTMAS",
+                "headline": "2027 KE *3 MONEY GIFTS*",
+                "tone": "excited",
+                "min_duration": 4.8,
+                "voice": "मेरी क्रिसमस! सांता आए या ना आए, खुद को 2027 के लिए ये तीन मनी गिफ्ट ज़रूर देना!",
+                "caption": [
+                    "Merry Christmas! *2027* ke liye",
+                    "khud ko ye *3 money*",
+                    "*gifts* zaroor dena!",
+                ],
+                "image_query": "christmas gift box gold",
+                "visual": {
+                    "type": "photo",
+                    "stat": "3 GIFTS",
+                    "note": "Aaj hi resolution lock karo",
+                },
+            },
+            {
+                "kicker": "MONEY CHECKLIST",
+                "headline": "PEACE, *PROTECTION* & GROWTH",
+                "tone": "curious",
+                "min_duration": 8.5,
+                "voice": "पहला, 6 महीने का इमरजेंसी फंड! दूसरा, सही हेल्थ और टर्म इंश्योरेंस! और तीसरा, सैलरी आते ही ऑटोमेटेड एसआईपी!",
+                "caption": [
+                    "1. *6-month* emergency fund",
+                    "2. Health & term *cover*",
+                    "3. Salary day *auto-SIP*!",
+                ],
+                "image_query": "christmas tree lights",
+                "visual": {
+                    "type": "photo",
+                    "bullets": [
+                        "6-month emergency buffer",
+                        "Auto-SIP on salary day",
+                    ],
+                },
+            },
+            {
+                "kicker": "THE BIZ TICKER",
+                "headline": "SAVE & *SHARE* KARO!",
+                "tone": "friendly",
+                "min_duration": 4.5,
+                "voice": "ये स्टोरी सेव कर लो और दोस्तों को भेजो, और ऐसे ही अपडेट्स के लिए The Biz Ticker को फॉलो करो!",
+                "caption": [
+                    "Ye story *save* karo,",
+                    "doston ko bhejo &",
+                    "*The Biz Ticker* follow karo!",
+                ],
+                "image_query": "festive winter city lights",
+                "visual": {"type": "outro", "cta": "Follow @thebizticker 🎅"},
+            },
+        ],
+    }
+
+
+def xmas_reel_25dec() -> dict:
+    """One-time Christmas Wishes Reel (Fri 25 Dec 2026, 09:00 IST) with strong brand integration."""
+    return {
+        "skip": False,
+        "style": "christmas",
+        "christmas": True,
+        "lang": "hi",
+        "voice": "male",
+        "series": "FESTIVE SPECIAL",
+        "story_title": "Merry Christmas 2026 from The Biz Ticker",
+        "story_link": "https://thebizticker.local/merry-christmas-2026",
+        "topic": "🎄 MERRY CHRISTMAS 2026",
+        "cover_badge": "🎄 CHRISTMAS 2026",
+        "cover_stat": "MARKET BAND",
+        "cover_headline": "AAPKI *GROWTH* BAND NAHI!",
+        "cover_sub": "Merry Christmas wishes from The Biz Ticker",
+        "source_line": "The Biz Ticker · Festive Special 2026",
+        "mood": "bullish",
+        "sector": "economy",
+        "share_to_feed": True,
+        "first_comment": "2027 ke liye aapka #1 money goal kya hai? Emergency Fund 🛡️ ya SIP Step-Up 📈? Comment karo 👇🎄",
+        "caption": (
+            "Aaj market band hai, par aapki growth nahi! 🎄\n\n"
+            "Merry Christmas from The Biz Ticker family to yours. 🎅✨\n"
+            "Is tyohaar par Santa ki wishlist ke 3 golden finance wishes:\n"
+            "1. Clear headlines, zero market noise\n"
+            "2. Disciplined compounding over panic trades\n"
+            "3. A calmer, smarter 2027 for your wallet\n\n"
+            "2027 ke liye aapka #1 money goal kya hai — Emergency Fund 🛡️ ya SIP Step-Up 📈? Comment karo 👇\n\n"
+            "Follow @thebizticker 📊 | Education only, not financial advice.\n"
+            "#MerryChristmas #Christmas2026 #TheBizTicker #StockMarketIndia #PersonalFinanceIndia"
+        ),
+        "scenes": [
+            {
+                "kicker": "🎄 CHRISTMAS 2026",
+                "headline": "MARKET BAND, *GROWTH* NAHI!",
+                "tone": "excited",
+                "min_duration": 4.5,
+                "voice": "आज क्रिसमस पर मार्केट बंद है, पर आपकी फाइनेंशियल ग्रोथ नहीं! The Biz Ticker की तरफ से मेरी क्रिसमस!",
+                "caption": [
+                    "Aaj Christmas par market band,",
+                    "par aapki *growth* nahi!",
+                    "Merry Christmas from *The Biz Ticker*!",
+                ],
+                "image_query": "christmas tree lights",
+                "visual": {
+                    "type": "photo",
+                    "stat": "25 DEC",
+                    "note": "Market holiday, smarter mindset",
+                },
+            },
+            {
+                "kicker": "🎅 SANTA'S WISH #1",
+                "headline": "NOISE NAHI, *CLEAR* NEWS",
+                "tone": "curious",
+                "min_duration": 5.0,
+                "voice": "इस क्रिसमस हमारी पहली विश है — हर सुबह कन्फ्यूज़न नहीं, सिर्फ क्रिस्प और क्लियर बिजनेस न्यूज़!",
+                "caption": [
+                    "Pehli wish: har subah",
+                    "confusion nahi, sirf *crisp*",
+                    "aur *clear* business news!",
+                ],
+                "image_query": "golden jingle bells christmas",
+                "visual": {
+                    "type": "photo",
+                    "stat": "ZERO NOISE",
+                    "bullets": ["Daily 60-sec briefings", "Verified numbers only"],
+                },
+            },
+            {
+                "kicker": "🎁 SANTA'S WISH #2",
+                "headline": "PANIC SE *COMPOUNDING*",
+                "tone": "excited",
+                "min_duration": 5.0,
+                "voice": "दूसरी विश — पैनिक ट्रेडिंग छोड़कर पेशेंस और कम्पाउंडिंग की पावर, ताकि आपका पोर्टफोलियो सच में बढ़े!",
+                "caption": [
+                    "Doosri wish: panic chhodo,",
+                    "*patience* aur *compounding* se",
+                    "wealth ko grow karo!",
+                ],
+                "image_query": "santa claus gifts",
+                "visual": {
+                    "type": "photo",
+                    "stat": "LONG TERM",
+                    "note": "Discipline beats holiday hype",
+                },
+            },
+            {
+                "kicker": "✨ 2027 PROMISE",
+                "headline": "HAR *RUPAYE* KA SMART MOVE",
+                "tone": "friendly",
+                "min_duration": 5.0,
+                "voice": "2027 में हम और भी तेज़, आसान और काम की स्टोरीज लाएंगे — ताकि आपका हर रुपया स्मार्टली काम करे!",
+                "caption": [
+                    "*2027* mein aur bhi tez,",
+                    "aasaan aur kaam ki stories —",
+                    "har rupaye ka *smart move*!",
+                ],
+                "image_query": "festive winter city lights",
+                "visual": {
+                    "type": "photo",
+                    "stat": "2027 READY",
+                    "note": "Business news, minus confusion",
+                },
+            },
+            {
+                "kicker": "THE BIZ TICKER",
+                "headline": "MERRY *CHRISTMAS* FAMILY!",
+                "tone": "excited",
+                "min_duration": 5.0,
+                "voice": "2027 के लिए आपका नंबर वन मनी गोल क्या है — इमरजेंसी फंड या एसआईपी स्टेप अप? कमेंट में बताओ और The Biz Ticker को फॉलो करो!",
+                "caption": [
+                    "2027 ka #1 *money goal*?",
+                    "Emergency Fund ya *SIP Step-Up*?",
+                    "Follow *The Biz Ticker*! 🎄",
+                ],
+                "image_query": "christmas gift box gold",
+                "visual": {"type": "outro", "cta": "Merry Christmas · @thebizticker"},
+            },
+        ],
+    }
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Autonomous Reel & Video Story runner for @thebizticker")
     ap.add_argument("--slot", required=True, choices=ALL_SLOTS)
@@ -705,14 +971,26 @@ def main() -> int:
         bt_poster.ENV["SKIP_GIT_PUSH"] = "1"
 
     is_story = args.slot in STORY_SLOTS
+    today_date = now_ist().date()
+
+    # One-time guard: Christmas Eve Story only fires on Thu 24 Dec 2026
+    if args.slot == "1300_xmas" and today_date != dt.date(2026, 12, 24) and not args.dry_run:
+        print(json.dumps({"ok": True, "skipped": True, "reason": f"One-time 24 Dec 2026 Christmas Eve slot (today is {today_date})."}))
+        return 0
+
     ctx = history_context(is_story=is_story)
     if not ctx["gap_ok"] and not args.dry_run and not args.ignore_gap:
         print(json.dumps({"ok": True, "skipped": True, "reason": "Within minimum post gap."}))
         return 0
 
-    if args.slot == "0900":
-        news = bt_poster.fetch_news("Sensex Nifty Indian stock market opening today", limit=25, hide_posted=True)
-        spec = call_gemini(prompt_market_open(ctx, news.get("items", [])))
+    if args.slot == "1300_xmas":
+        spec = xmas_story_24dec()
+    elif args.slot == "0900":
+        if today_date == dt.date(2026, 12, 25):
+            spec = xmas_reel_25dec()
+        else:
+            news = bt_poster.fetch_news("Sensex Nifty Indian stock market opening today", limit=25, hide_posted=True)
+            spec = call_gemini(prompt_market_open(ctx, news.get("items", [])))
     elif args.slot == "1100":
         news = bt_poster.fetch_news("India stock market business corporate results deal today", limit=25, hide_posted=True)
         spec = call_gemini(prompt_news_reel(ctx, news.get("items", [])))
@@ -735,8 +1013,11 @@ def main() -> int:
         news = bt_poster.fetch_news("India business IPO market economy company results", limit=25, hide_posted=True)
         spec = call_gemini(prompt_explainer(ctx, news.get("items", [])))
     elif args.slot == "1000":
-        news = bt_poster.fetch_news("India business stock market breaking news today", limit=20, hide_posted=True)
-        spec = call_gemini(prompt_video_story("1000", ctx, news.get("items", [])))
+        if today_date == dt.date(2026, 12, 25):
+            spec = xmas_story_25dec()
+        else:
+            news = bt_poster.fetch_news("India business stock market breaking news today", limit=20, hide_posted=True)
+            spec = call_gemini(prompt_video_story("1000", ctx, news.get("items", [])))
     else:  # 1600
         news = bt_poster.fetch_news("India IPO allotment listing SEBI DRHP RHP", limit=15, hide_posted=True)
         spec = call_gemini(prompt_video_story("1600", ctx, news.get("items", [])))

@@ -31,6 +31,7 @@ import bt_poster as b  # noqa: E402
 
 ENGINE = HERE / "reel_engine.html"
 VIRAL_ENGINE = HERE / "viral_engine.html"
+CHRISTMAS_ENGINE = HERE / "christmas_engine.html"
 TIKO = HERE / "assets/tiko"
 MUSIC = HERE / "assets/music"
 MUSIC_LOG = HERE / "data/music-log.json"
@@ -358,7 +359,14 @@ def build_html(spec: dict, out_dir: Path) -> Path:
     if logo.exists():
         s["bt_logo"] = data_uri(logo)
     safe_json = json.dumps(s, ensure_ascii=False).replace("</", "<\\/")
-    html = (VIRAL_ENGINE if spec.get("style") == "viral" else ENGINE).read_text().replace("/*SPEC*/{}", safe_json)
+    engine_path = (
+        CHRISTMAS_ENGINE
+        if (spec.get("christmas") or spec.get("style") == "christmas") and CHRISTMAS_ENGINE.exists()
+        else VIRAL_ENGINE
+        if spec.get("style") == "viral"
+        else ENGINE
+    )
+    html = engine_path.read_text().replace("/*SPEC*/{}", safe_json)
     p = out_dir / "reel.html"
     p.write_text(html)
     return p
@@ -391,7 +399,10 @@ def _build_cover_html(spec: dict) -> str:
     s0 = scenes[0] if scenes else {}
     vis0 = s0.get("visual") if isinstance(s0.get("visual"), dict) else {}
 
-    if style == "viral":
+    if spec.get("christmas") or style == "christmas":
+        bg_top, bg_bot, accent, badge_bg, badge_fg = "#062118", "#24080C", "#FACC15", "#B91C1C", "#FFFFFF"
+        default_badge = "🎄 CHRISTMAS 2026"
+    elif style == "viral":
         bg_top, bg_bot, accent, badge_bg, badge_fg = "#0B0F1A", "#111827", "#FACC15", "#FACC15", "#090D16"
         default_badge = f"PAISA SMART · DAY {spec.get('day', '')}".strip(" ·")
     elif mood == "bearish":

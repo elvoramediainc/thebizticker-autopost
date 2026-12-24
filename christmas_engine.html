@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0; padding: 0; width: 1080px; height: 1920px;
+    overflow: hidden; background: #071611;
+    font-family: 'Inter', 'Noto Sans', 'Helvetica Neue', Arial, sans-serif;
+    color: #FFFDF7;
+  }
+  * { box-sizing: border-box; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #bg-grad { position: absolute; inset: 0; }
+  #photo-wrap { position: absolute; inset: 0; overflow: hidden; opacity: 0.72; }
+  #bg-photo {
+    width: 100%; height: 100%; object-fit: cover;
+    transform-origin: center center;
+    filter: contrast(1.08) saturate(1.16) brightness(0.76);
+  }
+  #scrim {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 50% 28%, rgba(250,204,21,0.18), transparent 52%),
+      linear-gradient(180deg, rgba(6,22,16,0.74) 0%, rgba(12,18,16,0.38) 38%, rgba(10,12,14,0.82) 76%, rgba(8,10,12,0.96) 100%);
+  }
+  #lights {
+    position: absolute; top: 0; left: 0; right: 0; height: 110px;
+    display: flex; justify-content: space-around; align-items: flex-start;
+    padding: 0 28px; z-index: 6; pointer-events: none;
+  }
+  .wire {
+    position: absolute; top: 14px; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, rgba(250,204,21,0.2), rgba(250,204,21,0.6), rgba(250,204,21,0.2));
+  }
+  .bulb {
+    width: 24px; height: 34px; border-radius: 50% 50% 56% 56%;
+    margin-top: 16px; position: relative;
+    border-top: 6px solid #1E293B;
+  }
+  #snow { position: absolute; inset: 0; width: 1080px; height: 1920px; z-index: 7; pointer-events: none; }
+  #topbar {
+    position: absolute; top: 96px; left: 60px; right: 60px; z-index: 8;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .brand img { width: 58px; height: 58px; border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
+  .brand-name { font-weight: 900; font-size: 28px; letter-spacing: 2.2px; color: #FFF8E7; text-shadow: 0 2px 12px rgba(0,0,0,0.7); }
+  .badge {
+    padding: 12px 24px; border-radius: 999px;
+    background: linear-gradient(135deg, #B91C1C, #DC2626);
+    border: 2px solid #FACC15; color: #FFFDF7;
+    font-weight: 900; font-size: 23px; letter-spacing: 1.5px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  }
+  #progress {
+    position: absolute; top: 68px; left: 60px; right: 60px; height: 7px;
+    display: flex; gap: 10px; z-index: 9;
+  }
+  .pseg { flex: 1; height: 100%; border-radius: 999px; background: rgba(255,255,255,0.22); overflow: hidden; }
+  .pfill { height: 100%; width: 0%; background: linear-gradient(90deg, #FACC15, #FDE047); }
+  #content {
+    position: absolute; left: 66px; right: 66px; top: 240px; bottom: 420px; z-index: 8;
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 28px;
+  }
+  #kicker {
+    padding: 10px 22px; border-radius: 999px;
+    background: rgba(250,204,21,0.18); border: 2px solid rgba(250,204,21,0.72);
+    color: #FDE047; font-weight: 800; font-size: 26px; letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  #headline {
+    margin: 0; font-weight: 900; font-size: 86px; line-height: 1.03; letter-spacing: -2.2px;
+    color: #FFFFFF; text-shadow: 0 10px 30px rgba(0,0,0,0.78);
+    max-width: 940px;
+  }
+  #card {
+    width: 100%; padding: 34px 36px; border-radius: 30px;
+    background: rgba(8,22,16,0.78); border: 2px solid rgba(250,204,21,0.48);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.52); backdrop-filter: blur(8px);
+  }
+  #stat {
+    font-weight: 900; font-size: 82px; line-height: 1; color: #FACC15;
+    letter-spacing: -2px; margin-bottom: 12px;
+  }
+  #note { font-weight: 700; font-size: 36px; line-height: 1.28; color: #F8FAFC; }
+  .bullet {
+    display: flex; align-items: flex-start; gap: 16px;
+    font-weight: 700; font-size: 34px; line-height: 1.3; color: #F8FAFC;
+    margin-top: 16px;
+  }
+  .bullet:first-child { margin-top: 0; }
+  .bicon { font-size: 34px; line-height: 1.2; flex-shrink: 0; }
+  #tiko-wrap {
+    position: absolute; right: 44px; bottom: 420px; z-index: 8; pointer-events: none;
+  }
+  #tiko-img {
+    width: 225px; height: auto;
+    filter: drop-shadow(0 18px 34px rgba(0,0,0,0.65));
+    transform-origin: center bottom;
+  }
+  #caption-wrap {
+    position: absolute; left: 66px; right: 66px; bottom: 185px; z-index: 9;
+    display: flex; justify-content: center;
+  }
+  #caption-pill {
+    padding: 20px 34px; border-radius: 24px;
+    background: rgba(8,14,12,0.88); border: 2px solid rgba(250,204,21,0.55);
+    font-weight: 800; font-size: 46px; line-height: 1.2; text-align: center;
+    color: #FFFFFF; box-shadow: 0 18px 42px rgba(0,0,0,0.58); max-width: 940px;
+  }
+  #ticker {
+    position: absolute; left: 0; right: 0; bottom: 86px; height: 70px; z-index: 9;
+    background: linear-gradient(90deg, #991B1B, #B91C1C, #991B1B);
+    border-top: 3px solid #FACC15; border-bottom: 3px solid #FACC15;
+    overflow: hidden; display: flex; align-items: center;
+  }
+  #ticker-track {
+    white-space: nowrap; font-weight: 900; font-size: 28px; letter-spacing: 1.6px;
+    color: #FFFDF7;
+  }
+  .gold { color: #FACC15; }
+  .grn { color: #4ADE80; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg-grad"></div>
+  <div id="photo-wrap"><img id="bg-photo" alt=""></div>
+  <div id="scrim"></div>
+  <div id="lights"><div class="wire"></div></div>
+  <canvas id="snow" width="1080" height="1920"></canvas>
+  <div id="progress"></div>
+  <div id="topbar">
+    <div class="brand">
+      <img id="bt-logo" alt="">
+      <div class="brand-name">THE BIZ TICKER</div>
+    </div>
+    <div class="badge" id="badge">🎄 CHRISTMAS SPECIAL</div>
+  </div>
+  <div id="content">
+    <div id="kicker"></div>
+    <h1 id="headline"></h1>
+    <div id="card"></div>
+  </div>
+  <div id="tiko-wrap"><img id="tiko-img" alt=""></div>
+  <div id="caption-wrap"><div id="caption-pill"></div></div>
+  <div id="ticker"><div id="ticker-track"></div></div>
+</div>
+
+<script>
+const SPEC = /*SPEC*/{};
+const SCENES = SPEC.scenes || [];
+const STARTS = [];
+let TOTAL = 0;
+for (const sc of SCENES) {
+  STARTS.push(TOTAL);
+  TOTAL += Number(sc.duration || 4.5);
+}
+
+const COLORS = ['#FACC15', '#EF4444', '#22C55E', '#FFFDF7'];
+const lightsEl = document.getElementById('lights');
+const BULBS = [];
+for (let i = 0; i < 12; i++) {
+  const b = document.createElement('div');
+  b.className = 'bulb';
+  const c = COLORS[i % COLORS.length];
+  b.dataset.color = c;
+  b.style.background = c;
+  lightsEl.appendChild(b);
+  BULBS.push(b);
+}
+
+const progEl = document.getElementById('progress');
+const PFILLS = [];
+for (let i = 0; i < SCENES.length; i++) {
+  const seg = document.createElement('div');
+  seg.className = 'pseg';
+  const fill = document.createElement('div');
+  fill.className = 'pfill';
+  seg.appendChild(fill);
+  progEl.appendChild(seg);
+  PFILLS.push(fill);
+}
+
+const logoEl = document.getElementById('bt-logo');
+if (SPEC.bt_logo) logoEl.src = SPEC.bt_logo;
+else logoEl.style.display = 'none';
+document.getElementById('badge').textContent = (SPEC.cover_badge || SPEC.topic || '🎄 CHRISTMAS SPECIAL').toUpperCase();
+
+const TICKER_TEXT = (SPEC.ticker_text || '🎄 MERRY CHRISTMAS FROM THE BIZ TICKER  ✦  COMPOUNDING ↗  ✦  SMART MONEY ↗  ✦  EMERGENCY FUND ↗  ✦  DISCIPLINED SIP ↗  ✦  WISHING YOU A GREEN 2027 ↗  ✦  ').repeat(3);
+const tickerEl = document.getElementById('ticker-track');
+tickerEl.textContent = TICKER_TEXT;
+
+// Deterministic snowflakes
+const FLAKES = [];
+for (let i = 0; i < 48; i++) {
+  const s = (i * 9301 + 49297) % 233280;
+  const r = s / 233280;
+  FLAKES.push({
+    x: (i * 173.7) % 1080,
+    y0: (i * 319.3) % 1920,
+    speed: 65 + (i % 7) * 22,
+    size: 3.5 + (i % 5) * 2.2,
+    drift: 18 + (i % 4) * 10,
+    phase: r * Math.PI * 2,
+    alpha: 0.35 + (i % 4) * 0.16,
+  });
+}
+
+function esc(s) {
+  return String(s || '').replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+}
+function stars(s) {
+  return esc(s).replace(/\*([^*]+)\*/g, '<span class="gold">$1</span>');
+}
+
+const snowCanvas = document.getElementById('snow');
+const ctx = snowCanvas.getContext('2d');
+const bgGrad = document.getElementById('bg-grad');
+const photoEl = document.getElementById('bg-photo');
+const photoWrap = document.getElementById('photo-wrap');
+const kickerEl = document.getElementById('kicker');
+const hlEl = document.getElementById('headline');
+const cardEl = document.getElementById('card');
+const tikoEl = document.getElementById('tiko-img');
+const tikoWrap = document.getElementById('tiko-wrap');
+const capEl = document.getElementById('caption-pill');
+const capWrap = document.getElementById('caption-wrap');
+
+let lastSceneIdx = -1;
+const BG_THEMES = [
+  'linear-gradient(160deg, #062118 0%, #091311 55%, #24080C 100%)',
+  'linear-gradient(160deg, #28080D 0%, #100E12 55%, #072219 100%)',
+  'linear-gradient(160deg, #081F1A 0%, #11131B 55%, #2B1206 100%)',
+];
+
+function applyScene(idx, sc) {
+  bgGrad.style.background = BG_THEMES[idx % BG_THEMES.length];
+  const imgSrc = sc.image || (sc.visual && sc.visual.image) || '';
+  if (imgSrc) {
+    photoEl.src = imgSrc;
+    photoWrap.style.display = 'block';
+  } else {
+    photoWrap.style.display = 'none';
+  }
+  kickerEl.textContent = sc.kicker || '🎄 CHRISTMAS 2026';
+  hlEl.innerHTML = stars(sc.headline || '');
+  const hlLen = String(sc.headline || '').replace(/\*/g, '').length;
+  hlEl.style.fontSize = (hlLen <= 18 ? 94 : hlLen <= 28 ? 82 : 70) + 'px';
+
+  const v = sc.visual || {};
+  let html = '';
+  if (v.type === 'outro' || v.type === 'follow') {
+    if (v.stat) html += `<div id="stat">${esc(v.stat)}</div>`;
+    html += `<div id="note">${stars(v.note || v.cta || 'Merry Christmas & Happy Investing! 🎄')}</div>`;
+    if (v.bullets && v.bullets.length) {
+      for (const b of v.bullets) html += `<div class="bullet"><span class="bicon">🎁</span><span>${stars(b)}</span></div>`;
+    }
+  } else {
+    if (v.stat) html += `<div id="stat">${esc(v.stat)}</div>`;
+    if (v.note) html += `<div id="note">${stars(v.note)}</div>`;
+    if (v.bullets && v.bullets.length) {
+      const icons = ['🎄', '🔔', '🎁', '⭐'];
+      v.bullets.forEach((b, i) => {
+        html += `<div class="bullet"><span class="bicon">${icons[i % icons.length]}</span><span>${stars(b)}</span></div>`;
+      });
+    }
+  }
+  if (html) {
+    cardEl.innerHTML = html;
+    cardEl.style.display = 'block';
+  } else {
+    cardEl.style.display = 'none';
+  }
+
+  const showTiko = (idx === SCENES.length - 1 || idx === 0) && (SPEC.tiko_outro || SPEC.tiko);
+  if (showTiko) {
+    tikoEl.src = idx === SCENES.length - 1 ? (SPEC.tiko_outro || SPEC.tiko) : SPEC.tiko;
+    tikoWrap.style.display = 'block';
+  } else {
+    tikoWrap.style.display = 'none';
+  }
+}
+
+window.ready = function() { return TOTAL; };
+
+window.render = function(t) {
+  t = Math.max(0, Math.min(TOTAL, Number(t || 0)));
+  let idx = 0;
+  for (let i = 0; i < SCENES.length; i++) {
+    if (t >= STARTS[i]) idx = i;
+  }
+  const sc = SCENES[idx];
+  const dur = Number(sc.duration || 4.5);
+  const local = Math.max(0, t - STARTS[idx]);
+  const p = Math.min(1, local / Math.max(0.1, dur));
+
+  if (idx !== lastSceneIdx) {
+    applyScene(idx, sc);
+    lastSceneIdx = idx;
+  }
+
+  // Smooth Ken Burns zoom on background photo/video frame
+  const zoom = 1.0 + 0.09 * p;
+  const panY = (idx % 2 === 0 ? -18 : 18) * p;
+  photoEl.style.transform = `scale(${zoom.toFixed(4)}) translateY(${panY.toFixed(1)}px)`;
+
+  // Entrance ease for headline & card
+  const ease = 1 - Math.pow(1 - Math.min(1, local / 0.45), 3);
+  kickerEl.style.opacity = ease;
+  kickerEl.style.transform = `translateY(${((1 - ease) * 18).toFixed(1)}px)`;
+  hlEl.style.opacity = ease;
+  hlEl.style.transform = `translateY(${((1 - ease) * 26).toFixed(1)}px)`;
+  cardEl.style.opacity = Math.min(1, Math.max(0, (local - 0.12) / 0.42));
+  cardEl.style.transform = `translateY(${((1 - Math.min(1, Math.max(0, (local - 0.12) / 0.42))) * 30).toFixed(1)}px)`;
+
+  // Gentle joyful bounce on Tiko
+  const bounce = Math.sin(t * 4.2) * 8;
+  tikoEl.style.transform = `translateY(${bounce.toFixed(1)}px) rotate(${(Math.sin(t * 2.1) * 2.5).toFixed(2)}deg)`;
+
+  // Twinkling string lights
+  BULBS.forEach((b, i) => {
+    const glow = 0.55 + 0.45 * Math.sin(t * 5.0 + i * 0.9);
+    b.style.opacity = (0.55 + glow * 0.45).toFixed(2);
+    b.style.boxShadow = `0 0 ${Math.round(14 + glow * 26)}px ${b.dataset.color}`;
+  });
+
+  // Top progress bars
+  PFILLS.forEach((fill, i) => {
+    fill.style.width = (i < idx ? 100 : i === idx ? (p * 100) : 0).toFixed(1) + '%';
+  });
+
+  // Smooth scrolling festive ticker bar
+  const shift = (t * 145) % 1600;
+  tickerEl.style.transform = `translateX(${-shift.toFixed(1)}px)`;
+
+  // Karaoke subtitle chunks
+  const caps = Array.isArray(sc.caption) ? sc.caption : [];
+  if (caps.length) {
+    const vStart = Number(sc.voice_at || 0.25);
+    const vDur = Number(sc.voice_dur || (dur - 0.5));
+    const cp = Math.max(0, Math.min(0.999, (local - vStart) / Math.max(0.2, vDur)));
+    const ci = Math.min(caps.length - 1, Math.floor(cp * caps.length));
+    capEl.innerHTML = stars(caps[ci]);
+    capWrap.style.display = 'flex';
+  } else {
+    capWrap.style.display = 'none';
+  }
+
+  // Deterministic falling snow on canvas
+  ctx.clearRect(0, 0, 1080, 1920);
+  for (const f of FLAKES) {
+    const y = (f.y0 + t * f.speed) % 1980 - 30;
+    const x = f.x + Math.sin(t * 1.4 + f.phase) * f.drift;
+    ctx.beginPath();
+    ctx.arc(x, y, f.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255, 253, 245, ${f.alpha})`;
+    ctx.fill();
+  }
+};
+
+window.render(0);
+</script>
+</body>
+</html>

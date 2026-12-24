@@ -2,8 +2,10 @@ name: The Biz Ticker - Video Stories Auto-Post
 
 on:
   schedule:
-    # 09:40 IST (04:10 UTC) -> live ~10:00 IST - 20s Breaking News Video Story
+    # 09:40 IST (04:10 UTC) -> live ~10:00 IST - 20s Breaking News Video Story (Christmas Morning Story on 25 Dec 2026)
     - cron: "10 4 * * *"
+    # ONE-TIME ONLY: 24 Dec 2026 12:40 IST (07:10 UTC) -> live ~13:00 IST - Christmas Eve Video Story #1
+    - cron: "10 7 24 12 *"
     # 15:40 IST (10:10 UTC) -> live ~16:00 IST - 20s IPO Gyan Video Story
     - cron: "10 10 * * *"
   workflow_dispatch:
@@ -15,6 +17,7 @@ on:
         type: choice
         options:
           - "1000"
+          - "1300_xmas"
           - "1600"
       dry_run:
         description: "Dry run (render only, do not post)"
@@ -53,6 +56,7 @@ jobs:
           else
             case "${{ github.event.schedule }}" in
               "10 4 * * *") echo "id=1000" >> "$GITHUB_OUTPUT" ;;
+              "10 7 24 12 *") echo "id=1300_xmas" >> "$GITHUB_OUTPUT" ;;
               "10 10 * * *") echo "id=1600" >> "$GITHUB_OUTPUT" ;;
               *) echo "id=1000" >> "$GITHUB_OUTPUT" ;;
             esac
