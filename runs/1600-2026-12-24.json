@@ -1,0 +1,72 @@
+{
+  "skip": false,
+  "style": "story",
+  "lang": "hi",
+  "voice": "female",
+  "story_title": "IPO Gyan Story: Shareholder Quota & Employee Discount (24 Dec 2026)",
+  "story_link": "https://thebizticker.local/ipo-gyan/2026-12-24",
+  "topic": "IPO GYAN · 24 Dec 2026",
+  "source_line": "Source: SEBI / NSE / BSE",
+  "mood": "neutral",
+  "sector": "ipo",
+  "scenes": [
+    {
+      "kicker": "IPO GYAN",
+      "headline": "Extra Quota Ka Secret",
+      "tone": "urgent",
+      "min_duration": 4.5,
+      "voice": "क्या आपको पता है कि आईपीओ में एक सीक्रेट एक्स्ट्रा चांस भी मिलता है?",
+      "caption": [
+        "Kya aapko pata hai",
+        "ki IPO mein ek",
+        "secret *extra chance* milta hai?"
+      ],
+      "image_query": "stock market bell ring",
+      "visual": {
+        "type": "photo",
+        "stat": "Shareholder Quota",
+        "note": "RHP se pehle stock hold karo"
+      }
+    },
+    {
+      "kicker": "FULL UPDATE",
+      "headline": "Shareholder & Employee Quota",
+      "tone": "curious",
+      "min_duration": 9.0,
+      "voice": "अगर आरएचपी फाइल होने से पहले पेरेंट कंपनी का एक भी शेयर आपके पास है, तो शेयरहोल्डर कोटा का फायदा मिलेगा! साथ ही, अगर आप एम्प्लॉई हैं तो डिस्काउंट का भी अलग से बेनिफिट मिलता है।",
+      "caption": [
+        "Agar RHP se pehle",
+        "parent share ho *shareholder",
+        "quota* ka fayda milta",
+        "hai! Employees ke liye",
+        "*discount* alag se hai."
+      ],
+      "image_query": "indian stock exchange office",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "Parent share = Extra Quota chance",
+          "Employee discount = Special pricing"
+        ]
+      }
+    },
+    {
+      "kicker": "FOLLOW",
+      "headline": "SAVE & SHARE KARO",
+      "tone": "friendly",
+      "min_duration": 4.5,
+      "voice": "ऐसे ही तेज मार्केट और आईपीओ अपडेट्स रोज पाने के लिए अभी The Biz Ticker को फॉलो करो और शेयर करो!",
+      "caption": [
+        "Aise hi tez market",
+        "aur IPO updates roz",
+        "paane ke liye abhi",
+        "The Biz Ticker ko",
+        "*Follow* karo aur share karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker"
+      }
+    }
+  ]
+}
