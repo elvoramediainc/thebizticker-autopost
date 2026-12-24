@@ -573,6 +573,41 @@ def render_video(page_path: Path, mp4_path: Path, cover_path: Path, cover_t: flo
             page.evaluate(f"window.render({cover_t})")
             page.screenshot(path=str(cover_path), type="jpeg", quality=92)
 
+        # Pre-publish layout overlap QA check on non-Christmas scenes
+        if "christmas_engine" not in page_path.name:
+            overlaps = page.evaluate("""() => {
+                const issues = [];
+                const scenes = [...document.querySelectorAll('.scene')];
+                let t = 0;
+                const sels = ['.kicker', '.head', '.qrec', '.qbig', '.qfoot', '.photo-bullets', '.cap span'];
+                scenes.forEach((sc, idx) => {
+                    const dur = (window.SPEC?.scenes?.[idx]?.duration) || 3.6;
+                    window.render(t + Math.min(dur * 0.65, Math.max(0.5, dur - 0.4)));
+                    const els = sels.flatMap(sel => [...sc.querySelectorAll(sel)]).filter(e => {
+                        const cs = getComputedStyle(e);
+                        const r = e.getBoundingClientRect();
+                        return cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0.1 && r.width > 4 && r.height > 4 && e.textContent.trim().length > 0;
+                    });
+                    for (let i = 0; i < els.length; i++) {
+                        for (let j = i + 1; j < els.length; j++) {
+                            if (els[i].contains(els[j]) || els[j].contains(els[i])) continue;
+                            const a = els[i].getBoundingClientRect();
+                            const b = els[j].getBoundingClientRect();
+                            const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+                            const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+                            if (ox > 6 && oy > 6) {
+                                issues.push(`Scene ${idx + 1}: ${els[i].className} overlaps ${els[j].className} (${Math.round(ox)}x${Math.round(oy)}px)`);
+                            }
+                        }
+                    }
+                    t += dur;
+                });
+                window.render(0);
+                return issues;
+            }""")
+            if overlaps:
+                raise RuntimeError("Layout overlap detected before upload: " + "; ".join(overlaps))
+
         total_frames = max(1, int(round(total * fps)))
         print(f"[render_video] {total:.1f}s @ {fps}fps = {total_frames} frames", file=sys.stderr, flush=True)
         ff_cmd = [
