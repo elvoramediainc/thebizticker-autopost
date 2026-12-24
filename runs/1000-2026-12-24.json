@@ -1,0 +1,73 @@
+{
+  "skip": false,
+  "style": "story",
+  "lang": "hi",
+  "voice": "female",
+  "story_title": "Breaking Story: Top Stocks to Buy Today (24 Dec 2026)",
+  "story_link": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxPRjR3blR0cGNBeW52bktsekFIMVdNT1VVV3RJR0hPcFczTWY4XzhjS0FXbTNUb0ZiRUFwY3ZOM1ZyWEpIMU50ZXduUnNWSTZ6TzRtVmNPS1FQY2lqQnJPd0Nrd3R1MldHblF4RmJoUmhidWFNYzdjQnplV3p5VG1Ha0wtbzlLbzdPS3BIYy1udEtEd3JGbGxRSHB5NDRialBSaUd2eVRPbTZCUXkyMjZPUkRIejZhdl9pSVRYNEVkbjdiQmlLb0lYOV8yZkxNOVJkdVZEWUk1bEVLTm9RbFNuZlNOQUpsTnJ6NUVPbTBUX2FTMG9iV2lFb1NFYmZzcmJ1QUF0UDk2dEhxS1hlYUZYNkNRRDlxNFZlNUtkeEhmQjUyVVFzNVg1dHN4cWtTRUJiU1F3ZnB0aWtINXPSAcACQVVfeXFMUGgzWFlTQll2Sy11ZUxTTjVNdEg0RmhxWjRTdWVzRnlFTDRUdVJiVVpZTG9nV2ZJZFBkejNBcldxT0lLaVBkWEVJWjRLcjRxelhxZHFmeEpiQkxSOGlxS0FNVHE4MVQ0T3dFX3hjNUlkc2J3dEJxRXlDaTVPejhvN25RT2Y2VWhfMGZySlpOdHB0YmZsSnExa3ZDWlZlS1lTMjFTdGxCUlIwMF9EeVotamk2aTNyTm9nVTNsenhRenBCeG5RcnJwWWZrTGJIODNYSl96bUp1cnZMNXFMaHBMS21YWlFOR2JsRlhLWEk3XzZqX3dvMjFURjFMRVZ1RHgtSDAwVkExOTJPbzVLZmVrY0hfVGdlbDdlWVVkcERtU3lpemdHb3RMZzZsbS14ZnlHbFYwUXBtMUZIRV9WZzg4Y20?oc=5",
+  "topic": "BREAKING NEWS · 24 Dec 2026",
+  "source_line": "Source: The Times of India",
+  "mood": "neutral",
+  "sector": "economy",
+  "scenes": [
+    {
+      "kicker": "BREAKING",
+      "headline": "TOP STOCKS TO BUY",
+      "tone": "urgent",
+      "min_duration": 5.0,
+      "voice": "Kya aapko pata hai aaj kaun se top stocks me paisa lagana chahiye?",
+      "caption": [
+        "Kya aapko *pata* hai",
+        "aaj kaun se *stocks*",
+        "me *paisa* lagana chahiye?"
+      ],
+      "image_query": "indian stock market trading desk",
+      "visual": {
+        "type": "photo",
+        "stat": "TOP BUYS",
+        "note": "Dec 24 2026 Picks"
+      }
+    },
+    {
+      "kicker": "FULL UPDATE",
+      "headline": "EXPERT RECOMMENDATIONS OUT",
+      "tone": "curious",
+      "min_duration": 10.0,
+      "voice": "Times of India ne December chubees ke liye nayi stock list jari ki hai. Market me bade gains ke liye is list ko zaroor check karo!",
+      "caption": [
+        "Times of India ne",
+        "*December* chubees ke liye",
+        "nayi *stock list* jari",
+        "ki hai. Market me",
+        "bade *gains* ke liye",
+        "is list ko",
+        "*zaroor* check karo!"
+      ],
+      "image_query": "financial stock market chart",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "New stock recommendations released",
+          "Check top expert lists today"
+        ]
+      }
+    },
+    {
+      "kicker": "FOLLOW",
+      "headline": "SAVE & SHARE KARO",
+      "tone": "friendly",
+      "min_duration": 4.5,
+      "voice": "Aise hi tez market aur IPO updates roz paane ke liye abhi The Biz Ticker ko Follow karo aur share karo!",
+      "caption": [
+        "Aise hi *tez* market",
+        "aur *IPO* updates roz",
+        "paane ke liye The",
+        "Biz Ticker ko *Follow* karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker"
+      }
+    }
+  ]
+}
