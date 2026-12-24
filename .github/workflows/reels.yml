@@ -6,6 +6,8 @@ on:
     - cron: "10 3 * * *"
     # 12:40 IST Wed & Sun (07:10 UTC) -> live ~13:00 IST - Boardroom Buzz (companies, leadership, funding, revenue, products)
     - cron: "10 7 * * 3,0"
+    # 12:40 IST Sat (07:10 UTC) -> live ~13:00 IST - Weekly Company vs Company Debate Reel (Face-Off)
+    - cron: "10 7 * * 6"
     # 16:40 IST (11:10 UTC) -> live ~17:00 IST - Paisa Smart Viral Hindi Checklist
     - cron: "10 11 * * *"
     # 20:10 IST (14:40 UTC) -> live ~20:30 IST - Daily Explainer (puzzle hook)
@@ -21,6 +23,7 @@ on:
           - "0900"
           - "1100"
           - "1300"
+          - "1300_vs"
           - "1700"
           - "1900"
           - "2030"
@@ -67,6 +70,7 @@ jobs:
             case "${{ github.event.schedule }}" in
               "10 3 * * *") echo "id=0900" >> "$GITHUB_OUTPUT" ;;
               "10 7 * * 3,0") echo "id=1300" >> "$GITHUB_OUTPUT" ;;
+              "10 7 * * 6") echo "id=1300_vs" >> "$GITHUB_OUTPUT" ;;
               "10 11 * * *") echo "id=1700" >> "$GITHUB_OUTPUT" ;;
               "40 14 * * *") echo "id=2030" >> "$GITHUB_OUTPUT" ;;
               *) echo "id=0900" >> "$GITHUB_OUTPUT" ;;

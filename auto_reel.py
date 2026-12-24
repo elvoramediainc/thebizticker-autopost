@@ -17,7 +17,7 @@ import bt_reel
 
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
-ALL_SLOTS = ["0900", "1000", "1100", "1300", "1300_xmas", "1600", "1700", "1900", "2030"]
+ALL_SLOTS = ["0900", "1000", "1100", "1300", "1300_vs", "1300_xmas", "1600", "1700", "1900", "2030"]
 STORY_SLOTS = {"1000", "1300_xmas", "1600"}
 
 
@@ -959,6 +959,71 @@ def xmas_reel_25dec() -> dict:
     }
 
 
+VERSUS_PAIRS = [
+    ("Zomato", "Swiggy", "Food delivery & quick commerce"),
+    ("Blinkit", "Zepto", "10-minute delivery battle"),
+    ("TCS", "Infosys", "IT services giants"),
+    ("HDFC Bank", "ICICI Bank", "Private banking titans"),
+    ("Jio", "Airtel", "Telecom empire battle"),
+    ("Tata Motors", "Mahindra", "Indian auto & EV race"),
+    ("Asian Paints", "Birla Opus", "Paint market war"),
+    ("DMart", "Reliance Retail", "Indian retail dominance"),
+    ("IndiGo", "Air India", "Aviation sky battle"),
+    ("Bajaj Finance", "Jio Financial", "NBFC & lending war"),
+    ("PhonePe", "Paytm", "UPI fintech showdown"),
+    ("Nykaa", "Tira", "Beauty & lifestyle retail"),
+]
+
+
+def prompt_versus(ctx: dict, news_items: list[dict]) -> str:
+    today = now_ist().strftime("%d %b %Y")
+    week_num = now_ist().isocalendar()[1]
+    a, b_co, arena = VERSUS_PAIRS[(week_num - 1) % len(VERSUS_PAIRS)]
+    return f"""Create a high-energy, 28-36 SECOND "Company vs Company" Debate Reel spec for @thebizticker (Saturday 1:00 PM IST "FACE-OFF" series).
+Today: {today}
+TODAY'S ASSIGNED RIVALRY (USE THIS EXACT PAIR): {a} vs {b_co} ({arena})
+Recent news context (use confirmed latest numbers where available; otherwise use accurate widely reported FY25/FY26 figures and label clearly e.g. 'FY25'): {json.dumps(news_items[:20], ensure_ascii=False)}
+
+STRICT DEBATE & RETENTION RULES:
+- Total length MUST stay tight: 28-36 seconds (EXACTLY 5 punchy scenes, 9-13 words per scene in "voice"!).
+- Compare **EXACTLY 3 crisp head-to-head numbers** (e.g., #1 Revenue/Scale, #2 Profit/Growth/Valuation, #3 Decisive Moat like Market Share / Stores / Users / Margin).
+- Neutral, balanced comparison — NEVER give buy/sell stock advice!
+- Scene 1 (0-3s hook): Shocking rivalry hook naming both companies + MUST include "logo_query": "{a}".
+- Scene 2 (Metric #1): Side-by-side "versus" card comparing {a} vs {b_co}.
+- Scene 3 (Metric #2): Side-by-side "bars" OR "versus" card + MUST include "logo_query": "{b_co}".
+- Scene 4 (Metric #3): Decisive tie-breaker metric using "photo" (with "image_query") OR "versus".
+- Scene 5 (Tribal Debate CTA): Ask ONE super-easy 1-second comment battle: "Team {a} ya Team {b_co}? Comment mein sirf apna team naam likho!" + "Apne investor dost ko bhejo!" + Follow The Biz Ticker.
+
+{_common_reel_rules()}
+
+Return JSON with:
+- "skip": false
+- "style": "versus"
+- "series": "FACE-OFF"
+- "lang": "hi"
+- "voice": "madhur"
+- "story_title": "Face-Off: {a} vs {b_co} ({today})"
+- "story_link": "https://thebizticker.local/face-off/{now_ist().strftime('%Y-%m-%d')}"
+- "topic": "⚔️ FACE-OFF · {a.upper()} VS {b_co.upper()}"
+- "cover_badge": "⚔️ FACE-OFF"
+- "cover_stat": "{a.upper()} VS {b_co.upper()}"
+- "cover_headline": "ASLI *KING* KAUN HAI?"
+- "cover_sub": "3 numbers that decide {a} vs {b_co}"
+- "first_comment": "Honest vote — Team {a} 🔥 ya Team {b_co} ⚡? Sirf naam comment karo 👇"
+- "source_line": "Sources: Company filings / Public reports"
+- "mood": "neutral"
+- "sector": "economy"
+- "share_to_feed": true
+- "caption": Hinglish caption (Hook + 👇, 3 numbered head-to-head stats for {a} vs {b_co}, "Team {a} ya Team {b_co}? Comment karo 👇", "Follow @thebizticker 📊 | Education only, not financial advice.", 5-6 hashtags including #FaceOff #{a.replace(' ', '')} #{b_co.replace(' ', '')} #TheBizTicker)
+- "scenes": EXACTLY 5 scenes:
+  1. {{"kicker":"⚔️ FACE-OFF","headline":"{a.upper()} *VS* {b_co.upper()}!","tone":"excited","min_duration":3.8,"voice":"...","caption":["...","..."],"logo_query":"{a}","visual":{{"type":"photo","stat":"3 NUMBERS","note":"Asli winner kaun?"}}}}
+  2. {{"kicker":"NUMBER 1 · SCALE","headline":"<4-6 words>","tone":"urgent","min_duration":5.0,"voice":"...","caption":["...","..."],"visual":{{"type":"versus","left":{{"name":"{a}","label":"<metric>","value":"<val>","color":"yel"}},"right":{{"name":"{b_co}","label":"<metric>","value":"<val>","color":"dark"}}}}}}
+  3. {{"kicker":"NUMBER 2 · PROFIT","headline":"<4-6 words>","tone":"excited","min_duration":5.0,"voice":"...","caption":["...","..."],"logo_query":"{b_co}","visual":{{"type":"bars","items":[{{"label":"{a}","value":100,"prefix":"₹","suffix":" Cr"}},{{"label":"{b_co}","value":60,"prefix":"₹","suffix":" Cr"}}]}}}}
+  4. {{"kicker":"NUMBER 3 · MOAT","headline":"<4-6 words>","tone":"curious","min_duration":5.0,"voice":"...","caption":["...","..."],"image_query":"<2-4 clean English visual words for {arena}>","visual":{{"type":"photo","stat":"<decisive stat>","note":"<short comparison>"}}}}
+  5. {{"kicker":"YOUR VOTE","headline":"TEAM *{a.upper()}* YA *{b_co.upper()}*?","tone":"excited","min_duration":4.5,"voice":"...","caption":["...","..."],"visual":{{"type":"outro","cta":"Comment your team · @thebizticker"}}}}
+"""
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Autonomous Reel & Video Story runner for @thebizticker")
     ap.add_argument("--slot", required=True, choices=ALL_SLOTS)
@@ -1001,6 +1066,11 @@ def main() -> int:
             hide_posted=True,
         )
         spec = call_gemini(prompt_boardroom(ctx, news.get("items", [])))
+    elif args.slot == "1300_vs":
+        week_num = now_ist().isocalendar()[1]
+        a, b_co, _ = VERSUS_PAIRS[(week_num - 1) % len(VERSUS_PAIRS)]
+        news = bt_poster.fetch_news(f"{a} {b_co} revenue profit market share India", limit=25, hide_posted=False)
+        spec = call_gemini(prompt_versus(ctx, news.get("items", [])))
     elif args.slot == "1700":
         spec = call_gemini(prompt_viral(ctx))
     elif args.slot == "1900":
