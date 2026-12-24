@@ -92,11 +92,11 @@
   .bullet:first-child { margin-top: 0; }
   .bicon { font-size: 34px; line-height: 1.2; flex-shrink: 0; }
   #tiko-wrap {
-    position: absolute; right: 44px; bottom: 420px; z-index: 8; pointer-events: none;
+    position: absolute; right: 38px; bottom: 416px; z-index: 8; pointer-events: none;
   }
   #tiko-img {
-    width: 225px; height: auto;
-    filter: drop-shadow(0 18px 34px rgba(0,0,0,0.65));
+    width: 268px; height: auto;
+    filter: drop-shadow(0 0 28px rgba(250,204,21,0.42)) drop-shadow(0 18px 34px rgba(0,0,0,0.68));
     transform-origin: center bottom;
   }
   #caption-wrap {
@@ -315,9 +315,16 @@ window.render = function(t) {
   cardEl.style.opacity = Math.min(1, Math.max(0, (local - 0.12) / 0.42));
   cardEl.style.transform = `translateY(${((1 - Math.min(1, Math.max(0, (local - 0.12) / 0.42))) * 30).toFixed(1)}px)`;
 
-  // Gentle joyful bounce on Tiko
-  const bounce = Math.sin(t * 4.2) * 8;
-  tikoEl.style.transform = `translateY(${bounce.toFixed(1)}px) rotate(${(Math.sin(t * 2.1) * 2.5).toFixed(2)}deg)`;
+  // Jolly Santa Tiko animation: entrance pop-in, rhythmic hop with squash-and-stretch, and joyful wave-sway
+  const tikoIn = Math.min(1, local / 0.52);
+  const popScale = tikoIn < 1 ? (0.4 + 0.72 * Math.sin(tikoIn * Math.PI * 0.65)) : 1.0;
+  const hopPhase = Math.abs(Math.sin(t * 4.4));
+  const hopY = -hopPhase * 18;
+  const squashX = 1.0 + (1.0 - hopPhase) * 0.045;
+  const squashY = 1.0 - (1.0 - hopPhase) * 0.045;
+  const swayDeg = Math.sin(t * 3.1) * 5.2;
+  tikoEl.style.transform = `translateY(${hopY.toFixed(1)}px) scale(${(popScale * squashX).toFixed(3)}, ${(popScale * squashY).toFixed(3)}) rotate(${swayDeg.toFixed(2)}deg)`;
+  tikoEl.style.opacity = tikoIn.toFixed(2);
 
   // Twinkling string lights
   BULBS.forEach((b, i) => {
@@ -357,6 +364,26 @@ window.render = function(t) {
     ctx.arc(x, y, f.size, 0, Math.PI * 2);
     ctx.fillStyle = `rgba(255, 253, 245, ${f.alpha})`;
     ctx.fill();
+  }
+
+  // Festive golden sparkles twinkling around Santa Tiko when visible
+  if (tikoWrap.style.display !== 'none') {
+    const cx = 908, cy = 1355;
+    for (let i = 0; i < 6; i++) {
+      const ang = t * 1.1 + i * (Math.PI / 3);
+      const rad = 148 + Math.sin(t * 3.0 + i * 1.7) * 18;
+      const sx = cx + Math.cos(ang) * rad;
+      const sy = cy + Math.sin(ang) * (rad * 0.72);
+      const sz = 5 + 5 * (0.5 + 0.5 * Math.sin(t * 6.5 + i * 1.9));
+      const a = (0.35 + 0.6 * (0.5 + 0.5 * Math.sin(t * 6.5 + i * 1.9))).toFixed(2);
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.rotate(t * 1.6 + i);
+      ctx.fillStyle = `rgba(250, 204, 21, ${a})`;
+      ctx.fillRect(-sz, -sz * 0.22, sz * 2, sz * 0.44);
+      ctx.fillRect(-sz * 0.22, -sz, sz * 0.44, sz * 2);
+      ctx.restore();
+    }
   }
 };
 

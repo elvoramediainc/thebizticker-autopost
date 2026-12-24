@@ -317,8 +317,14 @@ def make_voices(spec: dict, out_dir: Path) -> list[dict]:
 def build_html(spec: dict, out_dir: Path) -> Path:
     mood = spec.get("mood", "neutral")
     s = dict(spec)
-    s["tiko"] = data_uri(TIKO / TIKO_BY_MOOD.get(mood, TIKO_BY_MOOD["neutral"]))
-    s["tiko_outro"] = data_uri(TIKO / "Tiko - Welcome and daily news intro posts.png")
+    santa_tiko = TIKO / "Tiko - Santa Christmas 2026.png"
+    if (spec.get("christmas") or spec.get("style") == "christmas") and santa_tiko.exists():
+        santa_uri = data_uri(santa_tiko)
+        s["tiko"] = santa_uri
+        s["tiko_outro"] = santa_uri
+    else:
+        s["tiko"] = data_uri(TIKO / TIKO_BY_MOOD.get(mood, TIKO_BY_MOOD["neutral"]))
+        s["tiko_outro"] = data_uri(TIKO / "Tiko - Welcome and daily news intro posts.png")
 
     def embed(v):
         if isinstance(v, dict):
@@ -465,10 +471,14 @@ def _build_cover_html(spec: dict) -> str:
         else '<div style="width:62px;height:62px;border-radius:14px;background:#22C55E;"></div>'
     )
 
-    tiko_path = TIKO / TIKO_BY_MOOD.get(mood, TIKO_BY_MOOD["neutral"])
+    santa_tiko = TIKO / "Tiko - Santa Christmas 2026.png"
+    is_xmas = bool(spec.get("christmas") or style == "christmas")
+    tiko_path = santa_tiko if (is_xmas and santa_tiko.exists()) else TIKO / TIKO_BY_MOOD.get(mood, TIKO_BY_MOOD["neutral"])
+    tiko_width = 270 if (is_xmas and santa_tiko.exists()) else 225
+    tiko_glow = "drop-shadow(0 0 28px rgba(250,204,21,0.45)) drop-shadow(0 16px 32px rgba(0,0,0,0.68))" if is_xmas else "drop-shadow(0 16px 32px rgba(0,0,0,0.65))"
     tiko_html = (
-        f'<img src="{data_uri(tiko_path)}" alt="" style="position:absolute;right:68px;bottom:495px;width:225px;height:auto;'
-        f'filter:drop-shadow(0 16px 32px rgba(0,0,0,0.65));opacity:0.96;z-index:2;">'
+        f'<img src="{data_uri(tiko_path)}" alt="" style="position:absolute;right:56px;bottom:490px;width:{tiko_width}px;height:auto;'
+        f'filter:{tiko_glow};opacity:0.98;z-index:2;">'
         if tiko_path.exists()
         else ""
     )
