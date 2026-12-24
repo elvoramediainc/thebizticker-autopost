@@ -169,23 +169,85 @@ def call_gemini(prompt: str) -> dict:
     raise RuntimeError(last_err or "Gemini API failed across all models")
 
 
-def _common_reel_rules() -> str:
-    return """LANGUAGE, ENERGY & VOICE RULES (STRICT):
+INDIAN_HOOK_PATTERNS = [
+    (
+        "Hidden Fact",
+        "Most Indians don't know [fact] about [familiar brand/topic]",
+        "Most Indians don't know ki aapke bank account ka yeh silent charge har saal ₹1,200 kaat raha hai!",
+    ),
+    (
+        "Specific Rupee List",
+        "[Exact count / ₹ amount] things to know before [decision]",
+        "4 CIBIL galtiyan jo ₹5 lakh ke home loan par ₹2 lakh extra interest laga deti hain!",
+    ),
+    (
+        "Cheaper Alternative",
+        "[Free/cheap option] does what [expensive] charges ₹X for",
+        "Direct mutual fund ka ₹0 commission vs Regular plan — 15 saal mein ₹9 lakh ka farq!",
+    ),
+    (
+        "Pattern Interrupt",
+        "Wait — [counter-intuitive claim] (first 1 second)",
+        "Wait — Zomato ne profit double kiya, phir bhi share gira kyun?",
+    ),
+    (
+        "Personal Rupee Breakdown",
+        "Breaking down a ₹XX,000/month salary or real-life rupee impact",
+        "₹70,000 monthly salary in Hyderabad: rent, SIP aur tax ke baad actually kya bachta hai?",
+    ),
+]
+
+HOOK_SLOT_OFFSETS = {
+    "0900": 0,
+    "1000": 1,
+    "1100": 2,
+    "1300": 3,
+    "1300_vs": 3,
+    "1600": 1,
+    "1700": 4,
+    "1900": 0,
+    "2030": 2,
+}
+
+
+def pick_hook_pattern(slot: str) -> tuple[str, str, str]:
+    day_idx = now_ist().timetuple().tm_yday
+    offset = HOOK_SLOT_OFFSETS.get(slot, 0)
+    return INDIAN_HOOK_PATTERNS[(day_idx + offset) % len(INDIAN_HOOK_PATTERNS)]
+
+
+def _hook_patterns_block(slot: str) -> str:
+    primary_name, primary_tpl, primary_ex = pick_hook_pattern(slot)
+    all_lines = "\n".join(
+        f'  {i + 1}. {name}: "{tpl}" (e.g. "{ex}")'
+        for i, (name, tpl, ex) in enumerate(INDIAN_HOOK_PATTERNS)
+    )
+    return f"""FIVE INDIAN HOOK PATTERNS (MANDATORY FOR SCENE 1, COVER & CAPTION HOOK):
+- Assigned primary hook for this slot ({slot}): **{primary_name}** — "{primary_tpl}" (example: "{primary_ex}").
+- Use the assigned primary hook pattern directly whenever the confirmed facts fit naturally. ONLY switch to one of the other 4 patterns below if the story genuinely lacks the data for it (NEVER fall back to a flat news headline):
+{all_lines}
+- Apply the chosen pattern to: (a) Scene 1 "voice" (first 1-2s), (b) Scene 1 "caption", (c) "cover_headline" / "cover_sub", and (d) line 1 of the Instagram "caption". Keep every rupee/number 100% grounded in confirmed facts (never invent figures)."""
+
+
+def _common_reel_rules(slot: str = "1100") -> str:
+    return f"""LANGUAGE, ENERGY & VOICE RULES (STRICT):
 - "lang": "hi"
 - Every scene's "voice" MUST be HIGH-ENERGY, EXPRESSIVE, PUNCHY conversational Devanagari Hindi (10-15 words max per scene so the full reel stays 30-42 seconds for high completion rate! Use '!' and '?', write numbers as digits like 500, 75000, NEVER repeat the same word twice in a row like "कल कल", and ALWAYS write "The Biz Ticker" instead of "@thebizticker" in "voice").
 - FINAL SCENE ENGAGEMENT & FOLLOW CTA (STRICT): Ask ONE easy either/or or number opinion question viewers can answer in 1 second (e.g. "Tumhara CIBIL 750+ hai ya kam?" / "Aaj Nifty green band hoga ya red?" / "TCS ya Infosys — kiska risk zyada?"), plus a specific-person share hook ("Apne us dost ko bhejo jo...") and Follow CTA to The Biz Ticker. NEVER ask for fake DM keywords like "Comment SALARY" because there is no manual checklist sender!
 - Use "tone": "excited" or "urgent" on hooks and big numbers so the delivery is loud and energetic!
 - Every scene's "caption" (on-screen karaoke subtitles) MUST be an EXACT WORD-FOR-WORD Romanised Hinglish transcription of "voice", grouped into balanced 3-5 word phrase strings (e.g. ["Pehli *salary* aate hi", "ye *3 kaam* karo!"] — NEVER 1 word per array item, NEVER more than 5 words in one chunk, NEVER shorten or summarize the spoken sentence!).
 - Instagram "caption" MUST be Romanised Hinglish with clean line breaks:
-  1. Hook line (<=90 chars, 1 emoji, number + contradiction)
+  1. Hook line (<=90 chars, 1 emoji, using the assigned Indian hook pattern below)
   2. 2-4 crisp Hinglish lines with searchable facts/numbers (no buy/sell advice)
   3. One easy either/or comment question ending with 👇
   4. "Follow @thebizticker 📊 | Not financial advice."
   5. "Source: <publisher>"
   6. 4-6 specific hashtags (e.g. #StockMarketIndia #Nifty50 #ShareMarketHindi #TheBizTicker)
 
+{_hook_patterns_block(slot)}
+
 HOOK & COVER RULES (STRICT):
-- Scene 1 (0-2s) MUST open with a sharp number, contradiction, or curiosity-gap hook (e.g. "Sensex 600 points kyun gira?" or "Profit bada, par share price kyun gira?").
+- Scene 1 (0-2s) MUST open with the assigned Indian hook pattern above (sharp number, contradiction, or curiosity gap — NEVER a flat headline).
 - NEVER put "Save & Share", "Save for quick reference", "Share with fellow traders", or follow CTAs on Scene 1 or the cover image. Move ALL Save / Share / Follow CTAs strictly to the FINAL scene only.
 - Also include these top-level JSON fields for the dedicated high-CTR Instagram Explore cover thumbnail + first comment engagement:
   * "cover_badge": short 2-3 word label (e.g. "MARKET OPEN", "BIG MOVE", "EXPLAINER")
@@ -197,7 +259,7 @@ HOOK & COVER RULES (STRICT):
 
 IMAGES + STOCK VIDEOS RULE (PEXELS / PIXABAY):
 - Include "image_query" (2-4 clean, visual English stock-video keywords, e.g. "stock market ticker", "indian rupee cash", "mumbai skyline office", "young professional laptop", "credit card payment") on EVERY scene that shows a photo/video background — avoid obscure company names or historical crash terms.
-- Use "visual": {"type":"photo","stat":"<actual figure>","note":"<4-6 word Hinglish takeaway>","bullets":["<real fact 1>","<real fact 2>"]} so the real stock visual and text appear balanced in the SAME frame."""
+- Use "visual": {{"type":"photo","stat":"<actual figure>","note":"<4-6 word Hinglish takeaway>","bullets":["<real fact 1>","<real fact 2>"]}} so the real stock visual and text appear balanced in the SAME frame."""
 
 
 def prompt_market_open(ctx: dict, news_items: list[dict]) -> str:
@@ -209,7 +271,7 @@ Recent India market news: {json.dumps(news_items[:20], ensure_ascii=False)}
 
 Pick the biggest Sensex/Nifty market-open drivers today (levels, FII/DII flows, GIFT Nifty, global cues, key sectors/stocks in focus). Use ONLY confirmed numbers from the news items.
 
-{_common_reel_rules()}
+{_common_reel_rules("0900")}
 
 Return JSON with:
 - "skip": false
@@ -241,7 +303,7 @@ Recent India news: {json.dumps(news_items[:20], ensure_ascii=False)}
 
 Pick ONE number-heavy India business/corporate/economy story from the last 24h not already posted today. Use ONLY confirmed numbers.
 
-{_common_reel_rules()}
+{_common_reel_rules("1100")}
 
 Return JSON with:
 - "skip": false
@@ -308,6 +370,7 @@ Return JSON with:
   - "caption": array of balanced 3-5 word Romanised Hinglish phrase strings (e.g. ["Pehli *salary* aate hi", "ye *3 kaam* karo!"] — NEVER 1 word per array item!)
   - "image_query": optional 2-4 clean visual English stock-video keywords (e.g. "indian rupee cash", "young professional laptop", "mumbai skyline") on key scenes
   - "visual": JSON object using viral_engine.html animated graphic types ONLY (title, number, gauge, hbars, bars, stack, chips, flow, site, check, follow, next) — crisp bold vector graphics & animated charts matching the viral reference style!
+  {_hook_patterns_block("1700")}
   REQUIRED SCENE FLOW (FAST INTRO -> STRAIGHT INTO POINT #1 -> REAL OPINION QUESTION -> CLIFFHANGER):
   - Scene 1: "title" ({{"type":"title","badge":"DAY {day_num}","big":"3-4 WORDS MAX","size":170,"color":"yel","sub":"<5-7 word sharp Hindi hook with number/curiosity>","card":"yel"}}) — combine the DAY {day_num} badge and sharp hook into this SINGLE fast intro scene, then jump IMMEDIATELY to Point #1! Do NOT add separate "day", "tiko_intro", or "save" intro filler scenes.
   - Scenes 2 to 6: 4-5 crisp animated points using ONLY these exact JSON schemas:
@@ -334,7 +397,7 @@ Recent India IPO/startup news: {json.dumps(news_items[:20], ensure_ascii=False)}
 
 Pick ONE high-interest Indian IPO, startup funding, or valuation story from the last 24h (include searchable details: issue size / funding amount, price band / valuation, investors, business model). Use ONLY confirmed numbers.
 
-{_common_reel_rules()}
+{_common_reel_rules("1900")}
 
 Return JSON with:
 - "skip": false
@@ -378,7 +441,7 @@ Recent news: {json.dumps(news_items[:25], ensure_ascii=False)}
 
 Use ONLY confirmed numbers, names, and companies from the news items above. No buy/sell advice.
 
-{_common_reel_rules()}
+{_common_reel_rules("1300")}
 
 MANDATORY VISUAL MIX (REQUIRED):
 - Scene 1 (0-2s hook): Surprising number/question hook + MUST include "logo_query": "<Exact Company Name>" so the official company logo shows cleanly!
@@ -452,7 +515,7 @@ Recent India news (tie the concept to a relevant hook if one fits): {json.dumps(
 
 Use ONLY confirmed numbers from the news items or clearly labeled illustrative examples (e.g. '₹100 Cr example'). No buy/sell advice.
 
-{_common_reel_rules()}
+{_common_reel_rules("2030")}
 
 Return JSON with:
 - "skip": false
@@ -499,6 +562,8 @@ Past stories (DO NOT repeat): {json.dumps(ctx.get('past_stories', []))}
 Recent India news: {json.dumps(news_items[:15], ensure_ascii=False)}
 
 {focus}
+{_hook_patterns_block(slot)}
+
 STRICT STRUCTURE (EXACTLY 3 SCENES, TOTAL DURATION MUST BE ~18-20 SECONDS):
 - Scene 1 (~5s): Hook (stop-scroll Hindi hook + ask to watch till end / save)
 - Scene 2 (~10s): The core {'breaking news' if is_breaking else 'IPO gyan'} with a real internet photo ("image_query") + 2 crisp bullets in the SAME frame
@@ -994,7 +1059,7 @@ STRICT DEBATE & RETENTION RULES:
 - Scene 4 (Metric #3): Decisive tie-breaker metric using "photo" (with "image_query") OR "versus".
 - Scene 5 (Tribal Debate CTA): Ask ONE super-easy 1-second comment battle: "Team {a} ya Team {b_co}? Comment mein sirf apna team naam likho!" + "Apne investor dost ko bhejo!" + Follow The Biz Ticker.
 
-{_common_reel_rules()}
+{_common_reel_rules("1300_vs")}
 
 Return JSON with:
 - "skip": false

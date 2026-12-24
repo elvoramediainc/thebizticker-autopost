@@ -145,7 +145,53 @@ def call_gemini(prompt: str) -> dict:
     raise RuntimeError(last_err or "Gemini API failed across all models")
 
 
-def build_prompt(slot_cfg: dict, news_items: list[dict], used_today: list[str]) -> str:
+INDIAN_HOOK_PATTERNS = [
+    (
+        "Hidden Fact",
+        "Most Indians don't know [fact] about [familiar brand/topic]",
+        "Most Indians don't know ki aapke bank account ka yeh silent charge har saal ₹1,200 kaat raha hai!",
+    ),
+    (
+        "Specific Rupee List",
+        "[Exact count / ₹ amount] things to know before [decision]",
+        "4 CIBIL galtiyan jo ₹5 lakh ke home loan par ₹2 lakh extra interest laga deti hain!",
+    ),
+    (
+        "Cheaper Alternative",
+        "[Free/cheap option] does what [expensive] charges ₹X for",
+        "Direct mutual fund ka ₹0 commission vs Regular plan — 15 saal mein ₹9 lakh ka farq!",
+    ),
+    (
+        "Pattern Interrupt",
+        "Wait — [counter-intuitive claim] (first 1 second)",
+        "Wait — Zomato ne profit double kiya, phir bhi share gira kyun?",
+    ),
+    (
+        "Personal Rupee Breakdown",
+        "Breaking down a ₹XX,000/month salary or real-life rupee impact",
+        "₹70,000 monthly salary in Hyderabad: rent, SIP aur tax ke baad actually kya bachta hai?",
+    ),
+]
+
+HOOK_SLOT_OFFSETS = {"0900": 0, "1200": 2, "1400": 4}
+
+
+def _hook_patterns_block(slot_name: str) -> str:
+    day_idx = now_ist().timetuple().tm_yday
+    offset = HOOK_SLOT_OFFSETS.get(slot_name, 0)
+    primary_name, primary_tpl, primary_ex = INDIAN_HOOK_PATTERNS[(day_idx + offset) % len(INDIAN_HOOK_PATTERNS)]
+    all_lines = "\n".join(
+        f"   {i + 1}. {name}: \"{tpl}\" (e.g. \"{ex}\")"
+        for i, (name, tpl, ex) in enumerate(INDIAN_HOOK_PATTERNS)
+    )
+    return (
+        f"Assigned primary Indian hook pattern for this slot ({slot_name}): **{primary_name}** — \"{primary_tpl}\" (e.g. \"{primary_ex}\").\n"
+        "   Use the assigned pattern directly whenever the confirmed facts fit; otherwise pick the best fit from all 5 patterns below (NEVER use a flat news headline):\n"
+        f"{all_lines}"
+    )
+
+
+def build_prompt(slot_cfg: dict, news_items: list[dict], used_today: list[str], slot_name: str = "0900") -> str:
     today_str = now_ist().strftime("%d %b %Y")
     return f"""You are the auto-poster for @thebizticker, an Indian business & stock market news Instagram account.
 Today's date (IST): {today_str}
@@ -181,8 +227,9 @@ Instructions:
    - "story_title": exact "title" of the chosen news item
    - "story_link": exact "link" of the chosen news item
    - "share_to_facebook": true
+   - {_hook_patterns_block(slot_name)}
    - "caption": hook-first caption with these lines in order:
-       1. Hook line (<=90 chars, why it matters or surprising true number, max 1 emoji, don't start with legal company name)
+       1. Hook line (<=90 chars, using the assigned Indian hook pattern above, max 1 emoji, don't start with legal company name)
        2. Blank line, then 2-3 short simple lines on what happened and what it means (no financial advice)
        3. Blank line, then one easy comment question ending with 👇
        4. Blank line, then "Follow @thebizticker for market news, explained simply 📊"
@@ -217,7 +264,7 @@ def main() -> int:
         print(json.dumps({"ok": True, "skipped": True, "reason": "No unposted news items found."}))
         return 0
 
-    spec = call_gemini(build_prompt(slot_cfg, items, used_today))
+    spec = call_gemini(build_prompt(slot_cfg, items, used_today, slot_name=args.slot))
     if spec.get("skip"):
         print(json.dumps({"ok": True, "skipped": True, "reason": spec.get("reason", "Skipped by model")}))
         return 0
