@@ -1,0 +1,124 @@
+{
+  "skip": false,
+  "lang": "hi",
+  "voice": "male",
+  "story_title": "Stock market outlook today, Dec 24: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues - Livemint",
+  "story_link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQM2Y2MkNZcC1lcDVLUkc2dE5Ocy1xcXRYb0EzdHVxenphS0tXa1NuUDdCbk1KbUduUGdoOUdlUDVMYUNnQ3U5eEd6Y2t0U0RDRnFvUHlFLWdZdmdwTUNfMXBRUkhJeGNyOTVJd3B0dVR3bXJxbS1VSGd2c1hQRGJidHptbkhybGRuaF8zWTRBckQ4dnI0SnlmZFN0VnFBLVFVcEFPVHVtOG5xWU1IbjlzbUdiWWNYbk1Pcnhta2VyV0RRVU04V0JRQ3JENmc2MjV5c3JaeEtXWDBLYVpCUG9tZmxGNERvLVpGOC1xSV9YVXVDWnQ3c1ZxN3Nya29iQmJOaW1lYdIBigJBVV95cUxNVmlRZmdSZG9wSGp5LVhZRU1fblh5SV94c0pxRWk5YUs5a0hqLTdoSlpUNmFPUzJxYm44N2F1MkVSbkZtNFBsUEZGMjlMVGpySi1vdGZDYUZRYjhDU1paY3RPWFVEODRtaFJZLWFFWC14SExQdmxoMWl5UkFfeWgtbkZZcjBKc05xMVlwemtldUUtaU0tX3k3S2tjVEthc2kzdVpDZ05icGRKekRwSjRqREJCd3Z5R3JyTFlLdUo2Vm5ycGUtMWlqNzNXZ0NjYlh4LUpDSnBjOGRWcmxBV3N2OTJ5TXNUSjJKY1A4VjBvRTFyN0NYakZSUnFFYkVBS3NLMWhIS1FXNW9Ddw?oc=5",
+  "topic": "Market Open · 24 Dec 2026",
+  "source_line": "Source: Livemint",
+  "mood": "neutral",
+  "sector": "economy",
+  "share_to_feed": true,
+  "caption": "GIFT Nifty kya signal de raha hai aaj? 🚨 Market Open Highlights:\n• GIFT Nifty signals flat start for Sensex and Nifty 📊\n• Benchmarks closed marginally higher yesterday (Sensex +0.16%)\n• Global cues mixed as Asian markets rally following Wall Street Aaj market green band hoga ya red? Comment me batao 👇\nFollow @thebizticker 📊 | Not financial advice.\nSource: Livemint #StockMarketIndia #Nifty50 #ShareMarketHindi #GIFTNifty #TheBizTicker",
+  "cover_badge": "MARKET OPEN",
+  "cover_stat": "FLAT START",
+  "cover_headline": "GIFT Nifty *Kya Signal* De Raha Hai?",
+  "cover_sub": "Sensex aur Nifty ka aaj ka setup dekho!",
+  "first_comment": "Aaj market green band hoga ya red? Green 💚 ya Red 🔴 batao 👇",
+  "scenes": [
+    {
+      "kicker": "MARKET OPEN 24 DEC",
+      "headline": "GIFT Nifty *Flat Start* Cues!",
+      "tone": "excited",
+      "min_duration": 3.5,
+      "voice": "GIFT Nifty kya signal de raha hai aaj?",
+      "caption": [
+        "GIFT Nifty kya signal",
+        "de raha hai aaj?"
+      ],
+      "image_query": "stock market ticker india",
+      "visual": {
+        "type": "photo",
+        "stat": "25,500+",
+        "note": "GIFT Nifty signals flat start",
+        "bullets": [
+          "Cautious opening expected",
+          "Global cues mixed"
+        ]
+      }
+    },
+    {
+      "kicker": "YESTERDAY'S CLOSE",
+      "headline": "Benchmarks Closed *Marginally Higher*!",
+      "tone": "urgent",
+      "min_duration": 3.5,
+      "voice": "Kal Sensex zero point one six percent up tha!",
+      "caption": [
+        "Kal Sensex zero point",
+        "one six percent up tha!"
+      ],
+      "image_query": "mumbai stock exchange building",
+      "visual": {
+        "type": "photo",
+        "stat": "+0.16%",
+        "note": "Sensex closed higher yesterday",
+        "bullets": [
+          "Sensex gained 0.16%",
+          "Nifty 50 up 0.24%"
+        ]
+      }
+    },
+    {
+      "kicker": "GLOBAL CUES",
+      "headline": "Asian Markets Rally *After Wall Street*!",
+      "tone": "excited",
+      "min_duration": 3.5,
+      "voice": "Wall Street ke baad Asian markets mein bhi tezi hai!",
+      "caption": [
+        "Wall Street ke baad",
+        "Asian markets mein tezi!"
+      ],
+      "image_query": "financial district skyscrapers",
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "icon": "📈",
+            "text": "Nikkei & Kospi rise"
+          },
+          {
+            "icon": "⚡",
+            "text": "Wall Street positive momentum"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "TODAY'S OUTLOOK",
+      "headline": "Caution Ahead *Before Holidays*!",
+      "tone": "serious",
+      "min_duration": 3.5,
+      "voice": "Holiday se pehle cautious opening dekhne ko mil sakti hai!",
+      "caption": [
+        "Holiday se pehle cautious",
+        "opening mil sakti hai!"
+      ],
+      "image_query": "trader watching screens",
+      "visual": {
+        "type": "photo",
+        "stat": "CAUTIOUS",
+        "note": "Holiday mood limits big bets",
+        "bullets": [
+          "Low volume expected",
+          "Stock specific action likely"
+        ]
+      }
+    },
+    {
+      "kicker": "ENGAGEMENT",
+      "headline": "What Is Your *Prediction*?",
+      "tone": "friendly",
+      "min_duration": 4.0,
+      "voice": "Aaj market green band hoga ya red? The Biz Ticker ko follow karo!",
+      "caption": [
+        "Aaj market green ya",
+        "red? Follow The Biz Ticker!"
+      ],
+      "image_query": "smartphone stock trading app",
+      "visual": {
+        "type": "outro",
+        "cta": "Save, Share & Follow @thebizticker"
+      }
+    }
+  ]
+}
