@@ -1,0 +1,71 @@
+{
+  "skip": false,
+  "style": "story",
+  "christmas": true,
+  "lang": "hi",
+  "voice": "female",
+  "story_title": "Christmas Eve Special: Santa's Secret = Compounding (24 Dec 2026)",
+  "story_link": "https://thebizticker.local/christmas-eve-2026",
+  "topic": "🎄 CHRISTMAS EVE · 24 DEC",
+  "source_line": "The Biz Ticker Festive Special",
+  "mood": "bullish",
+  "sector": "economy",
+  "scenes": [
+    {
+      "kicker": "🎄 CHRISTMAS EVE",
+      "headline": "SANTA KA *ASLI SECRET* KYA?",
+      "tone": "excited",
+      "min_duration": 4.8,
+      "voice": "सांता एक रात में दुनिया घूम लेता है, पर वेल्थ का असली जादू एक रात में नहीं होता!",
+      "caption": [
+        "Santa ek raat mein",
+        "ghoome par *wealth* ek",
+        "raat mein kabhi nahi banti!"
+      ],
+      "image_query": "christmas tree lights",
+      "visual": {
+        "type": "photo",
+        "stat": "1% DAILY",
+        "note": "Compounding ka festive magic"
+      }
+    },
+    {
+      "kicker": "COMPOUNDING GIFT",
+      "headline": "CHHOTI *SIP*, BADA GIFT",
+      "tone": "curious",
+      "min_duration": 8.2,
+      "voice": "जैसे जिंगल बेल्स की एक धुन बड़ा माहौल बनाती है, वैसे ही रोज़ का छोटा निवेश समय के साथ कम्पाउंड होकर बड़ा गिफ्ट बनता है!",
+      "caption": [
+        "Jingle bells ki tarah",
+        "chhoti *SIP* time ke",
+        "saath *compound* hokar bada",
+        "gift ban jaati hai!"
+      ],
+      "image_query": "santa claus gifts",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "Time beats timing",
+          "Consistency = best gift"
+        ]
+      }
+    },
+    {
+      "kicker": "THE BIZ TICKER",
+      "headline": "MERRY *CHRISTMAS EVE*!",
+      "tone": "friendly",
+      "min_duration": 4.5,
+      "voice": "इस क्रिसमस ईव पर स्मार्ट मनी हैबिट चुनिए, अभी The Biz Ticker को फॉलो और शेयर कीजिए!",
+      "caption": [
+        "Is Christmas Eve par",
+        "*smart money* habit chuno",
+        "*The Biz Ticker* follow karo!"
+      ],
+      "image_query": "golden jingle bells christmas",
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker 🎄"
+      }
+    }
+  ]
+}
