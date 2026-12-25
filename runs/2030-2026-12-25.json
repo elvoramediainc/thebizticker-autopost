@@ -1,0 +1,197 @@
+{
+  "skip": false,
+  "style": "explainer",
+  "lang": "hi",
+  "voice": "male",
+  "concept": "Free Cash Flow vs Accounting Profit",
+  "story_title": "Explainer: Free Cash Flow vs Accounting Profit (25 Dec 2026)",
+  "story_link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPei10cHU2bGRWZU1PVW5iajFTWUVpYlRqQ2htQXppZDRLcVVyY09QMzhmRGJKRkJUcHEwUDNBangtLXFBVnY0SWZIYnRUc0x5TFY5Rm40RXJTWGpBUjI1bk9jTVhuMTBvNWRSY3lvR3Znd2JWSnlfMnQwYUtocFBNT21Rdw?oc=5",
+  "topic": "Explainer · Corporate Finance",
+  "source_line": "Sources: Kotak Neo · 25 Dec 2026",
+  "mood": "neutral",
+  "sector": "FINANCE",
+  "share_to_feed": true,
+  "cover_badge": "EXPLAINER",
+  "cover_stat": "PROFIT vs CASH",
+  "cover_headline": "Profit *Asli Hai* Ya Sirf Paper Par?",
+  "cover_sub": "Free Cash Flow aur Accounting Profit ka bada sach samjho!",
+  "first_comment": "Tumhare hisaab se zyada zaroori kya hai — Profit ya Cash? Cash 💵 ya Profit 📊",
+  "caption": "2 bade sach jo har investor ko Free Cash Flow vs Accounting Profit ke baare mein pata hone chahiye! Accounting profit paper par dikhta hai, par free cash flow asli bank balance hai jo company ke paas bachta hai. Tumhare hisaab se zyada zaroori kya hai — Profit ya Cash? 👇 Follow @thebizticker 📊 | Not financial advice.\nSource: Kotak Neo #StockMarketIndia #FreeCashFlow #AccountingProfit #TheBizTicker #Investing101 #ShareMarketHindi",
+  "scenes": [
+    {
+      "bg": "black",
+      "kicker": "THE BIZ TICKER",
+      "headline": "2 *Bade Sach* Jo Har Investor Ko Pata Ho!",
+      "source": "Kotak Neo",
+      "tone": "excited",
+      "min_duration": 6.0,
+      "voice": "२ ऐसी चीजें जो हर निवेशक को अकाउंटिंग प्रॉफिट और फ्री कैश फ्लो के बारे में पता होनी चाहिए!",
+      "caption": [
+        "2 aisi cheezein jo",
+        "har investor ko accounting",
+        "profit aur free cash",
+        "flow ke baare mein",
+        "pata honi chahiye!"
+      ],
+      "image_query": "stock market profit loss data",
+      "visual": {
+        "type": "photo",
+        "stat": "2 RULES",
+        "note": "Profit vs Cash",
+        "bullets": [
+          "Paper profit vs Real cash",
+          "Know what drives stock value"
+        ]
+      }
+    },
+    {
+      "bg": "blue",
+      "kicker": "STEP ONE",
+      "headline": "Accounting Profit *Sirf Paper* Par Hai!",
+      "source": "Kotak Neo",
+      "tone": "curious",
+      "min_duration": 6.0,
+      "voice": "पहला सच! अकाउंटिंग प्रॉफिट बस कागज़ पर दिखता है, इसमें उधार की बिक्री भी शामिल होती है।",
+      "caption": [
+        "Pehla sach! Accounting profit",
+        "bas paper par dikhta",
+        "hai ismein udhaar ki",
+        "sales bhi shamil hoti hain."
+      ],
+      "image_query": "financial statement balance sheet",
+      "visual": {
+        "type": "versus",
+        "left": {
+          "name": "Net Profit",
+          "label": "Paper Record",
+          "value": "₹1,000 Cr",
+          "color": "yel"
+        },
+        "right": {
+          "name": "Actual Cash",
+          "label": "In Bank",
+          "value": "₹200 Cr",
+          "color": "dark"
+        }
+      }
+    },
+    {
+      "bg": "paper",
+      "kicker": "STEP TWO",
+      "headline": "Free Cash Flow *Asli Bank* Balance Hai!",
+      "source": "Kotak Neo",
+      "tone": "excited",
+      "min_duration": 6.0,
+      "voice": "दूसरा सच! फ्री कैश फ्लो वह असली पैसा है जो खर्चों और कैपिटल एक्सपेंडिचर के बाद बैंक में बचता है!",
+      "caption": [
+        "Doosra sach! Free cash",
+        "flow woh asli paisa",
+        "hai jo kharche aur",
+        "capex ke baad bank",
+        "mein bachta hai!"
+      ],
+      "image_query": "indian rupee currency cash",
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": "Operating Cash",
+            "value": 1500,
+            "prefix": "₹",
+            "suffix": " Cr"
+          },
+          {
+            "label": "Free Cash Flow",
+            "value": 800,
+            "prefix": "₹",
+            "suffix": " Cr"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "blue",
+      "kicker": "WHY IT MATTERS",
+      "headline": "Kyun *Dono* Ko Dekhna Hai Zaroori?",
+      "source": "Kotak Neo",
+      "tone": "urgent",
+      "min_duration": 6.0,
+      "voice": "क्योंकि कई कंपनियों का प्रॉफिट हाई होता है पर कैश फ्लो जीरो, जो कि एक बड़ा रेड फ्लैग है!",
+      "caption": [
+        "Kyunki kai companies ka",
+        "profit high hota hai",
+        "par cash flow zero",
+        "jo ki ek bada",
+        "red flag hai!"
+      ],
+      "image_query": "corporate office meeting analytics",
+      "visual": {
+        "type": "strike",
+        "not": "Sirf high net profit dekhna",
+        "but": "Free cash flow check karna",
+        "highlight": 2,
+        "reveal_at": 2.2
+      }
+    },
+    {
+      "bg": "black",
+      "kicker": "THE BIZ TICKER",
+      "headline": "Aaj Hi Apne *Portfolio* Ko Check Karo!",
+      "source": "Kotak Neo",
+      "tone": "excited",
+      "min_duration": 6.0,
+      "voice": "अभी अपने स्टॉक्स की एनुअल रिपोर्ट खोलो और देखो कि कैश फ्लो प्रॉफिट के बराबर है या नहीं!",
+      "caption": [
+        "Abhi apne stocks ki",
+        "annual report kholo aur",
+        "dekho ki cash flow",
+        "profit ke barabar",
+        "hai ya nahi!"
+      ],
+      "image_query": "laptop stock trader analytics",
+      "visual": {
+        "type": "formula",
+        "parts": [
+          "Operating Cash",
+          "Capex",
+          "Free Cash Flow"
+        ],
+        "ops": [
+          "−",
+          "="
+        ],
+        "result": "₹ Real Cash",
+        "result_label": "True Strength",
+        "note": "Always check cash flow!"
+      }
+    },
+    {
+      "bg": "black",
+      "kicker": "THE BIZ TICKER",
+      "headline": "Cash *Ya* Profit — Kya Hai Behtar?",
+      "source": "Kotak Neo",
+      "tone": "excited",
+      "min_duration": 6.0,
+      "voice": "तुम्हारे हिसाब से ज्यादा जरूरी क्या है? नीचे कमेंट करो, अपने निवेशक दोस्त को भेजो, और The Biz Ticker को फॉलो करो!",
+      "caption": [
+        "Tumhare hisaab se zyada",
+        "zaroori kya hai? Niche",
+        "comment karo, apne investor",
+        "dost ko bhejo aur",
+        "The Biz Ticker",
+        "ko follow karo!"
+      ],
+      "image_query": "smartphone social media share icon",
+      "visual": {
+        "type": "question",
+        "text": "Cash 💵 ya Profit 📊 — Kisko doge priority?",
+        "recap": [
+          "Accounting profit shows paper earnings",
+          "Free cash flow shows actual liquidity",
+          "Always verify both before investing"
+        ],
+        "disclaimer": "Not financial advice."
+      }
+    }
+  ]
+}
