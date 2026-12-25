@@ -1,0 +1,70 @@
+{
+  "skip": false,
+  "style": "story",
+  "christmas": true,
+  "lang": "hi",
+  "voice": "female",
+  "story_title": "Christmas Morning Special: 3 Smart Money Gifts for 2027 (25 Dec 2026)",
+  "story_link": "https://thebizticker.local/christmas-morning-2026",
+  "topic": "🎅 MERRY CHRISTMAS · 25 DEC",
+  "source_line": "The Biz Ticker Festive Special",
+  "mood": "bullish",
+  "sector": "economy",
+  "scenes": [
+    {
+      "kicker": "🎅 MERRY CHRISTMAS",
+      "headline": "2027 KE *3 MONEY GIFTS*",
+      "tone": "excited",
+      "min_duration": 4.8,
+      "voice": "मेरी क्रिसमस! सांता आए या ना आए, खुद को 2027 के लिए ये तीन मनी गिफ्ट ज़रूर देना!",
+      "caption": [
+        "Merry Christmas! *2027* ke",
+        "liye khud ko ye",
+        "*3 money* *gifts* zaroor dena!"
+      ],
+      "image_query": "christmas gift box gold",
+      "visual": {
+        "type": "photo",
+        "stat": "3 GIFTS",
+        "note": "Aaj hi resolution lock karo"
+      }
+    },
+    {
+      "kicker": "MONEY CHECKLIST",
+      "headline": "PEACE, *PROTECTION* & GROWTH",
+      "tone": "curious",
+      "min_duration": 8.5,
+      "voice": "पहला, 6 महीने का इमरजेंसी फंड! दूसरा, सही हेल्थ और टर्म इंश्योरेंस! और तीसरा, सैलरी आते ही ऑटोमेटेड एसआईपी!",
+      "caption": [
+        "1. *6-month* emergency fund",
+        "2. Health & term",
+        "*cover* 3. Salary day *auto-SIP*!"
+      ],
+      "image_query": "christmas tree lights",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "6-month emergency buffer",
+          "Auto-SIP on salary day"
+        ]
+      }
+    },
+    {
+      "kicker": "THE BIZ TICKER",
+      "headline": "SAVE & *SHARE* KARO!",
+      "tone": "friendly",
+      "min_duration": 4.5,
+      "voice": "ये स्टोरी सेव कर लो और दोस्तों को भेजो, और ऐसे ही अपडेट्स के लिए The Biz Ticker को फॉलो करो!",
+      "caption": [
+        "Ye story *save* karo",
+        "doston ko bhejo &",
+        "*The Biz Ticker* follow karo!"
+      ],
+      "image_query": "festive winter city lights",
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker 🎅"
+      }
+    }
+  ]
+}
