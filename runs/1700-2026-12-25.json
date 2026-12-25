@@ -1,0 +1,179 @@
+{
+  "skip": false,
+  "style": "viral",
+  "lang": "hi",
+  "voice": "male",
+  "series": "PAISA SMART",
+  "day": 12,
+  "concept": "Fake Stock Tip Telegram Groups",
+  "cover_badge": "PAISA SMART · DAY 12",
+  "cover_stat": "20%",
+  "cover_headline": "Wait — *Guaranteed Returns* Wale Telegram Groups!",
+  "cover_sub": "SEBI ki yeh warning sabko jaan leni chahiye.",
+  "topic": "PAISA SMART · DAY 12",
+  "story_title": "Paisa Smart: Day 12 — Fake Stock Tip Telegram Groups",
+  "story_link": "https://thebizticker.local/paisa-smart/day-12",
+  "source_line": "Sources: SEBI Investor Alert",
+  "mood": "neutral",
+  "caption": "Wait — guaranteed 20% monthly return wale Telegram groups ka asli sach kya hai? 👇 01. Yeh groups SEBI registered nahi hote\n02. Shuru mein chhota profit dekar bada fasaate hain\n03. 'Pump and Dump' scam ka shikaar banate hain\n04. Fake screenshot aur doctored bill dikhate hain\n05. Paisa double karne ka koi shortcut nahi hota Kya aapne kabhi kisi Telegram stock tip group ko join kiya hai? Ya A ya B? Paisa Smart • Day 12/100 | Education only, not financial advice. #PaisaSmart #Day12 #TheBizTicker #FinanceInHindi #TelegramScam #SEBI #StockMarketIndia #ScamDefense",
+  "scenes": [
+    {
+      "bg": "red",
+      "tone": "urgent",
+      "voice": "रुको — पक्का 20 परसेंट रिटर्न का वादा करने वाले टेलीग्राम ग्रुप्स आपका पैसा डुबाने का ट्रैप हैं!",
+      "caption": [
+        "Wait — *guaranteed returns*",
+        "Telegram groups ka asli sach!"
+      ],
+      "image_query": "telegram scam warning",
+      "visual": {
+        "type": "title",
+        "badge": "DAY 12",
+        "big": "FAKE TIPS",
+        "size": 170,
+        "color": "yel",
+        "sub": "SEBI Investor Alert: Telegram Stock Scams",
+        "card": "red"
+      }
+    },
+    {
+      "bg": "dark",
+      "tone": "urgent",
+      "voice": "ये लोग खुद को सेबी रजिस्टर्ड बताते हैं, पर सच यह है कि इनका सेबी से कोई लेना-देना नहीं होता!",
+      "caption": [
+        "Yeh groups SEBI registered",
+        "nahi hote hain!"
+      ],
+      "image_query": "fake stock tips",
+      "visual": {
+        "type": "check",
+        "sub": "Zero SEBI Registration for Tip Groups",
+        "cross": true
+      }
+    },
+    {
+      "bg": "purple",
+      "tone": "excited",
+      "voice": "पहले ये छोटा प्रॉफिट देकर आपका भरोसा जीतते हैं, और फिर बड़े अमाउंट पर ब्लॉक कर देते हैं!",
+      "caption": [
+        "Shuru mein chhota profit",
+        "dekar bada fasaate hain!"
+      ],
+      "image_query": "mobile financial trap",
+      "visual": {
+        "type": "stack",
+        "big": "3 TRAPS",
+        "size": 150,
+        "color": "yel",
+        "items": [
+          "Fake Screenshots",
+          "Guaranteed Profit",
+          "Sudden Block"
+        ]
+      }
+    },
+    {
+      "bg": "orange",
+      "tone": "urgent",
+      "voice": "इसे 'Pump and Dump' स्कैम कहते हैं, जिसमें छोटे इन्वेस्टर्स का पैसा डूब जाता है और ऑपरेटर्स अमीर हो जाते हैं!",
+      "caption": [
+        "Pump and Dump scam",
+        "ka shikaar banate hain!"
+      ],
+      "image_query": "stock market crash",
+      "visual": {
+        "type": "hbars",
+        "title": "Pump & Dump Anatomy",
+        "rows": [
+          {
+            "label": "OPERATORS",
+            "value": 90,
+            "text": "90% Profit",
+            "color": "grn"
+          },
+          {
+            "label": "INVESTORS",
+            "value": 10,
+            "text": "10% Loss",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "blue",
+      "tone": "excited",
+      "voice": "इनके दिखाए गए सारे स्क्रीनशॉट्स और प्रॉफिट बिल्स बिल्कुल फेक या डॉक्टर्ड होते हैं!",
+      "caption": [
+        "Fake screenshot aur doctored",
+        "bills dikhate hain!"
+      ],
+      "image_query": "fake bills digital",
+      "visual": {
+        "type": "chips",
+        "label": "RED FLAGS",
+        "label_color": "blu",
+        "items": [
+          {
+            "text": "Fake P&L",
+            "color": "red"
+          },
+          {
+            "text": "Edited Bill",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "green",
+      "tone": "urgent",
+      "voice": "Hamesha yaad rakho, stock market mein रातों-रात paisa double karne ka koi shortcut nahi hota!",
+      "caption": [
+        "Paisa double karne ka",
+        "koi shortcut nahi hota!"
+      ],
+      "image_query": "safe investing guide",
+      "visual": {
+        "type": "flow",
+        "label": "SAFE RULE",
+        "label_color": "grn",
+        "from": "⚠️",
+        "to": "📈",
+        "sub": "Verify SEBI registration before investing"
+      }
+    },
+    {
+      "bg": "dark",
+      "tone": "excited",
+      "voice": "The Biz Ticker पर ऐसे स्कैम्से बचने के लिए जुड़े रहो!",
+      "caption": [
+        "Kya aapne kabhi kisi",
+        "Telegram tip group",
+        "ko dekha hai?"
+      ],
+      "image_query": "social media poll",
+      "visual": {
+        "type": "follow",
+        "button": "Following",
+        "sub": "Telegram tip dekha hai: Haan ya Na?"
+      }
+    },
+    {
+      "bg": "yellow",
+      "tone": "excited",
+      "voice": "कल मिलेंगे Day 13 पर, जहाँ हम बात करेंगे स्टेप-अप एसआईपी की!",
+      "caption": [
+        "Day 13 tomorrow",
+        "Step-Up SIP Power!"
+      ],
+      "image_query": "investment growth graph",
+      "visual": {
+        "type": "next",
+        "badge": "DAY 13 TOMORROW",
+        "icon": "🔥",
+        "sub": "Har saal SIP sirf 10% badhane se corpus double kaise hota hai?"
+      }
+    }
+  ]
+}
