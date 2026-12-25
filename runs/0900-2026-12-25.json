@@ -1,0 +1,118 @@
+{
+  "skip": false,
+  "style": "christmas",
+  "christmas": true,
+  "lang": "hi",
+  "voice": "male",
+  "series": "FESTIVE SPECIAL",
+  "story_title": "Merry Christmas 2026 from The Biz Ticker",
+  "story_link": "https://thebizticker.local/merry-christmas-2026",
+  "topic": "🎄 MERRY CHRISTMAS 2026",
+  "cover_badge": "🎄 CHRISTMAS 2026",
+  "cover_stat": "MARKET BAND",
+  "cover_headline": "AAPKI *GROWTH* BAND NAHI!",
+  "cover_sub": "Merry Christmas wishes from The Biz Ticker",
+  "source_line": "The Biz Ticker · Festive Special 2026",
+  "mood": "bullish",
+  "sector": "economy",
+  "share_to_feed": true,
+  "first_comment": "2027 ke liye aapka #1 money goal kya hai? Emergency Fund 🛡️ ya SIP Step-Up 📈? Comment karo 👇🎄",
+  "caption": "Aaj market band hai, par aapki growth nahi! 🎄 Merry Christmas from The Biz Ticker family to yours. 🎅✨\nIs tyohaar par Santa ki wishlist ke 3 golden finance wishes:\n1. Clear headlines, zero market noise\n2. Disciplined compounding over panic trades\n3. A calmer, smarter 2027 for your wallet 2027 ke liye aapka #1 money goal kya hai — Emergency Fund 🛡️ ya SIP Step-Up 📈? Comment karo 👇 Follow @thebizticker 📊 | Education only, not financial advice.\n#MerryChristmas #Christmas2026 #TheBizTicker #StockMarketIndia #PersonalFinanceIndia",
+  "scenes": [
+    {
+      "kicker": "🎄 CHRISTMAS 2026",
+      "headline": "MARKET BAND, *GROWTH* NAHI!",
+      "tone": "excited",
+      "min_duration": 4.5,
+      "voice": "आज क्रिसमस पर मार्केट बंद है, पर आपकी फाइनेंशियल ग्रोथ नहीं! The Biz Ticker की तरफ से मेरी क्रिसमस!",
+      "caption": [
+        "Aaj Christmas par market",
+        "band par aapki *growth*",
+        "nahi! Merry Christmas from",
+        "*The Biz Ticker*!"
+      ],
+      "image_query": "christmas tree lights",
+      "visual": {
+        "type": "photo",
+        "stat": "25 DEC",
+        "note": "Market holiday, smarter mindset"
+      }
+    },
+    {
+      "kicker": "🎅 SANTA'S WISH #1",
+      "headline": "NOISE NAHI, *CLEAR* NEWS",
+      "tone": "curious",
+      "min_duration": 5.0,
+      "voice": "इस क्रिसमस हमारी पहली विश है — हर सुबह कन्फ्यूज़न नहीं, सिर्फ क्रिस्प और क्लियर बिजनेस न्यूज़!",
+      "caption": [
+        "Pehli wish: har subah",
+        "confusion nahi, sirf *crisp*",
+        "aur *clear* business news!"
+      ],
+      "image_query": "golden jingle bells christmas",
+      "visual": {
+        "type": "photo",
+        "stat": "ZERO NOISE",
+        "bullets": [
+          "Daily 60-sec briefings",
+          "Verified numbers only"
+        ]
+      }
+    },
+    {
+      "kicker": "🎁 SANTA'S WISH #2",
+      "headline": "PANIC SE *COMPOUNDING*",
+      "tone": "excited",
+      "min_duration": 5.0,
+      "voice": "दूसरी विश — पैनिक ट्रेडिंग छोड़कर पेशेंस और कम्पाउंडिंग की पावर, ताकि आपका पोर्टफोलियो सच में बढ़े!",
+      "caption": [
+        "Doosri wish: panic chhodo",
+        "*patience* aur *compounding* se",
+        "wealth ko grow karo!"
+      ],
+      "image_query": "santa claus gifts",
+      "visual": {
+        "type": "photo",
+        "stat": "LONG TERM",
+        "note": "Discipline beats holiday hype"
+      }
+    },
+    {
+      "kicker": "✨ 2027 PROMISE",
+      "headline": "HAR *RUPAYE* KA SMART MOVE",
+      "tone": "friendly",
+      "min_duration": 5.0,
+      "voice": "2027 में हम और भी तेज़, आसान और काम की स्टोरीज लाएंगे — ताकि आपका हर रुपया स्मार्टली काम करे!",
+      "caption": [
+        "*2027* mein aur bhi",
+        "tez aasaan aur kaam",
+        "ki stories — har",
+        "rupaye ka *smart move*!"
+      ],
+      "image_query": "festive winter city lights",
+      "visual": {
+        "type": "photo",
+        "stat": "2027 READY",
+        "note": "Business news, minus confusion"
+      }
+    },
+    {
+      "kicker": "THE BIZ TICKER",
+      "headline": "MERRY *CHRISTMAS* FAMILY!",
+      "tone": "excited",
+      "min_duration": 5.0,
+      "voice": "2027 के लिए आपका नंबर वन मनी गोल क्या है — इमरजेंसी फंड या एसआईपी स्टेप अप? कमेंट में बताओ और The Biz Ticker को फॉलो करो!",
+      "caption": [
+        "2027 ka #1 *money",
+        "goal*? Emergency Fund ya",
+        "*SIP Step-Up*? Follow *The",
+        "Biz Ticker*! 🎄"
+      ],
+      "image_query": "christmas gift box gold",
+      "visual": {
+        "type": "outro",
+        "cta": "Merry Christmas · @thebizticker"
+      }
+    }
+  ]
+}
