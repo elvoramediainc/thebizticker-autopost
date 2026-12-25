@@ -1,0 +1,76 @@
+{
+  "skip": false,
+  "style": "story",
+  "lang": "hi",
+  "voice": "female",
+  "story_title": "IPO Gyan Story: GMP Reality Check (25 Dec 2026)",
+  "story_link": "https://thebizticker.local/ipo-gyan/2026-12-25",
+  "topic": "IPO GYAN · 25 Dec 2026",
+  "source_line": "Source: SEBI / NSE / BSE",
+  "mood": "neutral",
+  "sector": "ipo",
+  "scenes": [
+    {
+      "kicker": "IPO GYAN",
+      "headline": "GREY MARKET TRAP",
+      "tone": "urgent",
+      "min_duration": 4.5,
+      "voice": "ज्यादातर भारतीयों को नहीं पता कि अनौपचारिक ग्रे मार्केट प्रीमियम बिल्कुल unregulated होता है और लिस्टिंग के दिन अचानक reverse हो सकता है!",
+      "caption": [
+        "Most Indians don't know",
+        "*ki unofficial grey market*",
+        "premium bilkul unregulated hota",
+        "hai aur *listing* ke",
+        "din *achanak reverse*",
+        "ho sakta hai!"
+      ],
+      "image_query": "stock market trading terminal red green",
+      "visual": {
+        "type": "photo",
+        "stat": "GMP TRAP",
+        "note": "Grey market is unregulated"
+      }
+    },
+    {
+      "kicker": "FULL UPDATE",
+      "headline": "WHY GMP CAN REVERSE",
+      "tone": "curious",
+      "min_duration": 8.0,
+      "voice": "ग्रे मार्केट में कोई formal guarantee नहीं होती। Sentiment बदलते ही बड़े निवेशक अपना पैसा वापस खींच लेते हैं और प्रीमियम zero हो जाता है!",
+      "caption": [
+        "Grey market mein koi",
+        "formal *guarantee* nahi hoti.",
+        "*Sentiment* badalte hi bade",
+        "investors apna paisa wapas",
+        "khinch lete hain aur",
+        "*premium zero* ho jata hai!"
+      ],
+      "image_query": "stock market graph falling down loss",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "No formal regulator or legal backing",
+          "Sudden sentiment shift wipes out premium"
+        ]
+      }
+    },
+    {
+      "kicker": "FOLLOW",
+      "headline": "SAVE & *SHARE* KARO",
+      "tone": "friendly",
+      "min_duration": 4.0,
+      "voice": "ऐसे ही तेज market और IPO updates रोज पाने के लिए अभी The Biz Ticker को Follow करो और share करो!",
+      "caption": [
+        "Aise hi tez market",
+        "aur IPO updates roz",
+        "paane ke liye abhi",
+        "The Biz Ticker ko",
+        "*Follow* karo aur share karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker"
+      }
+    }
+  ]
+}
