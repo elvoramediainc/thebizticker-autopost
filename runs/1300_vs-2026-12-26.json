@@ -1,0 +1,134 @@
+{
+  "skip": false,
+  "style": "versus",
+  "series": "FACE-OFF",
+  "lang": "hi",
+  "voice": "male",
+  "story_title": "Face-Off: HDFC Bank vs ICICI Bank (26 Dec 2026)",
+  "story_link": "https://thebizticker.local/face-off/2026-12-26",
+  "topic": "⚔️ FACE-OFF · HDFC BANK VS ICICI BANK",
+  "cover_badge": "⚔️ FACE-OFF",
+  "cover_stat": "HDFC VS ICICI",
+  "cover_headline": "ASLI *KING* KAUN HAI?",
+  "cover_sub": "3 numbers that decide HDFC Bank vs ICICI Bank",
+  "first_comment": "Honest vote — Team HDFC Bank 🔥 ya Team ICICI Bank ⚡? Sirf naam comment karo 👇",
+  "source_line": "Sources: Company filings / Public reports",
+  "mood": "neutral",
+  "sector": "economy",
+  "share_to_feed": true,
+  "caption": "Wait — dono private banking titans hain, par asli market leader kaun sa hai? 🏦📊 1. Net Profit (Q2): HDFC Bank ka net profit ₹19,510 crore raha, jabki ICICI Bank ne ₹14,843 crore post kiya!\n2. Growth Momentum: ICICI Bank ka profit 20% YoY bada, jo strong operational efficiency dikhata hai!\n3. Scale & Assets: HDFC Bank asset size aur branch network mein abhi bhi sabse bada giant hai! Team HDFC Bank ya Team ICICI Bank? Comment karo 👇 Follow @thebizticker 📊 | Education only, not financial advice.\nSource: Company filings / Upstox / ET #FaceOff #HDFCBank #ICICIBank #BankingStocks #StockMarketIndia #TheBizTicker",
+  "scenes": [
+    {
+      "kicker": "⚔️ FACE-OFF",
+      "headline": "HDFC BANK *VS* ICICI BANK!",
+      "tone": "excited",
+      "min_duration": 3.8,
+      "voice": "रुको — दोनों प्राइवेट जाइंट्स हैं, पर असली बैंकिंग कौन है?",
+      "caption": [
+        "Wait — dono private",
+        "giants hain par asli",
+        "banking king kaun hai?"
+      ],
+      "logo_query": "HDFC Bank",
+      "visual": {
+        "type": "photo",
+        "stat": "3 NUMBERS",
+        "note": "Asli winner kaun?"
+      }
+    },
+    {
+      "kicker": "NUMBER 1 · NET PROFIT",
+      "headline": "HDFC PROFIT LEADS THE RACE!",
+      "tone": "urgent",
+      "min_duration": 5.0,
+      "voice": "पहला नंबर नेट प्रॉफिट का! HDFC Bank ने Q2 में ₹19,510 crore कमाए।",
+      "caption": [
+        "Pehla number net profit",
+        "ka! HDFC Bank ne",
+        "Q2 mein ₹19,510 crore kamaye."
+      ],
+      "visual": {
+        "type": "versus",
+        "left": {
+          "name": "HDFC Bank",
+          "label": "Q2 Net Profit",
+          "value": "₹19,510 Cr",
+          "color": "yel"
+        },
+        "right": {
+          "name": "ICICI Bank",
+          "label": "Q2 Net Profit",
+          "value": "₹14,843 Cr",
+          "color": "dark"
+        }
+      }
+    },
+    {
+      "kicker": "NUMBER 2 · GROWTH",
+      "headline": "ICICI JUMPS 20% YOY!",
+      "tone": "excited",
+      "min_duration": 5.0,
+      "voice": "दूसरा नंबर ग्रोथ का! ICICI Bank का प्रॉफिट 20% YoY तेजी से बढ़ा है।",
+      "caption": [
+        "Dusra number growth ka!",
+        "ICICI Bank ka profit",
+        "20% YoY tezi",
+        "se badha hai."
+      ],
+      "logo_query": "ICICI Bank",
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": "HDFC Growth",
+            "value": 5,
+            "prefix": "+",
+            "suffix": "% YoY"
+          },
+          {
+            "label": "ICICI Growth",
+            "value": 20,
+            "prefix": "+",
+            "suffix": "% YoY"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "NUMBER 3 · SCALE",
+      "headline": "ASSET SIZE AND REACH MAJESTIC!",
+      "tone": "curious",
+      "min_duration": 5.0,
+      "voice": "तीसरा नंबर स्केल का! HDFC Bank बैलेंस शीट साइज़ में सबसे बड़ा है।",
+      "caption": [
+        "Teesra number scale ka!",
+        "HDFC Bank balance sheet",
+        "size mein sabse bada hai."
+      ],
+      "image_query": "indian bank branch corporate office",
+      "visual": {
+        "type": "photo",
+        "stat": "GIANT SCALE",
+        "note": "Balance sheet dominance"
+      }
+    },
+    {
+      "kicker": "YOUR VOTE",
+      "headline": "TEAM *HDFC BANK* YA *ICICI BANK*?",
+      "tone": "excited",
+      "min_duration": 4.5,
+      "voice": "टीम HDFC Bank या टीम ICICI Bank? कमेंट में अपना टीम नाम लिखो और The Biz Ticker को फॉलो करो!",
+      "caption": [
+        "Team HDFC Bank ya",
+        "Team ICICI Bank? Comment",
+        "mein apna naam likho",
+        "aur The Biz Ticker",
+        "ko follow karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Comment your team · The Biz Ticker"
+      }
+    }
+  ]
+}
