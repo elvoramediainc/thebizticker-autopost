@@ -1,0 +1,140 @@
+{
+  "skip": false,
+  "lang": "hi",
+  "voice": "male",
+  "story_title": "Why did market fall today? Sensex tumbles 786 pts, Nifty closes below 25,300. 5 factors that weighed on D",
+  "story_link": "https://news.google.com/rss/articles/CBMinAJBVV95cUxPUXl6d084LUp6dUdYMjJzN2xiZXFZM2VWUWRhelg1cGRWdGdJZVNUeW45T0FjOXV2QlA0WFJCS0l2UFRFempMMFZjSXUtSy1TMjUzZk9lcnpRenRoclYwc0lOUXNBZ2h5NWR4WDdZNFhzbmhZbmw0Q1E1M0RwQUdPVFFtRmZSS1pxUm0xOFBQSFg5SDhFdnRfbnA5Uk8wNVQ4YW5HQkd4NjdjU0dJbEU2bC05Q0YzazU0bnpiaTRuMVRWTmd4R3czVlc4Y0c0c2FOaVRYdzVzRHdrWDNWWVZmRTRCZzM2VmNrczkzNUxwcEhhdEdpdktRYUtkQkhMZ2jqOExtMUpNTzdOUVZvOGFtREdaaFhaLUF2TEpZOdIBogJBVV95cUxNQVIyYVNhNHFzZHBjc0x4TXltTWxzVlZrQXFrbmd2bkE4TENvUUZrcUttOEVoNmZNd09lZlNDQ2V4UDNjSm1adU9RNEJVZFh0ZU9aYVNkdVB0cVBGNG80Ymc5RE9wdGpIb24yUUVUamhySmY2ek1kMVZ2bE5obUNfNHFYWUdQWGlHUi1YVXp6YUUwMGl1UVcwOVB1X1FhUVVSUk43MTJ3aEJPclVYWnNTMmJ1UmR4M183U3o1TmNpTlZYUDdhSUt4TmlteFBqS19SeHlPODgzcmVLSGphdk9acTVOM2JqSWtyRTduM2ljZ3A4bU0wSENPa2tON1FFYXppeGhPNXJpV3Fvd001bHA5NkdQSWVOZGJGQXE1dE8xWWJuUQ?oc=5",
+  "topic": "Market Open · 26 Dec 2026",
+  "source_line": "Source: The Economic Times",
+  "mood": "bearish",
+  "sector": "economy",
+  "share_to_feed": true,
+  "cover_badge": "MARKET OPEN",
+  "cover_stat": "786 PTS",
+  "cover_headline": "Sensex *Kyun Tuta* Christmas Se Pehle?",
+  "cover_sub": "5 bade reasons jo market ko niche le aaye!",
+  "first_comment": "Aaj Nifty green band hoga ya red? Green 💚 ya Red 🔴 comment karo 👇",
+  "caption": "Most Indians don't know ki Sensex 786 points kaise gira aur FIIs ne short positions kyun badhayi hain! Christmas se pehle market mein heavy selling dekhne ko mili. Nifty 25,300 ke neeche close hua aur FIIs ne futures & options mein apni shorts strong kar li hain. Aaj Nifty green band hoga ya red? Green 💚 ya Red 🔴 batao 👇 Follow @thebizticker 📊 | Not financial advice.\nSource: The Economic Times #StockMarketIndia #Nifty50 #Sensex #ShareMarketHindi #TheBizTicker",
+  "scenes": [
+    {
+      "kicker": "MARKET OPEN ALERT",
+      "headline": "Most Indians *Don't Know* Why Sensex Dropped!",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "ज़्यादातर भारतीयों को नहीं पता कि Sensex 786 अंक गिरने के बाद FIIs ने क्या किया!",
+      "caption": [
+        "Most Indians don't know",
+        "ki Sensex 786 points",
+        "girne ke baad FIIs",
+        "ne kya kiya!"
+      ],
+      "image_query": "indian stock market crash red chart",
+      "visual": {
+        "type": "photo",
+        "stat": "786 PTS",
+        "note": "Christmas se pehle bada drop",
+        "bullets": [
+          "Sensex tumbles 786 points",
+          "FIIs increase short positions"
+        ]
+      }
+    },
+    {
+      "kicker": "KEY LEVEL",
+      "headline": "Nifty *Slips* Below 25,300",
+      "tone": "serious",
+      "min_duration": 4.0,
+      "voice": "Nifty 25,300 के नीचे बंद हुआ, और मुनाफावसूली ने बाज़ार को पूरी तरह दबोच लिया!",
+      "caption": [
+        "Nifty 25,300 ke neeche",
+        "close hua aur profit-booking",
+        "ne market ko poori",
+        "tarah daboch liya!"
+      ],
+      "image_query": "mumbai stock exchange building traders",
+      "visual": {
+        "type": "counter",
+        "to": 25300,
+        "prefix": "",
+        "suffix": " pts",
+        "label": "Nifty Closing Level"
+      }
+    },
+    {
+      "kicker": "FII DATA",
+      "headline": "FIIs Built *Heavy* Shorts",
+      "tone": "urgent",
+      "min_duration": 4.0,
+      "voice": "विदेशी निवेशकों ने मंदी के सौदे बढ़ा दिए हैं, जो मौजूदा गिरावट की सबसे बड़ी वजह है!",
+      "caption": [
+        "Foreign investors ne shorts",
+        "badha di hain jo",
+        "current down trend ka",
+        "sabse bada reason hai!"
+      ],
+      "image_query": "financial traders desk computer monitors",
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "icon": "📉",
+            "text": "FIIs up short positions"
+          },
+          {
+            "icon": "💸",
+            "text": "Profit-booking triggers drop"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "GLOBAL CUES",
+      "headline": "Bond Yields & *Oil* Pressure",
+      "tone": "serious",
+      "min_duration": 4.0,
+      "voice": "बढ़ती तेल कीमतें और बॉन्ड यील्ड ने वैश्विक बाज़ारों के साथ भारतीय सूचकांकों को भी हिला दिया!",
+      "caption": [
+        "Rising oil prices aur",
+        "bond yields ne global",
+        "markets ke sath Indian",
+        "indices ko bhi hila diya!"
+      ],
+      "image_query": "oil refinery petroleum pipeline industry",
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": "Sensex",
+            "value": 786,
+            "prefix": "-",
+            "suffix": " Pts"
+          },
+          {
+            "label": "Nifty",
+            "value": 246,
+            "prefix": "-",
+            "suffix": " Pts"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "WHAT NEXT",
+      "headline": "Will Bulls *Bounce* Back?",
+      "tone": "excited",
+      "min_duration": 4.5,
+      "voice": "क्या आज बाज़ार संभलेगा या और टूटेगा? अपने उस दोस्त को भेजो जो ट्रेडिंग करता है!",
+      "caption": [
+        "Kya aaj market recover",
+        "hoga ya aur girega?",
+        "Apne us dost ko",
+        "bhejo jo trading karta hai!"
+      ],
+      "image_query": "bull statue stock market trading floor",
+      "visual": {
+        "type": "outro",
+        "cta": "Save, Share & Follow The Biz Ticker"
+      }
+    }
+  ]
+}
