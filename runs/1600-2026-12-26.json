@@ -1,0 +1,72 @@
+{
+  "skip": false,
+  "style": "story",
+  "lang": "hi",
+  "voice": "female",
+  "story_title": "IPO Gyan Story: OFS vs Fresh Issue (26 Dec 2026)",
+  "story_link": "https://thebizticker.local/ipo-gyan/2026-12-26",
+  "topic": "IPO GYAN · 26 Dec 2026",
+  "source_line": "Source: SEBI / NSE / BSE",
+  "mood": "neutral",
+  "sector": "ipo",
+  "scenes": [
+    {
+      "kicker": "IPO GYAN",
+      "headline": "2 cheezein IPO mein",
+      "tone": "urgent",
+      "min_duration": 5.0,
+      "voice": "₹3,000 crore ke DRHP filing mein 2 aisi cheezein hain jo har investor ko jaan leni chahiye!",
+      "caption": [
+        "₹3,000 crore ke DRHP",
+        "filing mein *2 aisi",
+        "cheezein* hain jo har",
+        "investor ko jaan leni chahiye!"
+      ],
+      "image_query": "stock market bell trading desk india",
+      "visual": {
+        "type": "photo",
+        "stat": "₹3,000 Cr",
+        "note": "DRHP Filing Alert"
+      }
+    },
+    {
+      "kicker": "FULL UPDATE",
+      "headline": "OFS vs Fresh Issue",
+      "tone": "curious",
+      "min_duration": 10.0,
+      "voice": "100% OFS mein company ko ek rupya nahi milta, jabki Fresh Issue ka paisa seedhe business ko grow karne mein lagta hai!",
+      "caption": [
+        "100% OFS mein company",
+        "ko ek rupya nahi",
+        "milta! Fresh Issue ka",
+        "paisa business growth",
+        "mein lagta hai."
+      ],
+      "image_query": "indian stock market trading terminal",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "OFS: Promoters pocket the cash",
+          "Fresh Issue: Funds company expansion"
+        ]
+      }
+    },
+    {
+      "kicker": "FOLLOW",
+      "headline": "SAVE & *SHARE* KARO",
+      "tone": "friendly",
+      "min_duration": 4.5,
+      "voice": "Aise hi tez market aur IPO updates roz paane ke liye abhi The Biz Ticker ko Follow karo aur share karo!",
+      "caption": [
+        "Aise hi tez market",
+        "updates roz paane ke",
+        "liye The Biz Ticker",
+        "ko Follow karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker"
+      }
+    }
+  ]
+}
