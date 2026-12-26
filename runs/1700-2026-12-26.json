@@ -1,0 +1,184 @@
+{
+  "skip": false,
+  "style": "viral",
+  "lang": "hi",
+  "voice": "male",
+  "series": "PAISA SMART",
+  "day": 13,
+  "concept": "Step-Up SIP Power",
+  "cover_badge": "PAISA SMART · DAY 13",
+  "cover_stat": "₹70,000",
+  "cover_headline": "₹70,000 *Salary* Me Step-Up SIP",
+  "cover_sub": "Har saal 10% badhane se corpus double kaise hota hai?",
+  "topic": "PAISA SMART · DAY 13",
+  "story_title": "Paisa Smart: Day 13 — Step-Up SIP Power",
+  "story_link": "https://thebizticker.local/paisa-smart/day-13",
+  "source_line": "Sources: AMFI",
+  "mood": "neutral",
+  "caption": "₹70,000 monthly salary ho ya ₹30,000, har saal SIP badhane ka yeh magic formula aapka paisa double kar sakta hai! 👇 01. Regular SIP mein har saal income badhne ke sath investment wahi reh jati hai.\n02. Step-Up SIP se aap har saal apni installment 10% ya zyada badhate hain.\n03. AMFI data kehta hai ki chote steps bhi long-term mein bada difference banate hain.\n04. Inflation beat karne ke liye salary hike ke sath SIP hike bhi zaroori hai.\n05. The Biz Ticker par dekhiye kaise choti shuruat bada wealth creation karti hai. Aap apni SIP mein har saal hike karte hain ya fixed rakhte hain? Paisa Smart • Day 13/100 | Education only, not financial advice. #PaisaSmart #Day13 #TheBizTicker #FinanceInHindi #MutualFunds #StepUpSIP #WealthCreation #InvestSmart",
+  "scenes": [
+    {
+      "bg": "yellow",
+      "tone": "excited",
+      "voice": "छह हजारुपये की सैलरी में हर साल एसआईपी सिर्फ दस प्रतिशत बढ़ाने से कॉर्पस डबल कैसे हो जाता है?",
+      "caption": [
+        "₹70,000 monthly salary mein",
+        "step-up SIP kaise karni chahiye?"
+      ],
+      "image_query": "indian rupee cash",
+      "visual": {
+        "type": "title",
+        "badge": "DAY 13",
+        "big": "STEP-UP SIP",
+        "size": 170,
+        "color": "yel",
+        "sub": "Har saal 10% SIP badhane ka magic!",
+        "card": "yel"
+      }
+    },
+    {
+      "bg": "purple",
+      "tone": "urgent",
+      "voice": "पहला कदम, हर साल अपनी सैलरी बढ़ने के साथ अपनी एसआईपी को दस प्रतिशत बढ़ाना शुरू करें!",
+      "caption": [
+        "Pehla step hai har",
+        "saal SIP 10% badhana!"
+      ],
+      "image_query": "financial growth chart",
+      "visual": {
+        "type": "flow",
+        "label": "STEP 1",
+        "label_color": "pur",
+        "from": "📉",
+        "to": "📈",
+        "sub": "Income badhi toh SIP bhi badhao"
+      }
+    },
+    {
+      "bg": "blue",
+      "tone": "excited",
+      "voice": "दूसरा पॉइंट, नॉर्मल एसआईपी दस साल में जितना रिटर्न देगी, स्टेप-अप उससे काफी बड़ा अमाउंट बनाएगी!",
+      "caption": [
+        "Normal SIP vs Step-Up",
+        "SIP ka bada farq!"
+      ],
+      "visual": {
+        "type": "hbars",
+        "title": "Corpus Growth Comparison",
+        "rows": [
+          {
+            "label": "Normal SIP",
+            "value": 50,
+            "text": "₹50 Lakh",
+            "color": "blu"
+          },
+          {
+            "label": "Step-Up SIP",
+            "value": 100,
+            "text": "₹1 Crore",
+            "color": "grn"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "green",
+      "tone": "urgent",
+      "voice": "तीसरा नियम, महंगाई यानी इन्फ्लेशन हर साल बढ़ती है, इसलिए फिक्स एसआईपी से काम नहीं चलेगा!",
+      "caption": [
+        "Inflation ko beat karne",
+        "ke liye yeh zaroori hai"
+      ],
+      "visual": {
+        "type": "number",
+        "n": "10%",
+        "label": "ANNUAL SIP STEP-UP",
+        "sub": "AMFI recommended growth rate"
+      }
+    },
+    {
+      "bg": "red",
+      "tone": "excited",
+      "voice": "चौथा पॉइंट, ए एम एफ आई के डेटा के मुताबिक लॉन्ग टर्में कंपाउंडिंग का असली पावर स्टेप-अप में है!",
+      "caption": [
+        "AMFI data kehta hai",
+        "power compounding ki",
+        "step-up mein hai"
+      ],
+      "visual": {
+        "type": "bars",
+        "title": "Yearly Investment Growth",
+        "cols": [
+          {
+            "label": "Year 1",
+            "value": 30,
+            "text": "₹10k",
+            "color": "blu"
+          },
+          {
+            "label": "Year 5",
+            "value": 60,
+            "text": "₹15k",
+            "color": "pur"
+          },
+          {
+            "label": "Year 10",
+            "value": 100,
+            "text": "₹25k",
+            "color": "grn"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "orange",
+      "tone": "urgent",
+      "voice": "पाँचवा पॉइंट, द बिज़ टिकर पर जानिए कि छोटे छोटे मंथली कंट्रीब्यूशन कैसे बड़ा वेल्थ बनाते हैं!",
+      "caption": [
+        "The Biz Ticker par",
+        "dekho wealth creation ka raaz"
+      ],
+      "visual": {
+        "type": "stack",
+        "big": "3 RULES",
+        "size": 150,
+        "color": "ora",
+        "items": [
+          "Annual Hike",
+          "Long Term Stay",
+          "Beat Inflation"
+        ]
+      }
+    },
+    {
+      "bg": "dark",
+      "tone": "excited",
+      "voice": "आप अपनी म्यूचुअल फंड एसआईपी में हर साल ऑटो-डेबिट बढ़ाते हैं या मैनुअल?",
+      "caption": [
+        "Aapki kya strategy hai?",
+        "Comments mein batao!"
+      ],
+      "visual": {
+        "type": "follow",
+        "button": "Following",
+        "sub": "Tumhari SIP strategy kya hai: Auto ya Manual?"
+      }
+    },
+    {
+      "bg": "purple",
+      "tone": "urgent",
+      "voice": "कल दिन चौदह में सीखेंगे की सेविंग्स अकाउंट के पैसे पर एफ डी जैसात प्रतिशत रिटर्न कैसे पाएं!",
+      "caption": [
+        "Day 14 tomorrow",
+        "miss mat karna!"
+      ],
+      "image_query": "bank savings account",
+      "visual": {
+        "type": "next",
+        "badge": "DAY 14 TOMORROW",
+        "icon": "🔥",
+        "sub": "Savings account mein pade paise pe FD jaisa 7% interest kaise paaye?"
+      }
+    }
+  ]
+}
