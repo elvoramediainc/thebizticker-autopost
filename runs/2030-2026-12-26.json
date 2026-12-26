@@ -1,0 +1,193 @@
+{
+  "skip": false,
+  "style": "explainer",
+  "lang": "hi",
+  "voice": "male",
+  "concept": "OFS vs Fresh Issue in IPOs",
+  "story_title": "Explainer: OFS vs Fresh Issue in IPOs (26 Dec 2026)",
+  "story_link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5SbWwtdXVkcnQzRGV2M05CZDlTbzFHTk4yYzViZFhpbmVxYkp4Y3kwTFhYUWFPNnJsNUFUSURHY2VYX3pVWTJHNU8wNHhMN1VnYVJCaDMwbGVjSmxVVzZ1amtmYmNnYmtwNWNlcFNLSHNpdw?oc=5",
+  "topic": "Explainer · IPO Market",
+  "source_line": "Sources: The Economic Times · 26 Dec 2026",
+  "mood": "neutral",
+  "sector": "Fintech & Capital Markets",
+  "share_to_feed": true,
+  "cover_badge": "IPO GYAN",
+  "cover_stat": "OFS VS FRESH",
+  "cover_headline": "IPO mein *kisko* milta hai paisa?",
+  "cover_sub": "Fresh Issue aur OFS ka sabse bada farq dekho!",
+  "first_comment": "IPO mein invest karte waqt kya dekhte ho? Fresh Issue ya OFS? Comments mein batao 👇",
+  "caption": "Direct promoter sell-off ka ₹0 company growth mein investment vs Fresh Issue ka ₹100 direct business expansion mein — yehi hai asli farq! 🚀 Jab aap kisi IPO mein apply karte ho, toh ye jaan na zaroori hai ki paisa kahan ja raha hai. Company ke expansion ke liye ya purane investors ki pocket mein? Kiska IPO mein paisa lagana zyada safe lagta hai? Comment mein batao 👇 Follow The Biz Ticker 📊 | Not financial advice.\nSource: The Economic Times #IPOIndia #ShareMarketHindi #TheBizTicker #StockMarketIndia #InvestSmart #IPOGyan",
+  "scenes": [
+    {
+      "bg": "black",
+      "kicker": "IPO GYAN",
+      "headline": "Fresh Issue vs *OFS* ka farq!",
+      "source": "The Economic Times",
+      "tone": "excited",
+      "min_duration": 6.0,
+      "voice": "डायरेक्ट प्रमोटर सेल-ऑफ का ₹0 कंपनी ग्रोथ में इन्वेस्टमेंट बनाम फ्रेश इश्यू का ₹100 डायरेक्ट बिजनेस एक्सपेंशन!",
+      "caption": [
+        "Direct promoter sell-off ka",
+        "₹0 company growth mein",
+        "investment vs Fresh Issue",
+        "ka ₹100 direct business expansion!"
+      ],
+      "image_query": "stock market ticker india",
+      "visual": {
+        "type": "versus",
+        "left": {
+          "name": "Fresh Issue",
+          "label": "Goes To",
+          "value": "Company",
+          "color": "yel"
+        },
+        "right": {
+          "name": "OFS",
+          "label": "Goes To",
+          "value": "Promoters",
+          "color": "dark"
+        }
+      }
+    },
+    {
+      "bg": "blue",
+      "kicker": "FRESH ISSUE",
+      "headline": "Naye *shares* aur naya paisa",
+      "source": "The Economic Times",
+      "tone": "curious",
+      "min_duration": 6.0,
+      "voice": "जब कंपनी नए शेयर्स बनाकर मार्केट में लाती है, तो सारा पैसा सीधा कंपनी के बैंक अकाउंट में जाता है!",
+      "caption": [
+        "Jab company naye shares",
+        "banakar market mein laati",
+        "hai toh saara paisa",
+        "seedha company ke bank",
+        "account mein jata hai!"
+      ],
+      "image_query": "indian rupee cash banking",
+      "visual": {
+        "type": "photo",
+        "stat": "100% Growth",
+        "note": "Paisa seedha company ke paas",
+        "bullets": [
+          "Naye shares create hote hain",
+          "Expansion aur debt clearing mein use",
+          "Company ki valuation badhti hai"
+        ]
+      }
+    },
+    {
+      "bg": "paper",
+      "kicker": "OFS DECODER",
+      "headline": "Offer For *Sale* ka sach",
+      "source": "The Economic Times",
+      "tone": "urgent",
+      "min_duration": 6.0,
+      "voice": "लेकिन ओएफएस यानी ऑफर फॉर सेल में कंपनी को एक रुपया नहीं मिलता, पुराने प्रमोटर्स अपने शेयर्स बेच कर निकलते हैं!",
+      "caption": [
+        "Lekin OFS yaani Offer",
+        "For Sale mein company",
+        "ko ek rupaya nahi",
+        "milta purane promoters apne",
+        "shares bech kar nikalte hain!"
+      ],
+      "image_query": "business meeting strategy",
+      "visual": {
+        "type": "strike",
+        "not": "Company ko mila paisa",
+        "but": "Promoters ne beche shares",
+        "highlight": 2,
+        "reveal_at": 2.5
+      }
+    },
+    {
+      "bg": "blue",
+      "kicker": "INVESTOR MATH",
+      "headline": "Aapke liye *kaun* sa behtar hai?",
+      "source": "The Economic Times",
+      "tone": "excited",
+      "min_duration": 6.0,
+      "voice": "अगर ज्यादा हिस्सा फ्रेश इश्यू का है, तो मानो बिजनेस एक्सपैंड हो रहा है। ओएफएस मतलब अर्ली इन्वेस्टर्स प्रॉफिट बुक कर रहे हैं!",
+      "caption": [
+        "Agar zyada hissa Fresh",
+        "Issue ka hai, toh",
+        "maano business expand ho",
+        "raha hai. OFS matlab",
+        "early investors profit book",
+        "kar rahe hain!"
+      ],
+      "image_query": "stock exchange terminal",
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": "Fresh Issue",
+            "value": 75,
+            "prefix": "₹",
+            "suffix": " Cr"
+          },
+          {
+            "label": "OFS Exit",
+            "value": 25,
+            "prefix": "₹",
+            "suffix": " Cr"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "paper",
+      "kicker": "PRO TIP",
+      "headline": "Red herring *prospectus* check karo",
+      "source": "The Economic Times",
+      "tone": "curious",
+      "min_duration": 6.0,
+      "voice": "आईपीओ अप्लाई करने से पहले आरएचपी में ऑब्जेक्ट ऑफ द इश्यू जरूर पढ़ो ताकि पता चले पैसा कहां जा रहा है!",
+      "caption": [
+        "IPO apply karne se",
+        "pehle RHP mein object",
+        "of the issue zaroor",
+        "padho taaki pata chale",
+        "paisa kahan ja raha hai!"
+      ],
+      "image_query": "laptop financial report",
+      "visual": {
+        "type": "photo",
+        "stat": "RHP Check",
+        "note": "Use of proceeds detail",
+        "bullets": [
+          "Working capital requirements",
+          "Debt repayment plans",
+          "General corporate purposes"
+        ]
+      }
+    },
+    {
+      "bg": "black",
+      "kicker": "THE BIZ TICKER",
+      "headline": "Apna *opinion* niche share karo!",
+      "source": "The Economic Times",
+      "tone": "excited",
+      "min_duration": 6.0,
+      "voice": "क्या आपको फ्रेश इश्यू वाले आईपीओ पसंद हैं या ओएफएस वाले? अपने उस दोस्त को भेजो जो आईपीओ में अप्लाई करता है और The Biz Ticker को फॉलो करो!",
+      "caption": [
+        "Kya aapko Fresh Issue",
+        "wale IPOs pasand hain",
+        "ya OFS? Apne us",
+        "dost ko bhejo jo",
+        "IPO apply karta hai",
+        "aur Follow karo!"
+      ],
+      "image_query": "mobile phone social media share",
+      "visual": {
+        "type": "question",
+        "text": "Fresh Issue wala IPO pasand hai ya OFS wala?",
+        "recap": [
+          "Fresh = Company growth",
+          "OFS = Promoter cashout"
+        ],
+        "disclaimer": "Not financial advice. Follow The Biz Ticker."
+      }
+    }
+  ]
+}
