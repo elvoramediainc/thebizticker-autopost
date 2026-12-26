@@ -1,0 +1,71 @@
+{
+  "skip": false,
+  "style": "story",
+  "lang": "hi",
+  "voice": "female",
+  "story_title": "Breaking Story: FIIs Return to Dalal Street (26 Dec 2026)",
+  "story_link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNZ1lLSTdVelFFUUZDVDlHR0VEMGtFd1JDbXBrcnpPVzc3T3h5dFpkVTZ2TUV2SGxqVVZUVzFiSjlnYndLRFVGbFBKRUNHdFFIQkxRTEw2TE8yM0Y0dHN5cVJfRjc0anBfYTh2eW9OX3VvaW5OeWdkN2VyWmNNd1JVdDIza0RULUpmT0ZXUEN1MEZtamVGQ1JRZExfa2xDa3VVT05JQkNBY0VvMG5IRTZQaHA4aFo3amgyTTJud2ZjV19hc1JveS0tNW1IWGo2WXpCYnBBc3RoMkVhREJmd04xa3UGSERNNGEtZEhPWnkySXREOWhHVkpQQnE4ZVZEbFHSAYQCQVVfeXFMTmh0TlFBUmVBcGc5TEhHajlFV2NuU3cwNktsWThPMFQ0aWh2RmV2Rl9iUW9qdnVLOEF5cmZTZFdkbHZMYm05OWlsdm1ESHdxQmVQOHdUQlBVd3NUcE1ySHhyUzd0U0p0MEgwbXR3R05Hd25aZThlU1ZibXFoWkh1cFR5enFUMDFpX2xKOXYzNzZfaG5LNlZ0X2p2bHc3T0lXMW1VYXZkMlJqaEdweVJISkV1ZjlvTnoyMWNpdDdIV2JrcGFzcnNqSm01MVF0NWMwVGdHRm93WEtqNkF5R1VxZ2NJTEtzSzhKMGsyVHNBZFVUbENoSDFIZnd3eWQtR2NVS0YzdFo?oc=5",
+  "topic": "BREAKING NEWS · 26 Dec 2026",
+  "source_line": "Source: The Times of India",
+  "mood": "neutral",
+  "sector": "economy",
+  "scenes": [
+    {
+      "kicker": "BREAKING",
+      "headline": "FII Buying Streak In 2027",
+      "tone": "urgent",
+      "min_duration": 5.0,
+      "voice": "₹1 lakh crore FII inflow return ke 3 bade *reasons* jaan lijiye!",
+      "caption": [
+        "₹1 lakh crore FII",
+        "inflow return ke 3",
+        "bade *reasons* jaan lijiye!"
+      ],
+      "image_query": "Dalal Street Mumbai stock market",
+      "visual": {
+        "type": "photo",
+        "stat": "FII Inflows",
+        "note": "Dalal Street Update"
+      }
+    },
+    {
+      "kicker": "FULL UPDATE",
+      "headline": "Will Buying Streak Last?",
+      "tone": "curious",
+      "min_duration": 10.0,
+      "voice": "Foreign investors ne Dalal Street par wapsi kar li hai! Kya ye fresh buying streak naye saal 2027 mein bhi jari rahegi?",
+      "caption": [
+        "Foreign investors ne Dalal",
+        "Street par wapsi kar",
+        "li hai! Kya ye",
+        "fresh buying streak 2027",
+        "mein jari rahegi?"
+      ],
+      "image_query": "Stock market trading floor India",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "FII return to Dalal Street after heavy sell-off",
+          "Market experts tracking sustainability for 2027"
+        ]
+      }
+    },
+    {
+      "kicker": "FOLLOW",
+      "headline": "SAVE & *SHARE* KARO",
+      "tone": "friendly",
+      "min_duration": 4.0,
+      "voice": "Aise hi tez market aur IPO updates roz paane ke liye abhi The Biz Ticker ko Follow karo aur share karo!",
+      "caption": [
+        "Aise hi tez market",
+        "aur IPO updates roz",
+        "paane ke liye The",
+        "Biz Ticker ko Follow karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker"
+      }
+    }
+  ]
+}
