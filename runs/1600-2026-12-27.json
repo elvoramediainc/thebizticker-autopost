@@ -1,0 +1,78 @@
+{
+  "skip": false,
+  "style": "story",
+  "lang": "hi",
+  "voice": "female",
+  "story_title": "IPO Gyan Story: QIB vs NII vs Retail Subscription (27 Dec 2026)",
+  "story_link": "https://thebizticker.local/ipo-gyan/2026-12-27",
+  "topic": "IPO GYAN · 27 Dec 2026",
+  "source_line": "Source: SEBI / NSE / BSE",
+  "mood": "neutral",
+  "sector": "ipo",
+  "scenes": [
+    {
+      "kicker": "IPO GYAN",
+      "headline": "Day 3 Institutional Bidding Power",
+      "tone": "urgent",
+      "min_duration": 5.0,
+      "voice": "रिटेल बिडिंग का ₹14,000 हाइप जो काम नहीं करता, वह QIB का Day 3 एंट्री सिंगल-हैंडेडली क्या कर देता है!",
+      "caption": [
+        "Retail bidding ka ₹14,000",
+        "hype jo kaam nahi",
+        "karta, woh QIB ka",
+        "Day 3 entry *kya*",
+        "kar deta hai!"
+      ],
+      "image_query": "stock market trading terminal india",
+      "visual": {
+        "type": "photo",
+        "stat": "Day 3 Power",
+        "note": "Institutional Bidding Focus"
+      }
+    },
+    {
+      "kicker": "FULL UPDATE",
+      "headline": "QIB vs Retail Bidding",
+      "tone": "curious",
+      "min_duration": 10.0,
+      "voice": "पहले दो दिन का रिटेल एक्साइटमेंट सिर्फ शोर मचाता है। असली खेल तब शुरू होता है जब बड़े इंस्टीट्यूशनल इन्वेस्टर्स यानी QIBs Day 3 पर मैसिव फंड्स डिप्लॉय करते हैं!",
+      "caption": [
+        "Pehle do din ka",
+        "retail excitement sirf shor",
+        "machata hai. Asli khel",
+        "tab shuru hota hai",
+        "jab bade institutional investors",
+        "(QIBs) Day 3 par",
+        "massive funds deploy karte hain!"
+      ],
+      "image_query": "financial data charts analysis",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "Retail & NII: Day 1-2 emotional bidding aur early hype.",
+          "QIB Investors: Day 3 par heavy capital ke sath real trend set karte hain."
+        ]
+      }
+    },
+    {
+      "kicker": "FOLLOW",
+      "headline": "SAVE & *SHARE* KARO",
+      "tone": "friendly",
+      "min_duration": 4.0,
+      "voice": "ऐसे ही तेज मार्केट और IPO अपडेट्स रोज पाने के लिए अभी The Biz Ticker को फॉलो करो और शेयर करो!",
+      "caption": [
+        "Aise hi tez market",
+        "aur IPO updates roz",
+        "paane ke liye abhi",
+        "The Biz Ticker ko",
+        "*Follow* karo aur share karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker"
+      }
+    }
+  ],
+  "cover_headline": "Retail Hype vs QIB Power",
+  "cover_sub": "Day 3 Institutional Bidding"
+}
