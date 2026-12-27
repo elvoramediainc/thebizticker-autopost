@@ -1,0 +1,184 @@
+{
+  "skip": false,
+  "style": "explainer",
+  "lang": "hi",
+  "voice": "male",
+  "concept": "Repo Rate & Home Loan EMI impact",
+  "story_title": "Explainer: Repo Rate & Home Loan EMI impact (27 Dec 2026)",
+  "story_link": "https://thebizticker.local/explainer/2026-12-27",
+  "topic": "Explainer · Personal Finance & Banking",
+  "source_line": "Sources: RBI Data & Banking Reports · 27 Dec 2026",
+  "mood": "neutral",
+  "sector": "Banking & Finance",
+  "share_to_feed": true,
+  "cover_badge": "MONEY MTRS",
+  "cover_stat": "0.25%",
+  "cover_headline": "Repo Rate *Kyun Badalta* Hai?",
+  "cover_sub": "Jaano kaise seedha asar padta hai aapke home loan EMI par!",
+  "first_comment": "Tumhara home loan floating rate par hai ya fixed? Comment karo 👇",
+  "caption": "Wait — RBI jab repo rate badhata hai, toh aapke home loan ki EMI aur tenure ek sath kyun badal jaate hain? 🤯 Janiye kaise central bank ka yeh ek rate cut ya hike seedha aapke jeb par asar dalta hai, aur kaise aap isse bach sakte hain. Floating rate aur fixed rate loans ka yeh secret fark har borrower ko pata hona chahiye! Aapka home loan abhi kis interest rate par chal raha hai? Comment mein batao 👇\nFollow @thebizticker 📊 | Not financial advice.\nSource: RBI & Banking Reports #RepoRate #HomeLoan #PersonalFinance #BankingNews #TheBizTicker",
+  "scenes": [
+    {
+      "bg": "black",
+      "kicker": "EXPLAINER",
+      "headline": "Wait — *Repo Rate* Hai Kya?",
+      "source": "RBI Insights",
+      "tone": "urgent",
+      "min_duration": 5.0,
+      "voice": "रुको — आरबीआई जब रेपो रेट बढ़ाता है, तो आपके होम लोन पर क्या असर पड़ता है?",
+      "caption": [
+        "Wait — RBI jab",
+        "repo rate badhata hai",
+        "toh aapke home loan",
+        "par kya asar padta hai?"
+      ],
+      "image_query": "indian rupee cash bank vault",
+      "visual": {
+        "type": "photo",
+        "stat": "0.25%",
+        "note": "RBI interest rate mechanism",
+        "bullets": [
+          "Central bank lending rate",
+          "Direct impact on retail loans"
+        ]
+      }
+    },
+    {
+      "bg": "blue",
+      "kicker": "THE BASICS",
+      "headline": "Banks *Borrow* From RBI",
+      "source": "Banking Guide",
+      "tone": "excited",
+      "min_duration": 5.0,
+      "voice": "रेपो रेट वह दर है जिस पर कमर्शियल बैंक आरबीआई से पैसा उधार लेते हैं!",
+      "caption": [
+        "Repo rate woh rate",
+        "hai jis par commercial",
+        "banks RBI se paisa",
+        "udhaar lete hain!"
+      ],
+      "image_query": "mumbai financial district skyline",
+      "visual": {
+        "type": "photo",
+        "stat": "REPO",
+        "note": "Bank borrowing cost",
+        "bullets": [
+          "Commercial banks borrowing",
+          "Controls market liquidity"
+        ]
+      }
+    },
+    {
+      "bg": "paper",
+      "kicker": "RATE HIKE",
+      "headline": "Jab Rate *Badhega*",
+      "source": "Loan Mechanics",
+      "tone": "urgent",
+      "min_duration": 5.0,
+      "voice": "जब रेपो रेट बढ़ता है, तो बैंकों के लिए पैसा महंगा हो जाता है!",
+      "caption": [
+        "Jab repo rate badhta",
+        "hai toh banks ke",
+        "liye paisa mehnga",
+        "ho jata hai!"
+      ],
+      "image_query": "calculator on financial documents",
+      "visual": {
+        "type": "versus",
+        "left": {
+          "name": "Old Rate",
+          "label": "Repo",
+          "value": "6.5%",
+          "color": "dark"
+        },
+        "right": {
+          "name": "New Rate",
+          "label": "Repo",
+          "value": "6.75%",
+          "color": "yel"
+        }
+      }
+    },
+    {
+      "bg": "blue",
+      "kicker": "EMI IMPACT",
+      "headline": "Aapki *EMI* Badh Jayegi",
+      "source": "Borrower Guide",
+      "tone": "excited",
+      "min_duration": 5.0,
+      "voice": "इससे आपका होम लोन इंटरेस्ट रेट और मंथली ईएमआई दोनों तुरंत बढ़ जाते हैं!",
+      "caption": [
+        "Isse aapka home loan",
+        "interest rate aur monthly",
+        "EMI dono turant",
+        "badh jaate hain!"
+      ],
+      "image_query": "stressed person looking at laptop bills",
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": "Old EMI",
+            "value": 35000,
+            "prefix": "₹",
+            "suffix": ""
+          },
+          {
+            "label": "New EMI",
+            "value": 38000,
+            "prefix": "₹",
+            "suffix": ""
+          }
+        ]
+      }
+    },
+    {
+      "bg": "paper",
+      "kicker": "TENURE TRAP",
+      "headline": "Tenure *Bhi* Badhta Hai",
+      "source": "Financial Planning",
+      "tone": "curious",
+      "min_duration": 5.0,
+      "voice": "अगर ईएमआई सेम रखी, तो लोन का टेन्योर कई साल और लंबा हो जाता है!",
+      "caption": [
+        "Agar EMI same rakhi",
+        "toh loan ka tenure",
+        "kai saal aur lamba",
+        "ho jata hai!"
+      ],
+      "image_query": "hourglass timer finance debt",
+      "visual": {
+        "type": "strike",
+        "not": "Same Loan Tenure",
+        "but": "Extra Years of Debt",
+        "highlight": 1,
+        "reveal_at": 2.2
+      }
+    },
+    {
+      "bg": "black",
+      "kicker": "FINAL VERDICT",
+      "headline": "*Smart* Borrowers Yeh Karte Hain",
+      "source": "The Biz Ticker",
+      "tone": "excited",
+      "min_duration": 5.0,
+      "voice": "रेट कट में प्री-पेमेंट करो और टेन्योर बचाओ! The Biz Ticker को फॉलो करो!",
+      "caption": [
+        "Rate cut mein pre-payment",
+        "karo aur tenure bachao!",
+        "The Biz Ticker",
+        "ko follow karo!"
+      ],
+      "image_query": "young professional smiling modern office",
+      "visual": {
+        "type": "question",
+        "text": "Tumhara home loan floating rate par hai ya fixed?",
+        "recap": [
+          "Repo rate dictates loan cost",
+          "Pre-payment reduces total interest"
+        ],
+        "disclaimer": "Not financial advice. Educational reel only."
+      }
+    }
+  ]
+}
