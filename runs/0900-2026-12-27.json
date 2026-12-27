@@ -1,0 +1,111 @@
+{
+  "skip": false,
+  "lang": "hi",
+  "voice": "male",
+  "story_title": "Stock Market Today Live, December 24: Sensex drops 786 points, Nifty sheds 246",
+  "story_link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQNkF4UXMzaHJlc2k1Ti1rUWhwZzc1OWhDVEFMY3dpRXQwU0FKdGFEdDUtTE56bnN4RW54Z0U2OFBveWM5SjFqNU9NTWJBbXl0WTJLNjd0OEVxZHJESzdDbzgxUlc4ZnZNeERMU212ZEtud29KR1JHSzc5d1Zla09IVUlkZjA3VWNlcm95a0pUZVNfRkxBSGdJODR5MW9yRnAyZzhYdFlCbWdXUGpBTEJTZTNoLUdnZDMtakl3WUpoR3JnZXNXVjVRLVl30gHQAUFVX3lxTE5ybW9MWGVWNEQ5bkFVVmRoOFo0T21pNERYV2ZPTjFLZGFBbVp4ZlBzem9CeWdhQVFtNjFJb0gtYnM4M21RQ0Z0OHptWng5TV9xWVhDa3Rtak1GaG1iUkVORnVLd3lZcGFiVFhILVdpYW0wN0pGQzlOb3JOQS1SZUwxb0NIU1g2TVFuckpwTzAxUG04Y3J3THkwOXhoU0RPME1VMVN0RXBsX1RGWnNTdjB4cWhKdXdfUERERjJ5QlgxRzFyWEk0N0RPRnNicm9yUFg?oc=5",
+  "topic": "Market Open · 27 Dec 2026",
+  "source_line": "Source: BusinessLine",
+  "mood": "bearish",
+  "sector": "economy",
+  "share_to_feed": true,
+  "caption": "⚠️ 786 points ka crash aur ₹25,300 ke neeche Nifty! Christmas se pehle market mein kya halchal rahi? 📊 Sensex tumbles 786 points, Nifty slips below 25,300\n📉 Broader markets see more losers than gainers Aaj market green khulega ya red? Niche comment mein batao 👇 Follow @thebizticker 📊 | Not financial advice.\nSource: BusinessLine #StockMarketIndia #Nifty50 #Sensex #TheBizTicker #ShareMarketHindi #MarketCrash",
+  "cover_badge": "MARKET OPEN",
+  "cover_stat": "786 PTS",
+  "cover_headline": "Sensex *786 points* kyun gira?",
+  "cover_sub": "Christmas se pehle market mein kyu hui bhaari bikwali?",
+  "first_comment": "Aaj Nifty green band hoga ya red? Green 💚 ya Red 🔴 batao 👇",
+  "scenes": [
+    {
+      "kicker": "Market Crash Update",
+      "headline": "Sensex *tumbles* 786 points!",
+      "tone": "urgent",
+      "min_duration": 4.0,
+      "voice": "786 अंकों की गिरावट और सेंसेक्स क्रैश! क्रिसमस से पहले बाज़ार में यह 1 बड़ी ख़बर जाननी ज़रूरी है!",
+      "caption": [
+        "786 points ki girawat",
+        "aur Sensex crash! Christmas",
+        "se pehle yeh khabar",
+        "janni zaroori hai!"
+      ],
+      "image_query": "stock market crash red graph ticker",
+      "visual": {
+        "type": "photo",
+        "stat": "786 PTS",
+        "note": "Sensex heavy fall before holiday",
+        "bullets": [
+          "Sensex drops 786 points",
+          "Nifty sheds 246 points"
+        ]
+      }
+    },
+    {
+      "kicker": "Index Levels",
+      "headline": "Nifty below *25,300*!",
+      "tone": "serious",
+      "min_duration": 3.5,
+      "voice": "Nifty 25,300 के नीचे बंद हुआ! ब्रॉडर बाज़ार में खरीदारों से ज़्यादा बिकwal सक्रिय रहे।",
+      "caption": [
+        "Nifty 25,300 ke neeche",
+        "band hua! Broader market",
+        "mein sellers zyada active rahe!"
+      ],
+      "image_query": "indian stock market trading terminal",
+      "visual": {
+        "type": "counter",
+        "to": 25300,
+        "prefix": "",
+        "suffix": " pts",
+        "label": "Nifty 50 closing level"
+      }
+    },
+    {
+      "kicker": "Market Breadth",
+      "headline": "More *losers* than gainers",
+      "tone": "serious",
+      "min_duration": 3.5,
+      "voice": "ज़्यादातर शेयर लाल निशान में बंद हुए! प्रॉफिट बुकिंग और F&O वोलैटिलिटी ने दबाव बनाया।",
+      "caption": [
+        "Zyadatar stocks lal nishaan",
+        "mein band hue! Profit",
+        "booking aur volatility",
+        "ne pressure banaya!"
+      ],
+      "image_query": "stock market loss red chart",
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "icon": "📉",
+            "text": "Sensex down 786 points"
+          },
+          {
+            "icon": "⚠️",
+            "text": "Nifty breaks below 25,300"
+          },
+          {
+            "icon": "🔻",
+            "text": "Broader market weakness"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "Key Takeaway",
+      "headline": "Watch *support* levels closely!",
+      "tone": "excited",
+      "min_duration": 3.5,
+      "voice": "क्या बाज़ार यहाँ से संभलेगा? अपने दोस्त को भेजो जो ट्रेडिंग करता है!",
+      "caption": [
+        "Kya market yahan se",
+        "sambhalega? Apne dost ko",
+        "bhejo jo trading karta hai!"
+      ],
+      "image_query": "trader looking at screens mumbai",
+      "visual": {
+        "type": "outro",
+        "cta": "Save, Share & Follow @thebizticker"
+      }
+    }
+  ]
+}
