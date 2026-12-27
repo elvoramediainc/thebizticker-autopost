@@ -1,0 +1,133 @@
+{
+  "skip": false,
+  "style": "boardroom",
+  "series": "BOARDROOM BUZZ",
+  "ep": 2,
+  "lang": "hi",
+  "voice": "male",
+  "story_title": "Boardroom Buzz: Ep 2 — Benetton India CEO Ramprasad Sridharan Steps Down (27 Dec 2026)",
+  "story_link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNSUlFWHRRVEQzbUhGS1FfUXF6N1RpMF9Vd3dXRmNtMFN3ME9tN2FQZnN3WUd0eVZXZXBnWmVaOXlhSWc3bjlwYVc1RkJnUU9WRFFJZnI5bGtnQnRjU01hZk5XYllPV0hXc29DSnhlUEEzcDJpVTljS1JkVE0tZ28yZ2RUemMweUx0bTNlV1BMUklhanVNUzZtWDZXRG9YZklTZ0Jr?oc=5",
+  "topic": "BOARDROOM BUZZ · EP 2",
+  "cover_badge": "LEADERSHIP SHAKEUP",
+  "cover_stat": "4 YEARS",
+  "cover_headline": "Benetton CEO *Steps Down*!",
+  "cover_sub": "Breaking down 4 saal ka tenure aur retail shift!",
+  "first_comment": "Kya India mein global retail brands ka future strong hai? Yes 👍 ya No 👎",
+  "source_line": "Source: Indian Retailer",
+  "mood": "neutral",
+  "sector": "retail",
+  "share_to_feed": true,
+  "caption": "₹4 saal ke leadership tenure ke baad kya badla Benetton India mein? • Ramprasad Sridharan ne Benetton India ke CEO post se diya istafa\n• 4 saal tak successfully sambhala top executive role\n• Fashion retail sector mein badi leadership movement Aapko kya lagta hai, naya CEO brand ko kahan le jayega? 👇 Follow @thebizticker │ Not financial advice.\nSource: Indian Retailer #BoardroomBuzz #BenettonIndia #RetailNews #IndianBusiness #TheBizTicker",
+  "scenes": [
+    {
+      "kicker": "LEADERSHIP UPDATE",
+      "headline": "Benetton CEO *Steps Down*!",
+      "tone": "urgent",
+      "min_duration": 4.0,
+      "voice": "₹4 साल का tenure! Benetton India के CEO रामप्रसाद श्रीधरन ने क्यों छोड़ा अपना पद?",
+      "caption": [
+        "₹4 saal ka *tenure*!",
+        "Benetton India ke CEO",
+        "Ramprasad Sridharan ne kyun",
+        "choda apna *pad*?"
+      ],
+      "logo_query": "Benetton",
+      "person_query": "Ramprasad Sridharan",
+      "visual": {
+        "type": "photo",
+        "stat": "4 YEARS",
+        "note": "CEO Ramprasad Sridharan exits brand",
+        "bullets": [
+          "Served for four years",
+          "Major retail leadership exit"
+        ]
+      }
+    },
+    {
+      "kicker": "TOP DECK EXIT",
+      "headline": "Ramprasad Sridharan *Resigns* Now!",
+      "tone": "excited",
+      "min_duration": 3.5,
+      "voice": "Indian Retailer की रिपोर्ट के मुताबिक, रामप्रसाद श्रीधरन ने अपना office छोड़ दिया है!",
+      "caption": [
+        "Indian Retailer ki report",
+        "ke mutabiq, Ramprasad Sridharan",
+        "ne apna *office*",
+        "chhod diya hai!"
+      ],
+      "image_query": "fashion retail store india",
+      "visual": {
+        "type": "photo",
+        "stat": "CEO EXIT",
+        "note": "Top deck changes at Benetton India",
+        "bullets": [
+          "Confirmed by Indian Retailer",
+          "Sudden leadership transition"
+        ]
+      }
+    },
+    {
+      "kicker": "RETAIL STRATEGY",
+      "headline": "What Next For *Benetton*?",
+      "tone": "curious",
+      "min_duration": 3.5,
+      "voice": "अब देखना यह है कि अगला leader इस global fashion giant को कैसे आगे बढ़ायेगा!",
+      "caption": [
+        "Ab dekhna yeh hai",
+        "ki agla *leader* is",
+        "global fashion giant ko",
+        "kaise aage *badhayega*!"
+      ],
+      "image_query": "corporate board room meeting",
+      "visual": {
+        "type": "photo",
+        "stat": "NEXT MOVE",
+        "note": "New leadership search underway",
+        "bullets": [
+          "Global fashion giant in India",
+          "Strategic shifts expected"
+        ]
+      }
+    },
+    {
+      "kicker": "COMMUNITY POLL",
+      "headline": "Retail Sector *Shifts* Today!",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "क्या आपको लगता है कि नये CEO के आने से sales और तेज़ होंगी?",
+      "caption": [
+        "Kya aapko lagta hai",
+        "ki naye CEO ke",
+        "aane se *sales*",
+        "aur tez hongi?"
+      ],
+      "image_query": "shopping mall retail counter",
+      "visual": {
+        "type": "photo",
+        "stat": "GROWTH",
+        "note": "Retail market watch 2026",
+        "bullets": [
+          "Competitive apparel market",
+          "Consumer trends shifting"
+        ]
+      }
+    },
+    {
+      "kicker": "JOIN THE BUZZ",
+      "headline": "Follow For *Daily* Updates!",
+      "tone": "excited",
+      "min_duration": 3.5,
+      "voice": "ऐसे ही सारे corporate updates के लिए The Biz Ticker को अभी follow करो!",
+      "caption": [
+        "Aise hi saare corporate",
+        "updates ke liye The",
+        "Biz Ticker ko",
+        "abhi *follow* karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker"
+      }
+    }
+  ]
+}
