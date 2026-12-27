@@ -1,0 +1,74 @@
+{
+  "skip": false,
+  "style": "story",
+  "lang": "hi",
+  "voice": "female",
+  "story_title": "Breaking Story: FIIs Return to Dalal Street (27 Dec 2026)",
+  "story_link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNZ1lLSTdVelFFUUZDVDlHR0VEMGtFd1JDbXBrcnpPVzc3T3h5dFpkVTZ2TUV2SGxqVVZUVzFiSjlnYndLRFVGbFBKRUNHdFFIQkxRTEw2TE8yM0Y0dHN5cVJfRjc0anBfYTh2eW9OX3VvaW5OeWdkN2VyWmNNd1JVdDIza0RULUpmT0ZXUEN1MEZtamVGQ1JRZExfa2xDa3VVT05JQkNBY0VvMG5IRTZQaHA4aFo3amgyTTJud2ZjV19hc1JveS0tNW1IWGo2WXpCYnBBc3RoMkVhREJmd04xa3VGSERNNGEtZEhPWnkySXREOWhHVkpQQnE4ZVZEbFHSAYQCQVVfeXFMTmh0TlFBUmVBcGc5TEhHajlFV2NuU3cwNktsWThPMFQ0aWh2RmV2Rl9iUW9qdnVLOEF5cmZTZFdkbHZMYm05OWlsdm1ESFdxQmVQOHdUQlBVd3NUcE1ySHhyUzd0U0p0MEgwbXR3R05Hd25aZThlU1ZibXFoWkh1cFR5enFUMDFpX2xKOXYzNzZfaG5LNlZ0X2p2bHc3T0lXMW1VYXZkMlJqaEdweVJISkV1ZjlvTnoyMWNpdDdIV2JrcGFzcnNqSm01MVF0NWMwVGdHRm93WEtqNkF5R1VxZ2NJTEtzSzhKMGsyVHNBZFVUbENoSDFIZnd3eWQtR2NVS0YzdFo?oc=5",
+  "topic": "BREAKING NEWS · 27 Dec 2026",
+  "source_line": "Source: The Times of India",
+  "mood": "neutral",
+  "sector": "economy",
+  "scenes": [
+    {
+      "kicker": "BREAKING",
+      "headline": "Direct FII vs Domestic Plan",
+      "tone": "urgent",
+      "min_duration": 4.5,
+      "voice": "FIIs का जीरो कमीशन डायरेक्ट फ्लो बनाम रेगुलर हेवी चार्जेस — 2027 में कितना फर्क पड़ेगा?",
+      "caption": [
+        "FIIs ka *zero commission*",
+        "direct flow vs regular",
+        "heavy charges — 2027",
+        "mein *kitna farq* padega?"
+      ],
+      "image_query": "Dalal Street Mumbai stock market",
+      "visual": {
+        "type": "photo",
+        "stat": "₹0 Extra",
+        "note": "FIIs Return"
+      }
+    },
+    {
+      "kicker": "FULL UPDATE",
+      "headline": "FII Buying Streak Analysis",
+      "tone": "curious",
+      "min_duration": 8.0,
+      "voice": "दलाल स्ट्रीट पर FIIs ने हेवी सेल-ऑफ के बाद वापसी कर ली है! लेकिन सवाल यह है कि यह बाइंग स्ट्रीक 2027 में भी टिक पाएगी या नहीं?",
+      "caption": [
+        "Dalal Street par FIIs",
+        "ne *heavy sell-off* ke",
+        "baad wapsi kar li",
+        "hai! Lekin sawal yeh",
+        "hai ki yeh buying",
+        "streak *2027* mein tik payegi?"
+      ],
+      "image_query": "Foreign Institutional Investors India",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "FIIs return to Dalal Street after recent sell-off",
+          "Market experts tracking 2027 investment sustainability"
+        ]
+      }
+    },
+    {
+      "kicker": "FOLLOW",
+      "headline": "SAVE & SHARE KARO",
+      "tone": "friendly",
+      "min_duration": 4.0,
+      "voice": "ऐसे ही तेज मार्केट और IPO अपडेट्स रोज पाने के लिए अभी The Biz Ticker को फॉलो करो और शेयर करो!",
+      "caption": [
+        "Aise hi tez market",
+        "aur IPO updates roz",
+        "paane ke liye abhi",
+        "The Biz Ticker ko",
+        "*Follow* karo aur share karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker"
+      }
+    }
+  ]
+}
