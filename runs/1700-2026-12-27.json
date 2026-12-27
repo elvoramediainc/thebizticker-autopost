@@ -1,0 +1,179 @@
+{
+  "skip": false,
+  "style": "viral",
+  "lang": "hi",
+  "voice": "male",
+  "series": "PAISA SMART",
+  "day": 14,
+  "concept": "Sweep-In FD vs Normal Savings",
+  "cover_badge": "PAISA SMART · DAY 14",
+  "cover_stat": "7%",
+  "cover_headline": "Most Indians don't *know* this!",
+  "cover_sub": "Savings account mein FD jaisa interest kaise paaye",
+  "topic": "PAISA SMART · DAY 14",
+  "story_title": "Paisa Smart: Day 14 — Sweep-In FD vs Normal Savings",
+  "story_link": "https://thebizticker.local/paisa-smart/day-14",
+  "source_line": "Sources: RBI / Bank Rules",
+  "mood": "neutral",
+  "caption": "Most Indians don't know ki aapke savings account ke extra paise par normal 3% ki jagah 7% tak ka interest mil sakta hai wo bhi bina liquidity khoye!\n👇 01. Normal savings account mein sirf 3 se 3.5% interest milta hai.\n02. Sweep-In FD facility link karne par excess paisa FD mein shift hota hai.\n03. Jab aapko cash chahiye, paisa automatically savings mein wapas aa jata hai.\n04. Aapka paisa FD jitna earn karta hai par ATM se kabhi bhi nikal sakte ho.\n05. The Biz Ticker par aise smart banking hacks roz seekho! Aapka bank kitna savings interest deta hai: 3% ya 3.5%? Paisa Smart • Day 14/100 | Education only, not financial advice. #PaisaSmart #Day14 #TheBizTicker #FinanceInHindi #BankingTips #SweepInFD #PersonalFinance #SmartMoney",
+  "scenes": [
+    {
+      "bg": "yellow",
+      "tone": "urgent",
+      "voice": "ज्यादातर भारतीयों को नहीं पता कि आपके बैंक खाते में पड़े पैसे पर एफडी जैसा 7 प्रतिशत ब्याज मिल सकता है!",
+      "caption": [
+        "Most Indians don't know",
+        "ki savings account mein",
+        "7% interest milta hai!"
+      ],
+      "image_query": "indian bank passbook money",
+      "visual": {
+        "type": "title",
+        "badge": "DAY 14",
+        "big": "7% SAVINGS",
+        "size": 140,
+        "color": "yel",
+        "sub": "Savings account mein FD jaisa interest!",
+        "card": "yel"
+      }
+    },
+    {
+      "bg": "blue",
+      "tone": "excited",
+      "voice": "सामान्य सेविंग्स अकाउंट में आपको सिर्फ 3 या 3.5 प्रतिशत का ब्याज मिलता है, जो महंगाई से भी कम है।",
+      "caption": [
+        "Normal savings account mein",
+        "sirf 3% interest",
+        "hi milta hai!"
+      ],
+      "image_query": "piggy bank coins savings",
+      "visual": {
+        "type": "number",
+        "n": "3%",
+        "label": "NORMAL SAVINGS INTEREST",
+        "sub": "Standard bank rate"
+      }
+    },
+    {
+      "bg": "green",
+      "tone": "excited",
+      "voice": "लेकिन अगर आप बैंक में स्वीप-इन एफडी चालू करवा लो, तो एक तय सीमा के ऊपर का पैसा एफडी बन जाता है!",
+      "caption": [
+        "Sweep-in FD activate karwa",
+        "lo turant extra paisa",
+        "shift hota hai!"
+      ],
+      "image_query": "automated banking system",
+      "visual": {
+        "type": "bars",
+        "title": "SAVINGS VS SWEEP-IN",
+        "cols": [
+          {
+            "label": "Normal",
+            "value": 35,
+            "text": "3.5%",
+            "color": "red"
+          },
+          {
+            "label": "Sweep-In",
+            "value": 70,
+            "text": "7.0%",
+            "color": "grn"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "purple",
+      "tone": "urgent",
+      "voice": "सबसे अच्छी बात यह है कि जब आपको आपातकाल में नकदी चाहिए हो, तो पैसा अपने आप सेविंग्स में वापस आ जाता है।",
+      "caption": [
+        "Emergency mein cash automatically",
+        "wapas savings mein aata hai!"
+      ],
+      "image_query": "atm cash withdrawal",
+      "visual": {
+        "type": "flow",
+        "label": "AUTO TRANSFER",
+        "label_color": "pur",
+        "from": "🏦",
+        "to": "💵",
+        "sub": "Instant liquidity without breaking FD"
+      }
+    },
+    {
+      "bg": "dark",
+      "tone": "excited",
+      "voice": "मतलब तरलता सेविंग्स अकाउंट जैसी और मुनाफे एफडी जैसे मिलते हैं बिना किसी जुर्माने के।",
+      "caption": [
+        "Liquidity savings jaisi returns",
+        "FD jaise bina",
+        "kisi penalty ke!"
+      ],
+      "image_query": "smart money management",
+      "visual": {
+        "type": "stack",
+        "big": "2 IN 1",
+        "size": 150,
+        "color": "yel",
+        "items": [
+          "High Interest Returns",
+          "Zero Penalty Withdrawal",
+          "Full ATM Liquidity"
+        ]
+      }
+    },
+    {
+      "bg": "orange",
+      "tone": "urgent",
+      "voice": "अपने बैंक ऐप में जाओ या शाखा जाओ और आज ही अपने खाते को स्वीप-इन एफडी से जोड़ो।",
+      "caption": [
+        "Apne bank app mein",
+        "jao aur aaj hi",
+        "sweep-in link activate karo!"
+      ],
+      "image_query": "mobile banking app login",
+      "visual": {
+        "type": "site",
+        "url": "bankapp.in",
+        "title": "SWEEP-IN FACILITY",
+        "value": "FREE",
+        "note": "Request via Netbanking / Branch"
+      }
+    },
+    {
+      "bg": "green",
+      "tone": "excited",
+      "voice": "The Biz Ticker पर ऐसे स्मार्ट पैसों के नुस्खे रोज देखने के लिए फॉलो करो!",
+      "caption": [
+        "The Biz Ticker par",
+        "aise smart tips ke",
+        "liye follow karna na bhulein!"
+      ],
+      "image_query": "business news ticker",
+      "visual": {
+        "type": "follow",
+        "button": "Following",
+        "sub": "Tumhara bank kitna savings interest deta hai: 3% ya 3.5%?"
+      }
+    },
+    {
+      "bg": "red",
+      "tone": "urgent",
+      "voice": "कल हम बात करेंगे कि उधार सीमा का 80 प्रतिशत उपयोग करने से अंक तुरंत क्यों गिरता है।",
+      "caption": [
+        "Kal ka bada topic",
+        "Credit limit ka 80%",
+        "use karne se score",
+        "kyun girta hai?"
+      ],
+      "image_query": "cibil credit score check",
+      "visual": {
+        "type": "next",
+        "badge": "DAY 15 TOMORROW",
+        "icon": "🔥",
+        "sub": "Credit limit ka 80% use karne se score turant kyun girta hai?"
+      }
+    }
+  ]
+}
