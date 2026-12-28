@@ -1,0 +1,136 @@
+{
+  "skip": false,
+  "lang": "hi",
+  "voice": "male",
+  "story_title": "Sensex Today | Stock Market Live: Sensex falls over 250 pts, Nifty slips below 25,200; PSU banks, media drag, smallcaps slide 1%",
+  "story_link": "https://news.google.com/rss/articles/CBMirwJBVV95cUxPU2xlVTBYZnhHV3h3Q3NZcngyRG9FQndBMmFDeXp2SmtuZHBGdUtLbVk0eUZEZXBBR3FtZXVnby0tcUhpbGdxVkt6bjdtLWc0bWdsZDhmbUxuZzVyWDZpTzhTdjlMM1psLTJLR202WHgxb0pVR0p5YWZSVVJUV2s5dnZpVHV6QkRxSVNydWF1QTNrclNfTnB0UU9ZQTRFVmtTUUtocjlZMW1TWHgySGswTlBLSzJmLWtQYU80M0N1U0JyODdTbm45UnRnT2s3LU56ZTZ0R29JZUhMLU1TOVhlMmR3WkZObVBHQXppQnhGMHQ1SHdDd2VrMXk3d003ZDZ6eWdzVmx5VmMwUnJrN0tZMUJrNEVTTENCSTFtQWh4TFBBb1FiTkk5MDVFeFFGR2PSAbQCQVVfeXFMTWI1ODBpNi03Wnk5S014WWxwUzRfWlhDYUk0dExROEdDWHUtaHpUVFJfRktiUkVReEhhYnQ1QlVzdEtGQmx6NmQxN2swVlR5cWFoeUZhWlRrT3BqRWt3ZjZYTXBManFDS3VlNWo2dVJIR08wang5Z2dNZTBabzdfWmFnUUQ5QmtmaG9xRlk3WWM0djhQSTZzYkVDWHp5OTJLWWJLSUZvYTVMRW1xby1aZVNxVk54WFlEdXp4ekFkQlIwTWlSNzg3U0pGRVpUbDZ0MHN5eUxSRTA3UXR6NlVGWWNoS3NaRU54NXh0bHRLRkdLYWl3Mm9QS0M4SjZBbUhPSWZ0UDVlQXljMURyU3hFelh6U3cydWRBTExOTTBVQUpfWTgyUzM1ZDk3dGxBenRWOUNWQkI?oc=5",
+  "topic": "Market Open · 28 Dec 2026",
+  "source_line": "Source: Moneycontrol.com",
+  "mood": "bearish",
+  "sector": "economy",
+  "share_to_feed": true,
+  "cover_badge": "MARKET OPEN",
+  "cover_stat": "250 PTS",
+  "cover_headline": "Sensex *Gira*, Nifty 25200 Ke *Neeche*!",
+  "cover_sub": "PSU banks aur smallcaps mein bhari girawat!",
+  "first_comment": "Aaj market recover karega ya aur girega? Green 💚 ya Red 🔴",
+  "caption": "Direct mutual fund ka ₹0 commission vs Regular plan — 15 saal mein ₹9 lakh ka farq! Aaj market open hote hi Sensex 250 points se zyada gir gaya hai aur Nifty 25,200 ke neeche फिसल gaya hai. PSU banks, media stocks aur smallcaps mein zabardast dabav dekhne ko mil raha hai! Kya aaj Nifty 25,200 ke upar wapas aayega? 👇 Follow @thebizticker 📊 | Not financial advice.\nSource: Moneycontrol.com #StockMarketIndia #Nifty50 #Sensex #ShareMarketHindi #TheBizTicker",
+  "scenes": [
+    {
+      "kicker": "MARKET OPEN",
+      "headline": "Sensex *Fals* Over 250 Pts!",
+      "tone": "urgent",
+      "min_duration": 4.0,
+      "voice": "डायरेक्ट म्यूचुअल फंड का ज़ीरो कमीशन वर्सेस रेगुलर प्लान, पंद्रह साल में नौ लाख का फर्क!",
+      "caption": [
+        "Direct mutual fund ka",
+        "₹0 commission vs Regular",
+        "plan mein ₹9 lakh farq!"
+      ],
+      "image_query": "stock market ticker red drop",
+      "visual": {
+        "type": "photo",
+        "stat": "250 PTS",
+        "note": "Sensex gap down opening",
+        "bullets": [
+          "Sensex falls over 250 pts",
+          "Nifty slips below 25,200"
+        ]
+      }
+    },
+    {
+      "kicker": "NIFTY UPDATE",
+      "headline": "Nifty *Slips* Below 25,200!",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "क्या आपको पता है कि आज निफ्टी ने बावन हज़ार का लेवल तोड़ दिया है?",
+      "caption": [
+        "Kya aapko pata hai",
+        "ki aaj Nifty ne",
+        "25,200 level tod diya!"
+      ],
+      "image_query": "nifty chart red downward trend",
+      "visual": {
+        "type": "counter",
+        "to": 25200,
+        "prefix": "",
+        "suffix": "",
+        "label": "Nifty 50 Index"
+      }
+    },
+    {
+      "kicker": "SECTOR DRAG",
+      "headline": "PSU Banks & *Smallcaps* Slide!",
+      "tone": "serious",
+      "min_duration": 4.0,
+      "voice": "पीएसयू बैंक और मीडिया स्टॉक ने मार्केट को नीचे खींच लिया है!",
+      "caption": [
+        "PSU banks aur media",
+        "stocks ne market ko",
+        "neeche khinch liya!"
+      ],
+      "image_query": "indian bank stock market loss",
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "icon": "📉",
+            "text": "PSU Banks & Media drag"
+          },
+          {
+            "icon": "🔻",
+            "text": "Smallcaps slide 1 percent"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "STOCK FOCUS",
+      "headline": "Yes Bank & *IREDA* In Focus!",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "येस बैंक और इरेडा जैसे स्टॉक पर आज सबकी नज़र बनी हुई है!",
+      "caption": [
+        "Yes Bank aur IREDA",
+        "jaise stocks par aaj",
+        "sabki nazar bani hui hai!"
+      ],
+      "image_query": "trader looking at trading terminal",
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": "Yes Bank",
+            "value": 4,
+            "prefix": "+",
+            "suffix": "%"
+          },
+          {
+            "label": "Smallcaps",
+            "value": 1,
+            "prefix": "-",
+            "suffix": "%"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "OUTRO",
+      "headline": "Stay *Alert* In Trade!",
+      "tone": "friendly",
+      "min_duration": 4.0,
+      "voice": "अपने उस दोस्त को भेजो जो ट्रेडिंग करता है, और The Biz Ticker को फॉलो करो!",
+      "caption": [
+        "Apne us dost ko",
+        "bhejo jo trading karta",
+        "hai aur The Biz",
+        "Ticker ko follow karo!"
+      ],
+      "image_query": "mumbai stock exchange building",
+      "visual": {
+        "type": "outro",
+        "cta": "Save, Share & Follow @thebizticker"
+      }
+    }
+  ]
+}
