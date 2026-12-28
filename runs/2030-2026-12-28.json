@@ -1,0 +1,182 @@
+{
+  "skip": false,
+  "style": "explainer",
+  "lang": "hi",
+  "voice": "male",
+  "concept": "FII vs DII Flows — who really moves Nifty",
+  "story_title": "Explainer: FII vs DII Flows — who really moves Nifty (28 Dec 2026)",
+  "story_link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOdDRhb2hiREdXNk9CTGVJeF9LaDVkZ0ZUSjZPR1B4Z0o0QVJUZ3lQeWtmSG5iNmd1QWN6eURNQ0ZDVzN1Nmg0d3pqZ2RkU2RRcUJCMDBOazNMMUxRNzhLZUhVb0dsNlMweFA3NWh4dnlzUlVoZDJrTGRjdGhTOVFtTThWMURnNVRMVHcxUTBlcmhzR3NkLTJVR1dLY2FuYkJMTDd2NzRNNEZjQUFQOTJfbWlGZTNpb0ZUdWVKQzdjamZfS2ppMzA0Y0tEcHNGSHFtd3ZuMHVxM0M3UWU3?oc=5",
+  "topic": "Explainer · Market Dynamics",
+  "source_line": "Sources: Google News · 28 Dec 2026",
+  "mood": "neutral",
+  "sector": "Market Dynamics",
+  "share_to_feed": true,
+  "caption": "₹70,000 monthly salary wale investor ke liye asal sach: FII aur DII mein se market ka asli raja kaun hai? - FIIs foreign institutional investors hain jo global liquidity control karte hain.\n- DIIs domestic funds hain jo SIP aur retail saving se Nifty ko support dete hain.\n- Jab FII bechte hain, toh DII ki buying market ko crash hone se bachati hai!\n- Kya aapne SIP continue rakhi hai is correction mein? Tumhara SIP *portfolio* green hai ya red? Comment mein batao 👇\nFollow The Biz Ticker 📊 | Not financial advice.\nSource: Google News #StockMarketIndia #Nifty50 #FIIvsDII #TheBizTicker #ShareMarketHindi",
+  "cover_badge": "MARKET FLOW",
+  "cover_stat": "₹50,000 Cr",
+  "cover_headline": "FII *vs* DII: Kaun *moves* Nifty?",
+  "cover_sub": "Asli power kiske paas hai aaj?",
+  "first_comment": "Tumhara SIP *portfolio* green hai ya red? Green 💚 ya Red 🔴 👇",
+  "scenes": [
+    {
+      "bg": "black",
+      "kicker": "EXPLAINER",
+      "headline": "FII *vs* DII Flows",
+      "source": "The Biz Ticker",
+      "tone": "excited",
+      "min_duration": 5.0,
+      "voice": "₹70,000 monthly salary wala jab SIP karta hai, toh FII aur DII mein se asli market *mover* kaun banta hai?",
+      "caption": [
+        "₹70,000 monthly salary wala",
+        "jab SIP karta hai",
+        "toh FII aur DII",
+        "mein se asli *mover* kaun?"
+      ],
+      "image_query": "indian rupee cash",
+      "visual": {
+        "type": "photo",
+        "stat": "₹70,000",
+        "note": "Salary & Market Flows",
+        "bullets": [
+          "Retail power in SIP",
+          "Institutional giants"
+        ]
+      }
+    },
+    {
+      "bg": "paper",
+      "kicker": "FOREIGN PLAYERS",
+      "headline": "What are *FII* Flows?",
+      "source": "The Biz Ticker",
+      "tone": "curious",
+      "min_duration": 5.0,
+      "voice": "FIIs yaani Foreign Institutional Investors. Jab ye bade funds withdraw karte hain, toh Nifty mein *panic* kyu aata hai?",
+      "caption": [
+        "FIIs yaani Foreign Institutional",
+        "Investors. Jab ye funds",
+        "withdraw karte hain, panic kyu?"
+      ],
+      "image_query": "stock market ticker",
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": "FII Outflow",
+            "value": 15000,
+            "prefix": "₹",
+            "suffix": " Cr"
+          },
+          {
+            "label": "Impact",
+            "value": 80,
+            "prefix": "",
+            "suffix": "% Vol"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "blue",
+      "kicker": "DOMESTIC POWER",
+      "headline": "The *DII* Shield",
+      "source": "The Biz Ticker",
+      "tone": "excited",
+      "min_duration": 5.0,
+      "voice": "Lekin ruko! DIIs yani Domestic Institutional Investors aur hamari SIPs milkar ₹20,000 crore+ har mahine market mein *pump* karte hain!",
+      "caption": [
+        "Lekin ruko! DIIs yani",
+        "Domestic Institutional Investors aur",
+        "hamari SIPs ₹20,000 crore pump!"
+      ],
+      "image_query": "mumbai skyline office",
+      "visual": {
+        "type": "photo",
+        "stat": "₹20,000 Cr",
+        "note": "Monthly SIP Inflows",
+        "bullets": [
+          "Mutual fund strength",
+          "Domestic cushion"
+        ]
+      }
+    },
+    {
+      "bg": "paper",
+      "kicker": "BATTLEGROUND",
+      "headline": "Who *Really* Wins?",
+      "source": "The Biz Ticker",
+      "tone": "urgent",
+      "min_duration": 5.0,
+      "voice": "Pehle FIIs akele market chalate the! Par ab jab FIIs bechte hain, toh DIIs ki *buying* market ko girne nahi deti!",
+      "caption": [
+        "Pehle FIIs akele market",
+        "chalate the! Par ab",
+        "DII buying market",
+        "ko bachati hai!"
+      ],
+      "image_query": "young professional laptop",
+      "visual": {
+        "type": "versus",
+        "left": {
+          "name": "FII",
+          "label": "Global Money",
+          "value": "High Vol",
+          "color": "dark"
+        },
+        "right": {
+          "name": "DII",
+          "label": "SIP Power",
+          "value": "Steady",
+          "color": "yel"
+        }
+      }
+    },
+    {
+      "bg": "blue",
+      "kicker": "KEY LESSON",
+      "headline": "What It *Means* For You",
+      "source": "The Biz Ticker",
+      "tone": "curious",
+      "min_duration": 5.0,
+      "voice": "Iska matlab ye hai ki short term mein FIIs mood bigadte hain, par long term mein India ka domestic *capital* hi jeetta hai!",
+      "caption": [
+        "Iska matlab ye hai",
+        "ki short term mein",
+        "FIIs mood bigadte",
+        "hain, long term!"
+      ],
+      "image_query": "credit card payment",
+      "visual": {
+        "type": "strike",
+        "not": "FII alone controls Nifty",
+        "but": "DII SIP power balances market",
+        "highlight": 2,
+        "reveal_at": 2.0
+      }
+    },
+    {
+      "bg": "black",
+      "kicker": "SUMMARY",
+      "headline": "Stay *Invested* & Smart",
+      "source": "The Biz Ticker",
+      "tone": "excited",
+      "min_duration": 5.0,
+      "voice": "Tumhara SIP portfolio green hai ya red? Apne us dost ko bhejo jo roz FII data track karta hai, aur The Biz Ticker ko follow karo!",
+      "caption": [
+        "Tumhara SIP portfolio green",
+        "hai ya red? Apne",
+        "dost ko bhejo Follow",
+        "The Biz Ticker!"
+      ],
+      "image_query": "stock market ticker",
+      "visual": {
+        "type": "question",
+        "text": "Tumhara SIP portfolio *green* hai ya *red*?",
+        "recap": [
+          "FII drives short term volatility",
+          "DII & SIP provides long-term floor"
+        ],
+        "disclaimer": "Not investment advice."
+      }
+    }
+  ]
+}
