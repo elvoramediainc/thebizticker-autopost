@@ -1,0 +1,76 @@
+{
+  "skip": false,
+  "style": "story",
+  "lang": "hi",
+  "voice": "female",
+  "story_title": "IPO Gyan Story: Cut-Off Price & Lot Size (28 Dec 2026)",
+  "story_link": "https://thebizticker.local/ipo-gyan/2026-12-28",
+  "topic": "IPO GYAN · 28 Dec 2026",
+  "source_line": "Source: SEBI / NSE / BSE",
+  "mood": "neutral",
+  "sector": "ipo",
+  "scenes": [
+    {
+      "kicker": "IPO GYAN",
+      "headline": "Wait - Lower Band Application!",
+      "tone": "urgent",
+      "min_duration": 5.0,
+      "voice": "रुको - लोअर बैंड पर अप्लाई करके अलॉटमेंट मिलना लगभग इंपॉसिबल क्यों होता है?",
+      "caption": [
+        "Wait - *lower band*",
+        "par apply karke allotment",
+        "milna *impossible* kyun hota hai?"
+      ],
+      "image_query": "stock market trading terminal app",
+      "visual": {
+        "type": "photo",
+        "stat": "Cut-Off Price Risk",
+        "note": "Lower Band Trap"
+      }
+    },
+    {
+      "kicker": "FULL UPDATE",
+      "headline": "Cut-Off & Lot Size",
+      "tone": "curious",
+      "min_duration": 10.0,
+      "voice": "रिटेल इन्वेस्टर्स जब प्राइस बैंड के लोअर एंड पर बिड करते हैं, तो डिमांड हाई होने पर उन्हें शेयर्स अलॉट नहीं होते! हमेशा कट-ऑफ प्राइस चेकबॉक्सेलेक्ट करें और प्रॉपर लॉट साइज़ में अप्लाई करें।",
+      "caption": [
+        "Retail investors jab *lower",
+        "end* par bid karte",
+        "hain demand high hone",
+        "par shares *allot* nahi",
+        "hote! Hamesha *cut-off* price",
+        "aur proper lot size chunein."
+      ],
+      "image_query": "india stock exchange building mumbai",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "Bidding at lower band risks zero allotment in oversubscribed IPOs",
+          "Always check 'Cut-Off' option to match the final discovered issue price"
+        ]
+      }
+    },
+    {
+      "kicker": "FOLLOW",
+      "headline": "SAVE & *SHARE* KARO",
+      "tone": "friendly",
+      "min_duration": 4.0,
+      "voice": "ऐसे ही तेज़ मार्केट और IPO अपडेट्स रोज़ पाने के लिए अभी The Biz Ticker को फॉलो करो और शेयर करो!",
+      "caption": [
+        "Aise hi tez market",
+        "aur IPO updates roz",
+        "paane ke liye abhi",
+        "*The Biz Ticker* ko",
+        "Follow karo aur share karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker"
+      }
+    }
+  ],
+  "cover_headline": "Wait - Lower Band Par Allotment Kyun Nahi Milti?",
+  "cover_sub": "IPO Gyan: Cut-Off Price & Lot Size Secrets",
+  "caption": "Wait - lower band par apply karke allotment milna almost impossible kyun hota hai? Retail investors jab price band ke lower end par bid karte hain, toh demand high hone par unhe shares allot nahi hote! Hamesha cut-off price checkbox select karein aur proper lot size mein apply karein. Aise hi tez market aur IPO updates roz paane ke liye abhi The Biz Ticker ko Follow karo aur share karo! #ipo #stockmarket #investing #ipogyan #businessnews"
+}
