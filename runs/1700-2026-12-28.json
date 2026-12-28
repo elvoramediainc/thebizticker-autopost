@@ -1,0 +1,179 @@
+{
+  "skip": false,
+  "style": "viral",
+  "lang": "hi",
+  "voice": "male",
+  "series": "PAISA SMART",
+  "day": 15,
+  "concept": "30% Credit Utilization Rule",
+  "cover_badge": "PAISA SMART · DAY 15",
+  "cover_stat": "30%",
+  "cover_headline": "3 CIBIL *Rules* jo score girne se bachaye!",
+  "cover_sub": "Why spending 80% limit damages your score",
+  "topic": "PAISA SMART · DAY 15",
+  "story_title": "Paisa Smart: Day 15 — 30% Credit Utilization Rule",
+  "story_link": "https://thebizticker.local/paisa-smart/day-15",
+  "source_line": "Sources: Credit Bureau Rules",
+  "mood": "neutral",
+  "caption": "3 CIBIL rules jo ₹1 lakh credit limit par aapka score 50+ points gira sakte hain! 👇 01. Spending over 30% of total limit makes you look credit hungry to banks.\n02. High utilization ratio directly lowers your CIBIL score.\n03. Ask your bank to increase total limit to automatically lower your ratio.\n04. Split your monthly spends across 2 different credit cards.\n05. Pay partial bill BEFORE statement generation date to report low balance. Aap apna card monthly 30% se KAM use karte ho ya ZYADA? Paisa Smart • Day 15/100 | Education only, not financial advice. #PaisaSmart #Day15 #TheBizTicker #FinanceInHindi #CIBILScore #CreditCardTips #PersonalFinance #CreditLimit",
+  "scenes": [
+    {
+      "bg": "red",
+      "tone": "urgent",
+      "voice": "1 लाख की क्रेडिट लिमिट पर 80 हजार खर्च करने से CIBIL स्कोर 50 पॉइंट क्यों गिर जाता है?",
+      "caption": [
+        "₹1 Lakh limit par",
+        "80% spend karne se",
+        "*CIBIL score* kyun gira?"
+      ],
+      "image_query": "credit card payment decline stress",
+      "visual": {
+        "type": "title",
+        "badge": "DAY 15",
+        "big": "CIBIL DROP",
+        "size": 170,
+        "color": "red",
+        "sub": "₹1 Lakh limit par 80% spend = CIBIL Drop!",
+        "card": "red"
+      }
+    },
+    {
+      "bg": "dark",
+      "tone": "urgent",
+      "voice": "क्रेडिट ब्यूरो आपकी क्रेडिट यूटिलाइजेशन रेशियो यानी CUR हमेशा ट्रैक करते हैं!",
+      "caption": [
+        "Credit Bureaus aapki *Credit",
+        "Utilization Ratio* hamesha",
+        "track karte hain!"
+      ],
+      "image_query": "financial dashboard credit score",
+      "visual": {
+        "type": "gauge",
+        "title": "Ideal Credit Utilization",
+        "min": 0,
+        "max": 100,
+        "value": 30,
+        "min_label": "0%",
+        "max_label": "100%",
+        "pills": [
+          {
+            "text": "30% Safe Zone",
+            "color": "grn"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "yellow",
+      "tone": "urgent",
+      "voice": "अगर लिमिट 1 लाख है और 80 हजार खर्च किए, तो बैंक आपको क्रेडिट हंग्री और रिस्की मानते हैं!",
+      "caption": [
+        "Limit ₹1 Lakh hai",
+        "aur ₹80,000 spend kiya",
+        "to bank *Risky* samajhta hai!"
+      ],
+      "image_query": "bank credit card rejection",
+      "visual": {
+        "type": "hbars",
+        "title": "Utilization Risk Level",
+        "rows": [
+          {
+            "label": "< 30%",
+            "value": 30,
+            "text": "Safe Zone",
+            "color": "grn"
+          },
+          {
+            "label": "> 80%",
+            "value": 80,
+            "text": "High Risk!",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "paper",
+      "tone": "excited",
+      "voice": "अगर खर्च ज्यादा है, तो 1 कार्ड की जगह स्पेंड 2 कार्ड्स में बांटे या लिमिट बढ़वाएं!",
+      "caption": [
+        "Kharcha zyada hai? Spends",
+        "ko *2 Cards* mein",
+        "split karo ya limit badao!"
+      ],
+      "image_query": "multiple credit cards hand",
+      "visual": {
+        "type": "flow",
+        "label": "SMART SPLIT",
+        "label_color": "blu",
+        "from": "💳 Card 1",
+        "to": "💳 Card 2",
+        "sub": "Keep each card under 30% limit"
+      }
+    },
+    {
+      "bg": "purple",
+      "tone": "excited",
+      "voice": "बिल जनरेट होने की तारीख से पहले आधी पेमेंट कर दें, जिससे ब्यूरो को कम बैलेंस रिपोर्ट होगा!",
+      "caption": [
+        "Bill date se pehle",
+        "partial *Payment* kar do",
+        "CIBIL score safe rahega!"
+      ],
+      "image_query": "mobile banking online bill payment",
+      "visual": {
+        "type": "check",
+        "sub": "Pay before bill date = Lower reported balance",
+        "cross": false
+      }
+    },
+    {
+      "bg": "blue",
+      "tone": "excited",
+      "voice": "गोल्डन रूल याद रखें: अपनी कुल क्रेडिट लिमिट का 30% से कम ही खर्च करना है!",
+      "caption": [
+        "Golden Rule yaad rakho",
+        "Total limit ka *30%",
+        "MAX* hi use karna hai!"
+      ],
+      "image_query": "cibil score meter high 750",
+      "visual": {
+        "type": "number",
+        "n": "30%",
+        "label": "MAX UTILIZATION",
+        "sub": "Best for 750+ CIBIL score"
+      }
+    },
+    {
+      "bg": "green",
+      "tone": "excited",
+      "voice": "The Biz Ticker को फॉलो करें! आप हर महीने अपनी क्रेडिट लिमिट का कितना % खर्च करते हैं?",
+      "caption": [
+        "Follow *The Biz Ticker*!",
+        "Aap monthly limit ka",
+        "kitna % spend karte ho?"
+      ],
+      "visual": {
+        "type": "follow",
+        "button": "Following",
+        "sub": "Aap 30% se KAM use karte ho ya ZYADA?"
+      }
+    },
+    {
+      "bg": "dark",
+      "tone": "urgent",
+      "voice": "कल डे 16 में देखिए व्हाट्सएप पर आई .apk फाइल खोलते ही बैंक अकाउंट कैसे खाली हो जाता है!",
+      "caption": [
+        "Day 16 Tomorrow! *APK",
+        "File* open karte hi",
+        "bank account khali?"
+      ],
+      "visual": {
+        "type": "next",
+        "badge": "DAY 16 TOMORROW",
+        "icon": "🔥",
+        "sub": "WhatsApp pe aayi .apk file open karte hi bank account khali!"
+      }
+    }
+  ]
+}
