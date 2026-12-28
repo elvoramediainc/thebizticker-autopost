@@ -1,0 +1,68 @@
+{
+  "skip": false,
+  "style": "story",
+  "lang": "hi",
+  "voice": "female",
+  "story_title": "Breaking Story: Top Stocks in Focus Today (28 Dec 2026)",
+  "story_link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQTkJYekJ0Uk93TWVrbktlYlVGbHdzVzBCOEtTU29iM1UzZ2RxdVJHTTNZcktpcmtDakYxRXd5MGR3NXd4TEY3Z0FOUjdpM0twYllWc0FVVWcxcjlyTndhaHhfVzVEb1FWQU5yeUZDQlZORVlVNTl4RS1vd3lnc3dvVV85X1RnMWIwa29vVy1vNlNBZ2V5ajEwLVk1SENYWWdwM1JreWdPdi1fTVY5M05TOW1Gc0V5aG81MHVMSXhVTk5ES3VBajJXNUtMeUVab3Z0Q0ZrS0VvNHVXTnc3Z1hQZERyNVRsSXJKeUx6bnFFa1NOcUpmYWfSAfsBQVVfeXFMT1YxcEpDSDBCNDFKdFdXNGZTbklKVkVtSzFZdXo1YUxqYmpJcURQNUJWcDEtX2V1WGtuNDJGZC1ndUppVThXYmduUXlsSWFkTjRRRkxUTzJjdUtnZWpzY3FCWTc1NGg0aFdQZDk3WmhKR3lZMGNja25nUWZGUkFaRmtsU2I3WTBobWpGQ0N4LUpTRDFQb2QtajdBNTF6cjIxampMMUZMR05tTG02Y3JoRkJNQXBMVE1yNWJ5TGhUS3FiVjJId2FWMVp0TFBmcFFBUUE5S2pLR2xLVFRYemdOcllhTEVTWS0wZ1ZPMVYyUDFEN00zV2FQNC1Tcnc?oc=5",
+  "topic": "BREAKING NEWS · 28 Dec 2026",
+  "source_line": "Source: Livemint",
+  "mood": "neutral",
+  "sector": "economy",
+  "scenes": [
+    {
+      "kicker": "BREAKING",
+      "headline": "Yes Bank & RVNL Focus",
+      "tone": "urgent",
+      "min_duration": 4.5,
+      "voice": "रुको — मार्केट में इतनी गिरावट के बाद भी ये ३ बड़े स्टॉक फोकस में क्यों हैं?",
+      "caption": [
+        "Wait — market mein",
+        "itni girawat ke baad",
+        "yeh 3 stocks *focus* mein!"
+      ],
+      "image_query": "stock market trading floor india",
+      "visual": {
+        "type": "photo",
+        "stat": "TOP STOCKS",
+        "note": "Monday Market Focus"
+      }
+    },
+    {
+      "kicker": "FULL UPDATE",
+      "headline": "Monday Key Stock Watch",
+      "tone": "curious",
+      "min_duration": 8.0,
+      "voice": "आज Yes Bank, RVNL और IREDA के शेयर पर सबकी नज़र है! क्या आपने इन्हें अपनी वॉचलिस्ट में जोड़ लिया?",
+      "caption": [
+        "Aaj Yes Bank, RVNL",
+        "aur IREDA par nazar!",
+        "Watchlist mein add kiya kya?"
+      ],
+      "image_query": "indian stock market charts",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "Yes Bank, RVNL & IREDA in focus",
+          "Traders tracking volume action today"
+        ]
+      }
+    },
+    {
+      "kicker": "FOLLOW",
+      "headline": "SAVE & *SHARE* KARO",
+      "tone": "friendly",
+      "min_duration": 4.0,
+      "voice": "ऐसे ही तेज़ मार्केट और IPO अपडेट्स रोज़ पाने के लिए अभी The Biz Ticker को फॉलो करो और शेयर करो!",
+      "caption": [
+        "Roz aise tez market",
+        "updates ke liye *follow*",
+        "aur share karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker"
+      }
+    }
+  ]
+}
