@@ -1,303 +1,244 @@
 {
- "generated": "2026-12-21 11:00 IST",
+ "generated": "2026-12-28 11:06 IST",
  "days": 7,
- "followers": 8,
- "followers_gained": 0,
+ "followers": 10,
+ "followers_gained": 2,
  "account": {
-  "reach": 2291,
-  "views": 4053,
-  "profile_views": 62,
-  "accounts_engaged": 26,
-  "total_interactions": 251,
+  "reach": 1180,
+  "views": 1884,
+  "profile_views": 23,
+  "accounts_engaged": 16,
+  "total_interactions": 161,
   "website_clicks": 0,
-  "reach_non_follower": 2288,
-  "reach_follower": 8
+  "reach_follower": 8,
+  "reach_non_follower": 1169
  },
  "totals": {
-  "saves": 6,
-  "shares": 2,
+  "saves": 0,
+  "shares": 0,
   "comments": 0,
-  "likes": 189
+  "likes": 110
  },
- "posts": 33,
+ "posts": 26,
  "best": [
   {
-   "when": "Mon 14 Dec 15:57",
-   "slot": "15:57 manual",
+   "when": "Mon 21 Dec 17:13",
+   "slot": "17:00 Explainer Reel",
    "type": "Reel",
-   "hook": "Business news, minus the confusion 📊",
-   "permalink": "https://www.instagram.com/reel/Dg7PKH6vc3C/",
-   "reach": 490,
-   "views": 611,
+   "hook": "Three trade deals in four days… yet the rupee fell 🤔",
+   "permalink": "https://www.instagram.com/reel/DhNZXEVgtPU/",
+   "reach": 163,
+   "views": 182,
    "likes": 8,
    "comments": 0,
    "saves": 0,
-   "shares": 2,
-   "follows": null,
-   "profile_visits": null,
-   "avg_watch_s": 3.1
-  },
-  {
-   "when": "Wed 16 Dec 21:36",
-   "slot": "21:36 manual",
-   "type": "Reel",
-   "hook": "⚠️ Profit bada, par share price kyun gira? Isko save aur share karo!",
-   "permalink": "https://www.instagram.com/reel/DhA_jtjPrxV/",
-   "reach": 167,
-   "views": 195,
-   "likes": 8,
-   "comments": 0,
-   "saves": 1,
    "shares": 0,
    "follows": null,
    "profile_visits": null,
-   "avg_watch_s": 4.4
+   "avg_watch_s": 2.8
   },
   {
-   "when": "Mon 14 Dec 15:15",
-   "slot": "15:15 manual",
-   "type": "Reel",
-   "hook": "Tuborg's maker is coming to the stock market 📈",
-   "permalink": "https://www.instagram.com/reel/Dg7KSz9Qu0X/",
-   "reach": 153,
-   "views": 178,
-   "likes": 7,
-   "comments": 0,
-   "saves": 0,
-   "shares": 0,
-   "follows": null,
-   "profile_visits": null,
-   "avg_watch_s": 5.1
-  }
- ],
- "worst": [
-  {
-   "when": "Mon 14 Dec 15:01",
-   "slot": "15:01 manual",
-   "type": "Post",
-   "hook": "About 268 IndiGo flights were cancelled in one morning. Here's why ✈️",
-   "permalink": "https://www.instagram.com/p/Dg7Iw8GnFJ7/",
-   "reach": 9,
-   "views": 23,
-   "likes": 5,
-   "comments": 0,
-   "saves": 0,
-   "shares": 0,
-   "follows": 0,
-   "profile_visits": 0,
-   "avg_watch_s": null
-  },
-  {
-   "when": "Tue 15 Dec 09:26",
+   "when": "Thu 24 Dec 09:25",
    "slot": "09:00 Feed",
-   "type": "Post",
-   "hook": "Why is everyone in the stock market talking about 17% today? 🇮🇳",
-   "permalink": "https://www.instagram.com/p/Dg9HOEkuZup/",
-   "reach": 5,
-   "views": 22,
+   "type": "Reel",
+   "hook": "GIFT Nifty kya signal de raha hai aaj? 🚨 Market Open Highlights:",
+   "permalink": "https://www.instagram.com/reel/DhUSMpupQqV/",
+   "reach": 124,
+   "views": 136,
+   "likes": 4,
+   "comments": 0,
+   "saves": 0,
+   "shares": 0,
+   "follows": null,
+   "profile_visits": null,
+   "avg_watch_s": 1.3
+  },
+  {
+   "when": "Wed 23 Dec 17:20",
+   "slot": "17:00 Explainer Reel",
+   "type": "Reel",
+   "hook": "GMP dekh ke IPO apply karne ka zamana gaya! SEBI ke naye rules ke baad, kisi bhi",
+   "permalink": "https://www.instagram.com/reel/DhSjzq5BTDp/",
+   "reach": 109,
+   "views": 130,
    "likes": 6,
    "comments": 0,
    "saves": 0,
    "shares": 0,
-   "follows": 0,
-   "profile_visits": 0,
-   "avg_watch_s": null
+   "follows": null,
+   "profile_visits": null,
+   "avg_watch_s": 4.1
+  }
+ ],
+ "worst": [
+  {
+   "when": "Fri 25 Dec 09:27",
+   "slot": "09:00 Feed",
+   "type": "Reel",
+   "hook": "Aaj market band hai, par aapki growth nahi! 🎄 Merry Christmas from The Biz Ticke",
+   "permalink": "https://www.instagram.com/reel/DhW3OPKMbK3/",
+   "reach": 8,
+   "views": 13,
+   "likes": 6,
+   "comments": 0,
+   "saves": 0,
+   "shares": 0,
+   "follows": null,
+   "profile_visits": null,
+   "avg_watch_s": 9.1
   },
   {
-   "when": "Sun 20 Dec 12:06",
-   "slot": "12:00 Feed",
+   "when": "Thu 24 Dec 09:35",
+   "slot": "09:00 Feed",
    "type": "Post",
-   "hook": "This Indian toy brand just raised ₹600 crore. Most of its sales come from abroad",
-   "permalink": "https://www.instagram.com/p/DhKRfE3jg-k/",
-   "reach": 3,
-   "views": 13,
-   "likes": 4,
+   "hook": "Indian stock markets ended higher on Dec. 23, 2026 after a volatile session.",
+   "permalink": "https://www.instagram.com/p/DhUTfA7jNFt/",
+   "reach": 4,
+   "views": 17,
+   "likes": 5,
    "comments": 0,
    "saves": 0,
    "shares": 0,
    "follows": 0,
    "profile_visits": 1,
    "avg_watch_s": null
+  },
+  {
+   "when": "Mon 28 Dec 09:30",
+   "slot": "09:00 Feed",
+   "type": "Reel",
+   "hook": "Direct mutual fund ka ₹0 commission vs Regular plan — 15 saal mein ₹9 lakh ka fa",
+   "permalink": "https://www.instagram.com/reel/DhemCOytd-Z/",
+   "reach": 1,
+   "views": 2,
+   "likes": 1,
+   "comments": 0,
+   "saves": 0,
+   "shares": 0,
+   "follows": null,
+   "profile_visits": null,
+   "avg_watch_s": 1.7
   }
  ],
  "by_slot": [
   {
-   "slot": "15:57 manual",
+   "slot": "21:03 manual",
    "posts": 1,
-   "reach": 490,
-   "views": 611,
-   "saves": 0,
-   "shares": 2,
-   "comments": 0,
-   "avg_reach": 490.0
-  },
-  {
-   "slot": "21:36 manual",
-   "posts": 1,
-   "reach": 167,
-   "views": 195,
-   "saves": 1,
-   "shares": 0,
-   "comments": 0,
-   "avg_reach": 167.0
-  },
-  {
-   "slot": "15:15 manual",
-   "posts": 1,
-   "reach": 153,
-   "views": 178,
+   "reach": 87,
+   "views": 116,
    "saves": 0,
    "shares": 0,
    "comments": 0,
-   "avg_reach": 153.0
+   "avg_reach": 87.0
   },
   {
-   "slot": "20:42 manual",
+   "slot": "20:44 manual",
    "posts": 1,
-   "reach": 106,
-   "views": 127,
-   "saves": 1,
-   "shares": 0,
-   "comments": 0,
-   "avg_reach": 106.0
-  },
-  {
-   "slot": "20:52 manual",
-   "posts": 1,
-   "reach": 105,
-   "views": 121,
+   "reach": 61,
+   "views": 68,
    "saves": 0,
    "shares": 0,
    "comments": 0,
-   "avg_reach": 105.0
-  },
-  {
-   "slot": "21:00 manual",
-   "posts": 1,
-   "reach": 102,
-   "views": 83,
-   "saves": 0,
-   "shares": 0,
-   "comments": 0,
-   "avg_reach": 102.0
-  },
-  {
-   "slot": "20:10 manual",
-   "posts": 1,
-   "reach": 101,
-   "views": 132,
-   "saves": 0,
-   "shares": 0,
-   "comments": 0,
-   "avg_reach": 101.0
+   "avg_reach": 61.0
   },
   {
    "slot": "17:00 Explainer Reel",
    "posts": 8,
-   "reach": 784,
-   "views": 929,
-   "saves": 2,
-   "shares": 0,
-   "comments": 0,
-   "avg_reach": 98.0
-  },
-  {
-   "slot": "21:01 manual",
-   "posts": 1,
-   "reach": 97,
-   "views": 113,
+   "reach": 472,
+   "views": 547,
    "saves": 0,
    "shares": 0,
    "comments": 0,
-   "avg_reach": 97.0
-  },
-  {
-   "slot": "11:00 Viral Reel",
-   "posts": 2,
-   "reach": 190,
-   "views": 240,
-   "saves": 0,
-   "shares": 0,
-   "comments": 0,
-   "avg_reach": 95.0
+   "avg_reach": 59.0
   },
   {
    "slot": "09:00 Feed",
-   "posts": 7,
-   "reach": 512,
-   "views": 660,
-   "saves": 2,
-   "shares": 0,
-   "comments": 0,
-   "avg_reach": 73.1
-  },
-  {
-   "slot": "12:00 Feed",
-   "posts": 3,
-   "reach": 158,
-   "views": 228,
+   "posts": 8,
+   "reach": 443,
+   "views": 545,
    "saves": 0,
    "shares": 0,
    "comments": 0,
-   "avg_reach": 52.7
+   "avg_reach": 55.4
   },
   {
-   "slot": "19:00 News Reel",
-   "posts": 2,
-   "reach": 100,
-   "views": 132,
+   "slot": "20:58 manual",
+   "posts": 1,
+   "reach": 55,
+   "views": 70,
    "saves": 0,
    "shares": 0,
    "comments": 0,
-   "avg_reach": 50.0
+   "avg_reach": 55.0
+  },
+  {
+   "slot": "21:02 manual",
+   "posts": 1,
+   "reach": 49,
+   "views": 58,
+   "saves": 0,
+   "shares": 0,
+   "comments": 0,
+   "avg_reach": 49.0
   },
   {
    "slot": "14:00 Feed",
-   "posts": 2,
-   "reach": 70,
-   "views": 122,
+   "posts": 3,
+   "reach": 142,
+   "views": 205,
    "saves": 0,
    "shares": 0,
    "comments": 0,
-   "avg_reach": 35.0
+   "avg_reach": 47.3
   },
   {
-   "slot": "15:01 manual",
-   "posts": 1,
-   "reach": 9,
-   "views": 23,
+   "slot": "21:01 manual",
+   "posts": 2,
+   "reach": 77,
+   "views": 100,
    "saves": 0,
    "shares": 0,
    "comments": 0,
-   "avg_reach": 9.0
+   "avg_reach": 38.5
+  },
+  {
+   "slot": "20:45 manual",
+   "posts": 1,
+   "reach": 12,
+   "views": 15,
+   "saves": 0,
+   "shares": 0,
+   "comments": 0,
+   "avg_reach": 12.0
   }
  ],
  "by_type": [
   {
    "type": "Reel",
-   "posts": 27,
-   "reach": 2995,
-   "views": 3614,
-   "saves": 6,
-   "shares": 2,
-   "comments": 0,
-   "avg_reach": 110.9
-  },
-  {
-   "type": "Post",
-   "posts": 6,
-   "reach": 149,
-   "views": 280,
+   "posts": 25,
+   "reach": 1394,
+   "views": 1707,
    "saves": 0,
    "shares": 0,
    "comments": 0,
-   "avg_reach": 24.8
+   "avg_reach": 55.8
+  },
+  {
+   "type": "Post",
+   "posts": 1,
+   "reach": 4,
+   "views": 17,
+   "saves": 0,
+   "shares": 0,
+   "comments": 0,
+   "avg_reach": 4.0
   }
  ],
  "takeaways": [
-  "Best post: \"Business news, minus the confusion 📊\" (Reel, 15:57 manual), reach 490. Make more like it.",
-  "Reels reached most on average (110.9 vs 24.8 for Posts).",
-  "Best time slot: 15:57 manual (avg reach 490.0); weakest: 15:01 manual (avg reach 9.0).",
-  "Reels: average watch time 4.9s."
+  "Best post: \"Three trade deals in four days… yet the rupee fell 🤔\" (Reel, 17:00 Explainer Reel), reach 163. Make more like it.",
+  "Reels reached most on average (55.8 vs 4.0 for Posts).",
+  "Best time slot: 21:03 manual (avg reach 87.0); weakest: 20:45 manual (avg reach 12.0).",
+  "Reels: average watch time 4.2s.",
+  "No saves or shares this week: add save-worthy formats (Paisa Smart checklists, explainers)."
  ]
 }
