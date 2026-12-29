@@ -328,23 +328,80 @@ def pick_tag(block: str, tag: str) -> str:
     return decode_xml(m.group(1)) if m else ""
 
 
+def _fetch_rss_xml(url: str) -> str:
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+        ),
+        "Accept": "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+        "Accept-Language": "en-IN,en;q=0.9",
+    }
+    last_err = None
+    for attempt in range(3):
+        req = urllib.request.Request(url, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=25) as r:
+                return r.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            last_err = e
+            if e.code in (429, 500, 502, 503, 504) and attempt < 2:
+                time.sleep(3 * (attempt + 1))
+                continue
+            raise
+        except Exception as e:
+            last_err = e
+            if attempt < 2:
+                time.sleep(2 * (attempt + 1))
+                continue
+            raise
+    raise last_err  # type: ignore[misc]
+
+
 def fetch_news(query: str, limit: int = 10, hide_posted: bool = False) -> dict:
-    feed = f"https://news.google.com/rss/search?q={urllib.parse.quote(query)}&hl=en-IN&gl=IN&ceid=IN:en"
-    req = urllib.request.Request(feed, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        xml = r.read().decode("utf-8", "replace")
+    primary = f"https://news.google.com/rss/search?q={urllib.parse.quote(query)}&hl=en-IN&gl=IN&ceid=IN:en"
+    candidates = [
+        ("google-search", primary),
+        ("et-markets", "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms"),
+        ("livemint-markets", "https://www.livemint.com/rss/markets"),
+        ("moneycontrol-business", "https://www.moneycontrol.com/rss/business.xml"),
+        ("google-business-in", "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-IN&gl=IN&ceid=IN:en"),
+    ]
     posted = {k for e in read_history() if e.get("status") == "published" for k in e.get("keys", [])}
     items = []
-    for chunk in re.split(r"<item[\s>]", xml, flags=re.I)[1:]:
-        block = re.split(r"</item>", chunk, flags=re.I)[0]
-        title, link = pick_tag(block, "title"), pick_tag(block, "link")
-        it = {"title": title, "link": link, "published": pick_tag(block, "pubDate"), "source": pick_tag(block, "source")}
-        it["already_posted"] = any(k in posted for k in story_keys(title, link))
-        items.append(it)
+    seen = set()
+    used_feed = primary
+    last_err = None
+    for name, feed in candidates:
+        try:
+            xml = _fetch_rss_xml(feed)
+        except Exception as e:
+            last_err = e
+            print(f"[fetch_news] {name} failed ({e}); trying fallback RSS...", file=sys.stderr, flush=True)
+            continue
+        parsed = []
+        for chunk in re.split(r"<item[\s>]", xml, flags=re.I)[1:]:
+            block = re.split(r"</item>", chunk, flags=re.I)[0]
+            title, link = pick_tag(block, "title"), pick_tag(block, "link")
+            nt = normalize_title(title)
+            if not nt or nt in seen:
+                continue
+            seen.add(nt)
+            src = pick_tag(block, "source") or name
+            it = {"title": title, "link": link, "published": pick_tag(block, "pubDate"), "source": src}
+            it["already_posted"] = any(k in posted for k in story_keys(title, link))
+            parsed.append(it)
+        if parsed:
+            used_feed = feed
+            items.extend(parsed)
+            if len([i for i in items if not i["already_posted"]]) >= limit or name == "google-search":
+                break
+    if not items and last_err is not None:
+        raise last_err
     if hide_posted:
         items = [i for i in items if not i["already_posted"]]
     items = items[: max(1, min(50, limit))]
-    return {"feed": feed, "count": len(items), "items": items}
+    return {"feed": used_feed, "count": len(items), "items": items}
 
 
 # ------------------------------------------------------------------ template (locked "Market Pulse" + big number + Tiko)
