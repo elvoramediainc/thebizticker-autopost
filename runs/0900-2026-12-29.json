@@ -1,0 +1,136 @@
+{
+  "skip": false,
+  "lang": "hi",
+  "voice": "male",
+  "story_title": "Stock Market Update 29 December 2026: Sensex Fell Over 180 Pts; Nifty 50 Drops Below 25,300 in Early Trading",
+  "story_link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNQVhzd3JZTXNSbG9fMDljMlktVFQySlJYQ2R3RFlUbGJSdDVYb0JvNmVXdHJYVmwzckt0MEIyV19mRjBIeUlrSnhhemFiM3ZMUVktYkNOTmQ1bDJZVHBNQU1JcWlCVmRlV09WdGUyQ2k0cGI2aEpBYWJ3VUFLYjR3bnkyRjlzN2NKaS1BN2RYcnVEczk1VlliMUppXzdOQk5TUldKT0xPekFwUXZzOTZmVDVUcVN0bURJX0lNRWVkdGNIdEdPNXBUa1V6Q2U4YnNmUjFfVHc2bmhDMUszWUJpbQ?oc=5",
+  "topic": "Market Open · 29 Dec 2026",
+  "source_line": "Source: Kotak Neo",
+  "mood": "bearish",
+  "sector": "economy",
+  "share_to_feed": true,
+  "caption": "Wait — market positive close ke baad aaj subah hi Sensex aur Nifty kyun gir gaye? Aaj 29 Dec 2026 ko Sensex 180 points se zyada gir gaya hai aur Nifty 25,300 ke niche trade kar raha hai. F&O expiry day aur global cues ka market par bada asar dikh raha hai! Aaj Nifty green band hoga ya red? Comment me batao 👇 Follow The Biz Ticker 📊 | Not financial advice.\nSource: Kotak Neo #StockMarketIndia #Nifty50 #Sensex #ShareMarketHindi #TheBizTicker",
+  "cover_badge": "MARKET OPEN",
+  "cover_stat": "180 PTS",
+  "cover_headline": "Sensex *Kyun Gira* Aaj Subah?",
+  "cover_sub": "Nifty 25,300 ke niche trade kar raha hai!",
+  "first_comment": "Aaj Nifty green band hoga ya red? Green 💚 ya Red 🔴",
+  "scenes": [
+    {
+      "kicker": "MARKET OPEN ALERT",
+      "headline": "Sensex *Kyun Gira* Aaj Subah?",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "रुको — कल बाजार सकारात्मक बंद हुआ, तो आज सुबह ही निफ्टी 25,300 के नीचे क्यों फिसल गया?",
+      "caption": [
+        "Wait — kal market",
+        "positive close hua toh",
+        "aaj subah Nifty",
+        "kyun fisal gaya?"
+      ],
+      "image_query": "stock market red candles down trend",
+      "visual": {
+        "type": "photo",
+        "stat": "25,300",
+        "note": "Nifty drops below key level",
+        "bullets": [
+          "Sensex drops over 180 points",
+          "F&O expiry day volatility"
+        ]
+      }
+    },
+    {
+      "kicker": "EARLY TRADE UPDATE",
+      "headline": "Sensex Down *180 Points*",
+      "tone": "urgent",
+      "min_duration": 4.0,
+      "voice": "कोटक नियो के आंकड़ों के मुताबिक, सेंसेक्स में अचानक 180 अंकों से ज्यादा की गिरावट देखने को मिली है!",
+      "caption": [
+        "Kotak Neo ke data",
+        "ke mutabiq Sensex 180",
+        "points se zyada gir gaya!"
+      ],
+      "image_query": "mumbai stock exchange trading floor",
+      "visual": {
+        "type": "counter",
+        "to": 180,
+        "prefix": "-",
+        "suffix": " PTS",
+        "label": "Sensex Early Drop"
+      }
+    },
+    {
+      "kicker": "KEY FACTORS",
+      "headline": "F&O Expiry & *Global Cues*",
+      "tone": "serious",
+      "min_duration": 4.0,
+      "voice": "आज एफएंडओ एक्सपायरी दिन है, और वैश्विक संकेतों के चलते मुनाफावसूली का दबाव साफ नजर आ रहा है।",
+      "caption": [
+        "Aaj F&O expiry day",
+        "hai aur profit booking",
+        "ka pressure hai."
+      ],
+      "image_query": "financial charts on screen",
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "icon": "📉",
+            "text": "F&O Expiry Volatility"
+          },
+          {
+            "icon": "⚠️",
+            "text": "Profit Booking Pressure"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "TOP LOSERS",
+      "headline": "Stocks Under *Pressure Today*",
+      "tone": "calm",
+      "min_duration": 4.0,
+      "voice": "टाटा कंज्यूमर, मैक्स हेल्थकेयर और बीईएल जैसे शेयरों में आज शुरुआती कारोबार में जबरदस्त बिकवाली दिखी है।",
+      "caption": [
+        "Tata Consumer aur BEL",
+        "jaise stocks mein aaj",
+        "shuruati bikwali dikhi hai."
+      ],
+      "image_query": "stock trading terminal red numbers",
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": "Tata Consumer",
+            "value": 2,
+            "prefix": "-",
+            "suffix": "%"
+          },
+          {
+            "label": "Max Healthcare",
+            "value": 3,
+            "prefix": "-",
+            "suffix": "%"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "OUTRO",
+      "headline": "Aaj Market *Green Ya Red*?",
+      "tone": "excited",
+      "min_duration": 4.5,
+      "voice": "क्या बाजार आज वापसी करेगा? अपने उस दोस्त को भेजो जो व्यापार करता है, और द बिज टिकर को फॉलो करो!",
+      "caption": [
+        "Kya market aaj rebound",
+        "karega? Apne dost ko",
+        "bhejo aur follow karo!"
+      ],
+      "image_query": "bull and bear stock market statues",
+      "visual": {
+        "type": "outro",
+        "cta": "Save, Share & Follow The Biz Ticker"
+      }
+    }
+  ]
+}
