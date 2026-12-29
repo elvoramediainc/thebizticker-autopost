@@ -188,7 +188,12 @@ def _gemini_tts_request(text: str, voice_name: str, tone_key: str) -> tuple[byte
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY not set")
     gender = "female" if voice_name == GEMINI_FEMALE_VOICE else "male"
-    if tone_key in ("excited", "urgent"):
+    if tone_key == "batch":
+        style = (
+            f"Warm, conversational young Indian {gender} creator speaking Hindi naturally. "
+            "Read each paragraph clearly and pause for one full second between paragraphs:"
+        )
+    elif tone_key in ("excited", "urgent"):
         style = f"Natural, energetic young Indian {gender} creator speaking Hindi clearly:"
     elif tone_key in ("serious", "calm"):
         style = f"Clear, steady young Indian {gender} creator speaking Hindi naturally:"
@@ -245,6 +250,11 @@ def _gemini_tts_request(text: str, voice_name: str, tone_key: str) -> tuple[byte
                     print(f"[gemini_tts] {last_err} — model unavailable, probing next...", file=sys.stderr, flush=True)
                     break
                 if e.code == 429:
+                    if re.search(r"PerDay|per\s*day|GenerateRequestsPerDay", err_body, re.I):
+                        raise RuntimeError(
+                            f"Gemini TTS daily quota exhausted on {model} (voice {voice_name}). "
+                            "Wait for quota reset or enable billing on the Gemini API key."
+                        )
                     if attempt < 3:
                         default_wait = (25.0, 62.0, 75.0)[attempt]
                         wait = _extract_retry_delay(err_body, default_wait)
@@ -293,6 +303,55 @@ def _gemini_tts_save(text: str, voice_name: str, tone_key: str, out_path: Path) 
     return model
 
 
+def _split_pcm_rms_valleys(pcm: bytes, sr: int, targets: list[float], total_dur: float) -> list[bytes]:
+    """Guaranteed fallback: split s16le mono PCM at the quietest 20ms RMS valley near each target."""
+    import array
+    samples = array.array("h")
+    samples.frombytes(pcm[: (len(pcm) // 2) * 2])
+    if sys.byteorder != "little":
+        samples.byteswap()
+    n_samples = len(samples)
+    win = max(1, int(sr * 0.02))  # 20ms frame
+    n_frames = max(1, n_samples // win)
+    rms = []
+    for f in range(n_frames):
+        s0 = f * win
+        s1 = s0 + win
+        chunk = samples[s0:s1]
+        acc = 0
+        for v in chunk:
+            acc += v * v
+        rms.append(acc / len(chunk) if chunk else 0.0)
+    # 3-frame moving average (~60ms) to pick genuine pauses instead of single zero-crossings
+    smooth = [
+        (rms[max(0, i - 1)] + rms[i] + rms[min(n_frames - 1, i + 1)]) / 3.0
+        for i in range(n_frames)
+    ]
+    chosen: list[float] = []
+    prev_t = 0.0
+    n = len(targets) + 1
+    for idx, tgt in enumerate(targets):
+        remaining = n - 1 - idx
+        lo_t = max(prev_t + 0.7, tgt - 2.2)
+        hi_t = min(total_dur - 0.7 * remaining, tgt + 2.2)
+        if lo_t >= hi_t:
+            split_t = min(max(tgt, prev_t + 0.5), max(prev_t + 0.5, total_dur - 0.5 * remaining))
+        else:
+            lo_f = max(0, int(lo_t / 0.02))
+            hi_f = min(n_frames - 1, int(hi_t / 0.02))
+            best_f = min(range(lo_f, hi_f + 1), key=lambda f: smooth[f])
+            split_t = (best_f + 0.5) * 0.02
+        chosen.append(split_t)
+        prev_t = split_t
+    bounds = [0.0] + chosen + [total_dur]
+    chunks = []
+    for i in range(n):
+        s0 = max(0, min(n_samples, int(round(bounds[i] * sr))))
+        s1 = max(s0, min(n_samples, int(round(bounds[i + 1] * sr))))
+        chunks.append(pcm[s0 * 2 : s1 * 2])
+    return chunks
+
+
 def _split_pcm_at_silences(pcm: bytes, sr: int, texts: list[str]) -> list[bytes] | None:
     """Split a single multi-scene s16le mono PCM recording into len(texts) clips at pauses."""
     n = len(texts)
@@ -300,7 +359,8 @@ def _split_pcm_at_silences(pcm: bytes, sr: int, texts: list[str]) -> list[bytes]
         return [pcm]
     bytes_per_sec = sr * 2
     total_dur = len(pcm) / float(bytes_per_sec)
-    if total_dur < n * 1.2:
+    if total_dur < n * 1.0:
+        print(f"[split_pcm] audio too short ({total_dur:.2f}s for {n} scenes)", file=sys.stderr, flush=True)
         return None
     weights = [max(1, len(t.strip())) for t in texts]
     total_w = float(sum(weights))
@@ -310,23 +370,26 @@ def _split_pcm_at_silences(pcm: bytes, sr: int, texts: list[str]) -> list[bytes]
         acc += w
         targets.append(total_dur * (acc / total_w))
 
-    # Try strict silence detection first, then loosen slightly if needed.
-    for noise_db, min_d in [(-34, 0.45), (-32, 0.35), (-30, 0.25), (-26, 0.20)]:
-        res = subprocess.run(
-            [
-                "ffmpeg", "-f", "s16le", "-ar", str(sr), "-ac", "1", "-i", "pipe:0",
-                "-af", f"silencedetect=noise={noise_db}dB:d={min_d}", "-f", "null", "-",
-            ],
-            input=pcm,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.PIPE,
-        )
-        log = res.stderr.decode("utf-8", "replace")
+    # Stage 1: ffmpeg silencedetect (strict -> softer)
+    for noise_db, min_d in [(-34, 0.45), (-32, 0.35), (-30, 0.25), (-26, 0.20), (-22, 0.14)]:
+        try:
+            res = subprocess.run(
+                [
+                    "ffmpeg", "-f", "s16le", "-ar", str(sr), "-ac", "1", "-i", "pipe:0",
+                    "-af", f"silencedetect=noise={noise_db}dB:d={min_d}", "-f", "null", "-",
+                ],
+                input=pcm,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.PIPE,
+            )
+            log = res.stderr.decode("utf-8", "replace")
+        except FileNotFoundError:
+            break
         starts = [float(x) for x in re.findall(r"silence_start:\s*([0-9.]+)", log)]
         ends = [float(x) for x in re.findall(r"silence_end:\s*([0-9.]+)", log)]
         mids = []
         for s_t, e_t in zip(starts, ends):
-            if s_t > 0.4 and e_t < total_dur - 0.4:
+            if s_t > 0.35 and e_t < total_dur - 0.35:
                 mids.append((s_t + e_t) / 2.0)
         if len(mids) < n - 1:
             continue
@@ -345,7 +408,7 @@ def _split_pcm_at_silences(pcm: bytes, sr: int, texts: list[str]) -> list[bytes]
                 if j >= i and dp[i - 1][j - 1] < best_cost:
                     best_cost = dp[i - 1][j - 1]
                     best_idx = j - 1
-                if best_idx >= 0 and mids[j] - mids[best_idx] >= 0.8:
+                if best_idx >= 0 and mids[j] - mids[best_idx] >= 0.7:
                     dp[i][j] = best_cost + abs(mids[j] - targets[i])
                     prev[i][j] = best_idx
         last_j = min(range(m_cnt), key=lambda j: dp[k - 1][j])
@@ -364,15 +427,20 @@ def _split_pcm_at_silences(pcm: bytes, sr: int, texts: list[str]) -> list[bytes]
         for i in range(n):
             seg_dur = bounds[i + 1] - bounds[i]
             exp_dur = total_dur * (weights[i] / total_w)
-            if seg_dur < 0.8 or seg_dur > max(12.0, exp_dur * 2.4 + 3.0):
+            if seg_dur < 0.7 or seg_dur > max(18.0, exp_dur * 3.0 + 4.0):
                 ok = False
                 break
             b0 = int(round(bounds[i] * sr)) * 2
             b1 = int(round(bounds[i + 1] * sr)) * 2
             chunks.append(pcm[b0:b1])
         if ok:
+            print(f"[split_pcm] silencedetect ({noise_db}dB, {min_d}s) split {total_dur:.1f}s into {n} scenes", file=sys.stderr, flush=True)
             return chunks
-    return None
+
+    # Stage 2: Guaranteed RMS energy-valley split so we NEVER throw away a valid 1-call recording
+    # and never burn extra Gemini TTS quota with per-scene fallback calls.
+    print(f"[split_pcm] silencedetect gaps unclear for {total_dur:.1f}s / {n} scenes — using RMS energy-valley split", file=sys.stderr, flush=True)
+    return _split_pcm_rms_valleys(pcm, sr, targets, total_dur)
 
 
 HI_TONES = {
@@ -405,7 +473,7 @@ def make_voices(spec: dict, out_dir: Path) -> list[dict]:
         texts = [hindi_clean((spec["scenes"][i].get("voice") or "").strip()) for i in voiced_indices]
         joined = "\n\n...\n\n".join(texts)
         print(f"[make_voices] batching {len(voiced_indices)} scenes in 1 call ({spec['voice_used']})...", file=sys.stderr, flush=True)
-        pcm, sr, used_model = _gemini_tts_request(joined, gemini_voice, "friendly")
+        pcm, sr, used_model = _gemini_tts_request(joined, gemini_voice, "batch")
         spec["voice_used"] = f"gemini:{gemini_voice}@{used_model}"
         chunks = _split_pcm_at_silences(pcm, sr, texts)
         if chunks:
