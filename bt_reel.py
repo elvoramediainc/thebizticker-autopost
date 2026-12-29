@@ -167,8 +167,22 @@ GEMINI_TTS_MODELS = [
 ]
 
 
-def _gemini_tts_save(text: str, voice_name: str, tone_key: str, out_path: Path) -> str:
-    """Synthesize Hindi voiceover with a single locked Gemini TTS model & normalized loudness."""
+def _extract_retry_delay(err_body: str, fallback: float) -> float:
+    """Parse Gemini HTTP 429 RetryInfo / 'retry in Xs' delay if present."""
+    try:
+        m = re.search(r'"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"', err_body)
+        if m:
+            return min(95.0, max(5.0, float(m.group(1)) + 3.0))
+        m = re.search(r"retry in (\d+(?:\.\d+)?)s", err_body, re.I)
+        if m:
+            return min(95.0, max(5.0, float(m.group(1)) + 3.0))
+    except Exception:
+        pass
+    return fallback
+
+
+def _gemini_tts_request(text: str, voice_name: str, tone_key: str) -> tuple[bytes, int, str]:
+    """Call Gemini TTS once and return (pcm_bytes, sample_rate, used_model) using a locked model."""
     global _LAST_GEMINI_TTS_TS, _LOCKED_TTS_MODEL
     api_key = b.ENV.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY")
     if not api_key:
@@ -181,8 +195,6 @@ def _gemini_tts_save(text: str, voice_name: str, tone_key: str, out_path: Path) 
     else:
         style = f"Warm, conversational young Indian {gender} creator speaking Hindi naturally:"
 
-    # Once a model succeeds for a video, lock that exact model for every remaining scene
-    # so timbre, pacing, and quality never shift mid-video.
     candidate_models = (
         [_LOCKED_TTS_MODEL]
         if _LOCKED_TTS_MODEL
@@ -204,49 +216,44 @@ def _gemini_tts_save(text: str, voice_name: str, tone_key: str, out_path: Path) 
         }
         body = json.dumps(payload).encode("utf-8")
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
-        for attempt in range(3):
+        for attempt in range(4):
             elapsed = time.time() - _LAST_GEMINI_TTS_TS
-            if _LAST_GEMINI_TTS_TS > 0 and elapsed < 6.5:
-                time.sleep(6.5 - elapsed)
+            # Free-tier Gemini TTS allows ~3 RPM; keep safe spacing between separate calls.
+            if _LAST_GEMINI_TTS_TS > 0 and elapsed < 21.0:
+                time.sleep(21.0 - elapsed)
             _LAST_GEMINI_TTS_TS = time.time()
             req = urllib.request.Request(url, data=body, method="POST", headers={"Content-Type": "application/json"})
             try:
-                with urllib.request.urlopen(req, timeout=45) as r:
+                with urllib.request.urlopen(req, timeout=90) as r:
                     res = json.loads(r.read().decode("utf-8"))
                 part = res["candidates"][0]["content"]["parts"][0]["inlineData"]
                 pcm = base64.b64decode(part["data"])
                 mime = part.get("mimeType", "audio/L16;rate=24000")
                 m = re.search(r"rate=(\d+)", mime)
-                sr = m.group(1) if m else "24000"
-                # Normalize every scene clip to consistent -16 LUFS so scenes never jump in volume or clip
-                subprocess.run(
-                    [
-                        "ffmpeg", "-y", "-f", "s16le", "-ar", sr, "-ac", "1", "-i", "pipe:0",
-                        "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
-                        "-c:a", "libmp3lame", "-q:a", "2", str(out_path),
-                    ],
-                    input=pcm,
-                    check=True,
-                    stdout=subprocess.DEVNULL,
-                    stderr=subprocess.PIPE,
-                )
+                sr = int(m.group(1)) if m else 24000
                 _LOCKED_TTS_MODEL = model
-                return model
+                return pcm, sr, model
             except urllib.error.HTTPError as e:
+                err_body = ""
+                try:
+                    err_body = e.read().decode("utf-8", "replace")
+                except Exception:
+                    pass
                 last_err = b.redact(f"{model} HTTP {e.code}")
                 if e.code == 404 and _LOCKED_TTS_MODEL is None:
                     _DEAD_TTS_MODELS.add(model)
                     print(f"[gemini_tts] {last_err} — model unavailable, probing next...", file=sys.stderr, flush=True)
                     break
                 if e.code == 429:
-                    wait = 20 if attempt == 0 else 65
-                    if attempt < 2:
-                        print(f"[gemini_tts] {last_err} (rate limit) — waiting {wait}s to keep locked voice {voice_name}...", file=sys.stderr, flush=True)
+                    if attempt < 3:
+                        default_wait = (25.0, 62.0, 75.0)[attempt]
+                        wait = _extract_retry_delay(err_body, default_wait)
+                        print(f"[gemini_tts] {last_err} (rate limit) — waiting {wait:.0f}s to keep locked voice {voice_name}...", file=sys.stderr, flush=True)
                         time.sleep(wait)
                         continue
                     raise RuntimeError(f"Gemini TTS rate-limited on locked voice {voice_name}: {last_err}")
                 if e.code in (500, 502, 503, 504):
-                    if attempt < 2:
+                    if attempt < 3:
                         wait = 4 * (attempt + 1)
                         print(f"[gemini_tts] {last_err} — retrying {model} in {wait}s...", file=sys.stderr, flush=True)
                         time.sleep(wait)
@@ -255,13 +262,117 @@ def _gemini_tts_save(text: str, voice_name: str, tone_key: str, out_path: Path) 
                 raise RuntimeError(f"Gemini TTS failed on locked voice {voice_name}: {last_err}")
             except (urllib.error.URLError, TimeoutError, KeyError, IndexError) as e:
                 last_err = b.redact(f"{model}: {e}")
-                if attempt < 2:
+                if attempt < 3:
                     wait = 3 * (attempt + 1)
                     print(f"[gemini_tts] {last_err} — retrying {model} in {wait}s...", file=sys.stderr, flush=True)
                     time.sleep(wait)
                     continue
                 raise RuntimeError(f"Gemini TTS transient error on locked voice {voice_name}: {last_err}")
     raise RuntimeError(f"Gemini TTS failed on locked voice {voice_name}: {last_err}")
+
+
+def _write_pcm_mp3(pcm: bytes, sr: int, out_path: Path) -> None:
+    """Normalize raw s16le mono PCM to -16 LUFS and encode to MP3."""
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-f", "s16le", "-ar", str(sr), "-ac", "1", "-i", "pipe:0",
+            "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
+            "-c:a", "libmp3lame", "-q:a", "2", str(out_path),
+        ],
+        input=pcm,
+        check=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.PIPE,
+    )
+
+
+def _gemini_tts_save(text: str, voice_name: str, tone_key: str, out_path: Path) -> str:
+    """Synthesize a single Hindi clip with locked Gemini voice & normalized loudness."""
+    pcm, sr, model = _gemini_tts_request(text, voice_name, tone_key)
+    _write_pcm_mp3(pcm, sr, out_path)
+    return model
+
+
+def _split_pcm_at_silences(pcm: bytes, sr: int, texts: list[str]) -> list[bytes] | None:
+    """Split a single multi-scene s16le mono PCM recording into len(texts) clips at pauses."""
+    n = len(texts)
+    if n <= 1:
+        return [pcm]
+    bytes_per_sec = sr * 2
+    total_dur = len(pcm) / float(bytes_per_sec)
+    if total_dur < n * 1.2:
+        return None
+    weights = [max(1, len(t.strip())) for t in texts]
+    total_w = float(sum(weights))
+    targets = []
+    acc = 0.0
+    for w in weights[:-1]:
+        acc += w
+        targets.append(total_dur * (acc / total_w))
+
+    # Try strict silence detection first, then loosen slightly if needed.
+    for noise_db, min_d in [(-34, 0.45), (-32, 0.35), (-30, 0.25), (-26, 0.20)]:
+        res = subprocess.run(
+            [
+                "ffmpeg", "-f", "s16le", "-ar", str(sr), "-ac", "1", "-i", "pipe:0",
+                "-af", f"silencedetect=noise={noise_db}dB:d={min_d}", "-f", "null", "-",
+            ],
+            input=pcm,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.PIPE,
+        )
+        log = res.stderr.decode("utf-8", "replace")
+        starts = [float(x) for x in re.findall(r"silence_start:\s*([0-9.]+)", log)]
+        ends = [float(x) for x in re.findall(r"silence_end:\s*([0-9.]+)", log)]
+        mids = []
+        for s_t, e_t in zip(starts, ends):
+            if s_t > 0.4 and e_t < total_dur - 0.4:
+                mids.append((s_t + e_t) / 2.0)
+        if len(mids) < n - 1:
+            continue
+
+        # Dynamic programming: choose strictly increasing n-1 silence midpoints matching expected char positions.
+        k = n - 1
+        m_cnt = len(mids)
+        INF = 1e18
+        dp = [[INF] * m_cnt for _ in range(k)]
+        prev = [[-1] * m_cnt for _ in range(k)]
+        for j in range(m_cnt):
+            dp[0][j] = abs(mids[j] - targets[0])
+        for i in range(1, k):
+            best_cost, best_idx = INF, -1
+            for j in range(m_cnt):
+                if j >= i and dp[i - 1][j - 1] < best_cost:
+                    best_cost = dp[i - 1][j - 1]
+                    best_idx = j - 1
+                if best_idx >= 0 and mids[j] - mids[best_idx] >= 0.8:
+                    dp[i][j] = best_cost + abs(mids[j] - targets[i])
+                    prev[i][j] = best_idx
+        last_j = min(range(m_cnt), key=lambda j: dp[k - 1][j])
+        if dp[k - 1][last_j] >= INF:
+            continue
+        chosen = []
+        cur = last_j
+        for i in range(k - 1, -1, -1):
+            chosen.append(mids[cur])
+            cur = prev[i][cur]
+        chosen.reverse()
+
+        bounds = [0.0] + chosen + [total_dur]
+        chunks = []
+        ok = True
+        for i in range(n):
+            seg_dur = bounds[i + 1] - bounds[i]
+            exp_dur = total_dur * (weights[i] / total_w)
+            if seg_dur < 0.8 or seg_dur > max(12.0, exp_dur * 2.4 + 3.0):
+                ok = False
+                break
+            b0 = int(round(bounds[i] * sr)) * 2
+            b1 = int(round(bounds[i + 1] * sr)) * 2
+            chunks.append(pcm[b0:b1])
+        if ok:
+            return chunks
+    return None
 
 
 HI_TONES = {
@@ -285,11 +396,29 @@ def make_voices(spec: dict, out_dir: Path) -> list[dict]:
     )
     gemini_voice = GEMINI_FEMALE_VOICE if is_female else GEMINI_MALE_VOICE
     spec["voice_used"] = f"gemini:{gemini_voice}" if hindi else EN_VOICE
+
+    # For Hindi, synthesize ALL scenes in ONE Gemini TTS request first to avoid 3-RPM free-tier 429s
+    # and guarantee identical voice/timbre across every single scene.
+    voiced_indices = [i for i, sc in enumerate(spec["scenes"]) if (sc.get("voice") or "").strip()]
+    batched_pcm: dict[int, tuple[bytes, int]] = {}
+    if hindi and len(voiced_indices) > 1:
+        texts = [hindi_clean((spec["scenes"][i].get("voice") or "").strip()) for i in voiced_indices]
+        joined = "\n\n...\n\n".join(texts)
+        print(f"[make_voices] batching {len(voiced_indices)} scenes in 1 call ({spec['voice_used']})...", file=sys.stderr, flush=True)
+        pcm, sr, used_model = _gemini_tts_request(joined, gemini_voice, "friendly")
+        spec["voice_used"] = f"gemini:{gemini_voice}@{used_model}"
+        chunks = _split_pcm_at_silences(pcm, sr, texts)
+        if chunks:
+            for idx, chunk in zip(voiced_indices, chunks):
+                batched_pcm[idx] = (chunk, sr)
+            print(f"[make_voices] cleanly split single call into {len(chunks)} scene clips", file=sys.stderr, flush=True)
+        else:
+            print("[make_voices] silence split unclear — falling back to spaced per-scene calls on locked model", file=sys.stderr, flush=True)
+
     clips, t = [], 0.0
     for i, sc in enumerate(spec["scenes"]):
         line = (sc.get("voice") or "").strip()
         if line:
-            print(f"[make_voices] scene {i + 1}/{len(spec['scenes'])} ({spec['voice_used']})...", file=sys.stderr, flush=True)
             vis = sc.get("visual")
             vis_type = vis.get("type") if isinstance(vis, dict) else str(vis or "")
             default = "friendly" if vis_type in ("outro", "question", "follow") else ("excited" if hindi else MOOD_TONE.get(spec.get("mood", "neutral"), "calm"))
@@ -298,10 +427,15 @@ def make_voices(spec: dict, out_dir: Path) -> list[dict]:
             f = out_dir / f"voice-{i + 1}.mp3"
             word_times: list[float] = []
             if hindi:
-                # Hard lock: Male=Puck, Female=Aoede on a single Gemini TTS model per video.
-                used_model = _gemini_tts_save(text, gemini_voice, tone_key, f)
-                spec["voice_used"] = f"gemini:{gemini_voice}@{used_model}"
+                if i in batched_pcm:
+                    chunk_pcm, sr = batched_pcm[i]
+                    _write_pcm_mp3(chunk_pcm, sr, f)
+                else:
+                    print(f"[make_voices] scene {i + 1}/{len(spec['scenes'])} ({spec['voice_used']})...", file=sys.stderr, flush=True)
+                    used_model = _gemini_tts_save(text, gemini_voice, tone_key, f)
+                    spec["voice_used"] = f"gemini:{gemini_voice}@{used_model}"
             else:
+                print(f"[make_voices] scene {i + 1}/{len(spec['scenes'])} ({spec['voice_used']})...", file=sys.stderr, flush=True)
                 tone = TONES.get(tone_key, TONES["calm"])
                 word_times = asyncio.run(_tts_save(text, EN_VOICE, tone["rate"], tone["pitch"], f))
             secs = audio_seconds(f)
