@@ -1,0 +1,73 @@
+{
+  "skip": false,
+  "style": "story",
+  "lang": "hi",
+  "voice": "female",
+  "story_title": "IPO Gyan Story: Anchor Lock-In Expiry (29 Dec 2026)",
+  "story_link": "https://thebizticker.local/ipo-gyan/2026-12-29",
+  "topic": "IPO GYAN · 29 Dec 2026",
+  "source_line": "Source: SEBI / NSE / BSE",
+  "mood": "neutral",
+  "sector": "ipo",
+  "scenes": [
+    {
+      "kicker": "IPO GYAN",
+      "headline": "Anchor Lock-In Expiry",
+      "tone": "urgent",
+      "min_duration": 5.0,
+      "voice": "₹1 Lakh salary ho ya investment, ₹50,000 portfolio mein achanak heavy selling kyu aati hai?",
+      "caption": [
+        "₹1 Lakh *salary* ho",
+        "ya investment ₹50,000 *portfolio*",
+        "mein achanak heavy selling",
+        "*kyu* aati hai?"
+      ],
+      "image_query": "stock market red chart arrow",
+      "visual": {
+        "type": "photo",
+        "stat": "30-Day Expiry",
+        "note": "Anchor Investor Pressure"
+      }
+    },
+    {
+      "kicker": "FULL UPDATE",
+      "headline": "Selling Pressure Explained",
+      "tone": "curious",
+      "min_duration": 10.0,
+      "voice": "Listing ke 30 aur 90 din baad anchor investors apne shares bech sakte hain! Isse stock price par dabav padta hai.",
+      "caption": [
+        "Listing ke 30 aur",
+        "90 din baad anchor",
+        "investors *shares* bech sakte",
+        "hain! Isse stock *price*",
+        "par dabav padta hai."
+      ],
+      "image_query": "indian stock market trading floor",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "30-Day & 90-Day Anchor Expiry Rules",
+          "Potential Heavy Selling Pressure on Listing"
+        ]
+      }
+    },
+    {
+      "kicker": "FOLLOW",
+      "headline": "SAVE & *SHARE* KARO",
+      "tone": "friendly",
+      "min_duration": 4.0,
+      "voice": "Aise hi tez market aur IPO updates roz paane ke liye abhi The Biz Ticker ko Follow karo aur share karo!",
+      "caption": [
+        "Aise hi *tez* market",
+        "aur IPO updates roz",
+        "paane ke liye *The",
+        "Biz Ticker* ko abhi",
+        "Follow karo aur share karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker"
+      }
+    }
+  ]
+}
