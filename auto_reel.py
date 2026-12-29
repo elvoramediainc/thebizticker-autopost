@@ -232,7 +232,7 @@ def _hook_patterns_block(slot: str) -> str:
 def _common_reel_rules(slot: str = "1100") -> str:
     return f"""LANGUAGE, ENERGY & VOICE RULES (STRICT):
 - "lang": "hi"
-- Every scene's "voice" MUST be HIGH-ENERGY, EXPRESSIVE, PUNCHY conversational Devanagari Hindi (10-15 words max per scene so the full reel stays 30-42 seconds for high completion rate! Use '!' and '?', write numbers as digits like 500, 75000, NEVER repeat the same word twice in a row like "कल कल", and ALWAYS write "The Biz Ticker" instead of "@thebizticker" in "voice").
+- Every scene's "voice" MUST sound like a natural, sharp young Indian creator speaking conversational Devanagari Hindi (10-14 words max per scene so the full reel stays crisp and NEVER needs speed-up! Use '!' and '?', write numbers as digits like 500, 75000, keep common English acronyms like IPO, RHP, EV, SIP, EMI, CIBIL, SEBI, RBI, NSE, BSE, GST, UPI in plain English letters instead of clunky Devanagari spellings like "आरएचपी" or "एसआईपी", NEVER repeat the same word twice in a row like "कल कल", and ONLY mention "The Biz Ticker" naturally in the FINAL Follow CTA scene — NEVER tack "द बिज़ टिकर पर" onto hook or middle lines!).
 - FINAL SCENE ENGAGEMENT & FOLLOW CTA (STRICT): Ask ONE easy either/or or number opinion question viewers can answer in 1 second (e.g. "Tumhara CIBIL 750+ hai ya kam?" / "Aaj Nifty green band hoga ya red?" / "TCS ya Infosys — kiska risk zyada?"), plus a specific-person share hook ("Apne us dost ko bhejo jo...") and Follow CTA to The Biz Ticker. NEVER ask for fake DM keywords like "Comment SALARY" because there is no manual checklist sender!
 - Use "tone": "excited" or "urgent" on hooks and big numbers so the delivery is loud and energetic!
 - Every scene's "caption" (on-screen karaoke subtitles) MUST be an EXACT WORD-FOR-WORD Romanised Hinglish transcription of "voice", grouped into balanced 3-5 word phrase strings (e.g. ["Pehli *salary* aate hi", "ye *3 kaam* karo!"] — NEVER 1 word per array item, NEVER more than 5 words in one chunk, NEVER shorten or summarize the spoken sentence!).
@@ -276,7 +276,7 @@ Pick the biggest Sensex/Nifty market-open drivers today (levels, FII/DII flows, 
 Return JSON with:
 - "skip": false
 - "lang": "hi"
-- "voice": "madhur"
+- "voice": "male"
 - "story_title": exact title of chosen main news item (or "Market Open: <short summary> ({today})")
 - "story_link": exact link of chosen main news item
 - "topic": "Market Open · {today}"
@@ -308,7 +308,7 @@ Pick ONE number-heavy India business/corporate/economy story from the last 24h n
 Return JSON with:
 - "skip": false
 - "lang": "hi"
-- "voice": "madhur"
+- "voice": "male"
 - "story_title": exact title of chosen news item
 - "story_link": exact link of chosen news item
 - "topic": "Daily News · {today}"
@@ -402,7 +402,7 @@ Pick ONE high-interest Indian IPO, startup funding, or valuation story from the 
 Return JSON with:
 - "skip": false
 - "lang": "hi"
-- "voice": "madhur"
+- "voice": "male"
 - "story_title": exact title of chosen news item
 - "story_link": exact link of chosen news item
 - "topic": "IPO & Startups · {today}"
@@ -454,7 +454,7 @@ Return JSON with:
 - "series": "BOARDROOM BUZZ"
 - "ep": {ep_num}
 - "lang": "hi"
-- "voice": "madhur"
+- "voice": "male"
 - "story_title": "Boardroom Buzz: Ep {ep_num} — <Company & crisp move> ({today})"
 - "story_link": exact link of chosen news item
 - "topic": "BOARDROOM BUZZ · EP {ep_num}"
@@ -521,7 +521,7 @@ Return JSON with:
 - "skip": false
 - "style": "explainer"
 - "lang": "hi"
-- "voice": "madhur"
+- "voice": "male"
 - "concept": "{chosen_concept}"
 - "story_title": "Explainer: <short unique title> ({today})"
 - "story_link": exact link of the chosen news item or "https://thebizticker.local/explainer/{now_ist().strftime('%Y-%m-%d')}"
@@ -571,15 +571,15 @@ STRICT STRUCTURE (EXACTLY 3 SCENES, TOTAL DURATION MUST BE ~18-20 SECONDS):
 
 LANGUAGE, ENERGY & VOICE (STRICT):
 - "lang": "hi"
-- "voice": "swara"
-- "voice" in each scene: HIGH-ENERGY, EXPRESSIVE, SHORT Devanagari Hindi with '!' and '?' (1 punchy sentence for Scene 1 & 3, 2 short sentences for Scene 2 so total audio is 17-20 seconds!)
+- "voice": "female"
+- "voice" in each scene: NATURAL, PUNCHY, SHORT conversational Devanagari Hindi with '!' and '?' (10-14 words max for Scene 1 & 3, 18-24 words max across 2 short sentences for Scene 2 so total audio lands naturally around 16-22s with zero rush! Keep acronyms like IPO, RHP, DRHP, SEBI, NSE, BSE, UPI in plain English letters instead of clunky Devanagari like "आरएचपी", and ONLY say "The Biz Ticker" in Scene 3's Follow CTA!).
 - "caption" in each scene: EXACT WORD-FOR-WORD Romanised Hinglish transcription of "voice" split into 2-3 short chunks of 4-6 words each (*starred* key words)—NEVER shorten or summarize!
 
 Return JSON with:
 - "skip": false
 - "style": "story"
 - "lang": "hi"
-- "voice": "swara"
+- "voice": "female"
 - "story_title": "{'Breaking Story' if is_breaking else 'IPO Gyan Story'}: <short title> ({today})"
 - "story_link": "{story_link_hint}"
 - "topic": "{'BREAKING NEWS' if is_breaking else 'IPO GYAN'} · {today}"
@@ -698,6 +698,8 @@ def _qa_and_sanitize(spec: dict, is_story: bool = False) -> dict:
         for field in ("kicker", "headline", "voice", "source"):
             if sc.get(field):
                 cleaned = _clean_text_glitches(sc[field])
+                if field == "voice" and idx < len(scenes) - 1:
+                    cleaned = re.sub(r"\s*(?:द\s*बि(?:ज़|ज\u093c?)\s*टिकर|The\s+Biz\s+Ticker)\s*पर\s*([!?.।]?)$", r"\1", cleaned, flags=re.I).strip()
                 if idx == 0 and not is_story and field == "headline" and _COVER_CTA_RE.search(cleaned):
                     cleaned = _COVER_CTA_RE.sub("", cleaned).strip(" !,.-·|")
                 sc[field] = cleaned
@@ -1066,7 +1068,7 @@ Return JSON with:
 - "style": "versus"
 - "series": "FACE-OFF"
 - "lang": "hi"
-- "voice": "madhur"
+- "voice": "male"
 - "story_title": "Face-Off: {a} vs {b_co} ({today})"
 - "story_link": "https://thebizticker.local/face-off/{now_ist().strftime('%Y-%m-%d')}"
 - "topic": "⚔️ FACE-OFF · {a.upper()} VS {b_co.upper()}"

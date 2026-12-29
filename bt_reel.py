@@ -155,93 +155,112 @@ async def _tts_save(text: str, voice: str, rate: str, pitch: str, out_path: Path
 
 
 _LAST_GEMINI_TTS_TS = 0.0
+_LOCKED_TTS_MODEL: str | None = None
 _DEAD_TTS_MODELS: set[str] = set()
+GEMINI_TTS_MODELS = [
+    "gemini-2.5-flash-preview-tts",
+    "gemini-3.8-flash-tts",
+    "gemini-3.8-flash-lite-tts",
+    "gemini-3.1-flash-tts-preview",
+    "gemini-2.5-pro-preview-tts",
+]
 
 
-def _gemini_tts_save(text: str, voice_name: str, tone_key: str, out_path: Path) -> None:
-    global _LAST_GEMINI_TTS_TS
+def _gemini_tts_save(text: str, voice_name: str, tone_key: str, out_path: Path) -> str:
+    """Synthesize Hindi voiceover with a single locked Gemini TTS model & normalized loudness."""
+    global _LAST_GEMINI_TTS_TS, _LOCKED_TTS_MODEL
     api_key = b.ENV.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY")
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY not set")
     gender = "female" if voice_name == GEMINI_FEMALE_VOICE else "male"
     if tone_key in ("excited", "urgent"):
-        style = (
-            f"Speak in a natural, energetic, expressive young Indian {gender} Hindi YouTuber voice with punchy pacing:"
-        )
+        style = f"Natural, energetic young Indian {gender} creator speaking Hindi clearly:"
     elif tone_key in ("serious", "calm"):
-        style = f"Speak in a crisp, clear, expressive young Indian {gender} Hindi creator voice:"
+        style = f"Clear, steady young Indian {gender} creator speaking Hindi naturally:"
     else:
-        style = f"Speak in a warm, lively, expressive young Indian {gender} Hindi creator voice:"
-    tts_models = [
-        "gemini-2.5-flash-preview-tts",
-        "gemini-3.8-flash-tts",
-        "gemini-3.8-flash-lite-tts",
-        "gemini-3.1-flash-tts-preview",
-        "gemini-2.5-pro-preview-tts",
-    ]
+        style = f"Warm, conversational young Indian {gender} creator speaking Hindi naturally:"
+
+    # Once a model succeeds for a video, lock that exact model for every remaining scene
+    # so timbre, pacing, and quality never shift mid-video.
+    candidate_models = (
+        [_LOCKED_TTS_MODEL]
+        if _LOCKED_TTS_MODEL
+        else [m for m in GEMINI_TTS_MODELS if m not in _DEAD_TTS_MODELS]
+    )
+    if not candidate_models:
+        raise RuntimeError("No available Gemini TTS models left")
+
     last_err = None
-    for model in tts_models:
-        if model in _DEAD_TTS_MODELS:
-            continue
+    for model in candidate_models:
         prompt_text = text if model.startswith("gemini-3.8-") else f"{style} {text}"
         payload = {
             "contents": [{"parts": [{"text": prompt_text}]}],
             "generationConfig": {
-                "temperature": 0.75,
+                "temperature": 0.6,
                 "responseModalities": ["AUDIO"],
                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}},
             },
         }
         body = json.dumps(payload).encode("utf-8")
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
-        for attempt in range(2):
+        for attempt in range(3):
             elapsed = time.time() - _LAST_GEMINI_TTS_TS
-            if _LAST_GEMINI_TTS_TS > 0 and elapsed < 6.2:
-                time.sleep(6.2 - elapsed)
+            if _LAST_GEMINI_TTS_TS > 0 and elapsed < 6.5:
+                time.sleep(6.5 - elapsed)
             _LAST_GEMINI_TTS_TS = time.time()
             req = urllib.request.Request(url, data=body, method="POST", headers={"Content-Type": "application/json"})
             try:
-                with urllib.request.urlopen(req, timeout=30) as r:
+                with urllib.request.urlopen(req, timeout=45) as r:
                     res = json.loads(r.read().decode("utf-8"))
                 part = res["candidates"][0]["content"]["parts"][0]["inlineData"]
                 pcm = base64.b64decode(part["data"])
                 mime = part.get("mimeType", "audio/L16;rate=24000")
                 m = re.search(r"rate=(\d+)", mime)
                 sr = m.group(1) if m else "24000"
+                # Normalize every scene clip to consistent -16 LUFS so scenes never jump in volume or clip
                 subprocess.run(
-                    ["ffmpeg", "-y", "-f", "s16le", "-ar", sr, "-ac", "1", "-i", "pipe:0", "-c:a", "libmp3lame", "-q:a", "2", str(out_path)],
+                    [
+                        "ffmpeg", "-y", "-f", "s16le", "-ar", sr, "-ac", "1", "-i", "pipe:0",
+                        "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
+                        "-c:a", "libmp3lame", "-q:a", "2", str(out_path),
+                    ],
                     input=pcm,
                     check=True,
                     stdout=subprocess.DEVNULL,
                     stderr=subprocess.PIPE,
                 )
-                return
+                _LOCKED_TTS_MODEL = model
+                return model
             except urllib.error.HTTPError as e:
                 last_err = b.redact(f"{model} HTTP {e.code}")
+                if e.code == 404 and _LOCKED_TTS_MODEL is None:
+                    _DEAD_TTS_MODELS.add(model)
+                    print(f"[gemini_tts] {last_err} — model unavailable, probing next...", file=sys.stderr, flush=True)
+                    break
                 if e.code == 429:
-                    if attempt == 0 and model == tts_models[0]:
-                        print(f"[gemini_tts] {last_err} (rate limit) — waiting 6s...", file=sys.stderr, flush=True)
-                        time.sleep(6)
+                    wait = 20 if attempt == 0 else 65
+                    if attempt < 2:
+                        print(f"[gemini_tts] {last_err} (rate limit) — waiting {wait}s to keep locked voice {voice_name}...", file=sys.stderr, flush=True)
+                        time.sleep(wait)
                         continue
-                    _DEAD_TTS_MODELS.add(model)
-                    print(f"[gemini_tts] {last_err} — skipping...", file=sys.stderr, flush=True)
-                    break
-                if e.code == 404:
-                    _DEAD_TTS_MODELS.add(model)
-                    print(f"[gemini_tts] {last_err} — trying next TTS model...", file=sys.stderr, flush=True)
-                    break
+                    raise RuntimeError(f"Gemini TTS rate-limited on locked voice {voice_name}: {last_err}")
                 if e.code in (500, 502, 503, 504):
-                    print(f"[gemini_tts] {last_err} — trying next TTS model...", file=sys.stderr, flush=True)
-                    break
-                raise RuntimeError(f"Gemini TTS failed: {last_err}")
+                    if attempt < 2:
+                        wait = 4 * (attempt + 1)
+                        print(f"[gemini_tts] {last_err} — retrying {model} in {wait}s...", file=sys.stderr, flush=True)
+                        time.sleep(wait)
+                        continue
+                    raise RuntimeError(f"Gemini TTS server error on locked voice {voice_name}: {last_err}")
+                raise RuntimeError(f"Gemini TTS failed on locked voice {voice_name}: {last_err}")
             except (urllib.error.URLError, TimeoutError, KeyError, IndexError) as e:
                 last_err = b.redact(f"{model}: {e}")
-                if attempt == 0:
-                    print(f"[gemini_tts] {last_err} — retrying in 2s...", file=sys.stderr, flush=True)
-                    time.sleep(2)
+                if attempt < 2:
+                    wait = 3 * (attempt + 1)
+                    print(f"[gemini_tts] {last_err} — retrying {model} in {wait}s...", file=sys.stderr, flush=True)
+                    time.sleep(wait)
                     continue
-                break
-    raise RuntimeError(f"Gemini TTS failed: {last_err}")
+                raise RuntimeError(f"Gemini TTS transient error on locked voice {voice_name}: {last_err}")
+    raise RuntimeError(f"Gemini TTS failed on locked voice {voice_name}: {last_err}")
 
 
 HI_TONES = {
@@ -255,20 +274,21 @@ HI_TONES = {
 
 
 def make_voices(spec: dict, out_dir: Path) -> list[dict]:
+    """Generate voiceovers with locked Gemini voices: Male=Puck, Female=Aoede (never fall back to robotic Edge TTS)."""
+    global _LOCKED_TTS_MODEL
+    _LOCKED_TTS_MODEL = None
     hindi = spec.get("lang", "hi") == "hi"
     req_voice = str(spec.get("voice") or "").lower()
     is_female = req_voice in ("swara", "female", "aoede", "kore", HI_FEMALE_VOICE.lower()) or (
         not req_voice and spec.get("style") == "story"
     )
-    edge_voice = (HI_FEMALE_VOICE if is_female else HI_MALE_VOICE) if hindi else EN_VOICE
     gemini_voice = GEMINI_FEMALE_VOICE if is_female else GEMINI_MALE_VOICE
-    spec["voice_used"] = f"gemini:{gemini_voice}" if hindi else edge_voice
-    gemini_tts_ok = hindi
+    spec["voice_used"] = f"gemini:{gemini_voice}" if hindi else EN_VOICE
     clips, t = [], 0.0
     for i, sc in enumerate(spec["scenes"]):
         line = (sc.get("voice") or "").strip()
         if line:
-            print(f"[make_voices] scene {i + 1}/{len(spec['scenes'])}...", file=sys.stderr, flush=True)
+            print(f"[make_voices] scene {i + 1}/{len(spec['scenes'])} ({spec['voice_used']})...", file=sys.stderr, flush=True)
             vis = sc.get("visual")
             vis_type = vis.get("type") if isinstance(vis, dict) else str(vis or "")
             default = "friendly" if vis_type in ("outro", "question", "follow") else ("excited" if hindi else MOOD_TONE.get(spec.get("mood", "neutral"), "calm"))
@@ -276,33 +296,13 @@ def make_voices(spec: dict, out_dir: Path) -> list[dict]:
             text = hindi_clean(line) if hindi else speakable(line)
             f = out_dir / f"voice-{i + 1}.mp3"
             word_times: list[float] = []
-            used_gemini = False
-            if gemini_tts_ok:
-                try:
-                    _gemini_tts_save(text, gemini_voice, tone_key, f)
-                    used_gemini = True
-                except Exception as e:
-                    if "429" in str(e):
-                        print(f"[make_voices] Gemini TTS hit 429 ({e}); waiting 65s for RPM reset and retrying {gemini_voice}...", file=sys.stderr, flush=True)
-                        _DEAD_TTS_MODELS.clear()
-                        time.sleep(65)
-                        try:
-                            _gemini_tts_save(text, gemini_voice, tone_key, f)
-                            used_gemini = True
-                        except Exception as e2:
-                            print(f"[make_voices] Gemini TTS still 429 after 65s ({e2}); falling back to {edge_voice} so post still publishes.", file=sys.stderr, flush=True)
-                            gemini_tts_ok = False
-                            spec["voice_used"] = edge_voice
-                    else:
-                        print(f"[make_voices] Gemini TTS error ({e}); falling back to {edge_voice}.", file=sys.stderr, flush=True)
-            if not used_gemini:
-                if hindi:
-                    ht = HI_TONES.get(tone_key, HI_TONES["excited"])
-                    rate, pitch = ht["rate"], ht["pitch"]
-                else:
-                    tone = TONES.get(tone_key, TONES["calm"])
-                    rate, pitch = tone["rate"], tone["pitch"]
-                word_times = asyncio.run(_tts_save(text, edge_voice, rate, pitch, f))
+            if hindi:
+                # Hard lock: Male=Puck, Female=Aoede on a single Gemini TTS model per video.
+                used_model = _gemini_tts_save(text, gemini_voice, tone_key, f)
+                spec["voice_used"] = f"gemini:{gemini_voice}@{used_model}"
+            else:
+                tone = TONES.get(tone_key, TONES["calm"])
+                word_times = asyncio.run(_tts_save(text, EN_VOICE, tone["rate"], tone["pitch"], f))
             secs = audio_seconds(f)
             sc["voice_at"], sc["voice_dur"] = 0.25, round(secs, 2)
             if word_times:
@@ -639,7 +639,7 @@ def render_video(page_path: Path, mp4_path: Path, cover_path: Path, cover_t: flo
         inputs += ["-i", c["file"]]
         delay_ms = int(round(c["start"] * 1000))
         lbl = f"v{idx}"
-        filters.append(f"[{idx}:a]adelay={delay_ms}|{delay_ms},volume=1.65[{lbl}]")
+        filters.append(f"[{idx}:a]adelay={delay_ms}|{delay_ms},volume=1.0[{lbl}]")
         audio_labels.append(f"[{lbl}]")
         idx += 1
 
@@ -656,7 +656,7 @@ def render_video(page_path: Path, mp4_path: Path, cover_path: Path, cover_t: flo
 
     if audio_labels:
         mix_in = "".join(audio_labels)
-        filters.append(f"{mix_in}amix=inputs={len(audio_labels)}:duration=longest:dropout_transition=0:normalize=0,atrim=duration={total:.2f}[aout]")
+        filters.append(f"{mix_in}amix=inputs={len(audio_labels)}:duration=longest:dropout_transition=0:normalize=0,alimiter=limit=0.95,atrim=duration={total:.2f}[aout]")
         cmd = [
             "ffmpeg", "-y", *inputs, "-filter_complex", ";".join(filters),
             "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
@@ -675,7 +675,7 @@ def render(spec: dict, upload: bool = True) -> dict:
     style = spec.get("style")
     viral = style == "viral"
     is_story = style == "story"
-    min_sc, max_sc, max_s = (3, 5, 25) if is_story else (4, 16, 90) if viral else (4, 10, 90)
+    min_sc, max_sc, max_s = (3, 5, 30) if is_story else (4, 16, 90) if viral else (4, 10, 90)
     if not min_sc <= len(scenes) <= max_sc:
         raise RuntimeError(f"Needs {min_sc}-{max_sc} scenes (got {len(scenes)})")
 
@@ -687,7 +687,7 @@ def render(spec: dict, upload: bool = True) -> dict:
     voices = make_voices(spec, out_dir)
     dur = sum(sc.get("duration", 3.6) for sc in scenes)
     if dur > max_s and voices:
-        tempo = min(1.35, max(1.05, dur / (max_s - 1.0)))
+        tempo = min(1.08, max(1.02, dur / (max_s - 0.5)))
         print(f"[render] Total {dur:.1f}s > {max_s}s — speeding up voiceover by {tempo:.2f}x", file=sys.stderr, flush=True)
         clip_by_idx = {}
         for c in voices:
@@ -737,7 +737,7 @@ def render(spec: dict, upload: bool = True) -> dict:
         cover_html.write_text(_build_cover_html(cover_spec))
     cover_t = float(spec.get("cover_time", min(2.2, scenes[0].get("duration", 3.6) - 0.4)))
     track = pick_music(spec)
-    music_vol = float(spec.get("music_volume", 0.16 if voices else 0.6))
+    music_vol = float(spec.get("music_volume", 0.11 if voices else 0.6))
 
     render_video(page, mp4, cover, cover_t, voices, track, music_vol, cover_html_path=cover_html)
 
