@@ -1,0 +1,171 @@
+{
+  "skip": false,
+  "style": "viral",
+  "lang": "hi",
+  "voice": "male",
+  "series": "PAISA SMART",
+  "day": 16,
+  "concept": "APK & Screen-Share Banking Fraud",
+  "cover_badge": "PAISA SMART · DAY 16",
+  "cover_stat": "₹0",
+  "cover_headline": "Direct *APK* vs ₹0 *Fraud* Loss",
+  "cover_sub": "WhatsApp APK file open karte hi bank khali!",
+  "topic": "PAISA SMART · DAY 16",
+  "story_title": "Paisa Smart: Day 16 — APK & Screen-Share Banking Fraud",
+  "story_link": "https://thebizticker.local/paisa-smart/day-16",
+  "source_line": "Sources: CERT-In / Cybercrime",
+  "mood": "neutral",
+  "caption": "WhatsApp pe aayi unknown .apk file open karne se ₹0 ka safe option kya hai vs ₹50,000 ka direct loss? Aaj hi samajh lo ye bada scam! 👇\n01. WhatsApp ya unknown source se kabhi .apk file download mat karo!\n02. Screen sharing apps jaise AnyDesk ya TeamViewer fraud ke liye use hote hain.\n03. Bank ya government kabhi call pe APK install karne ko nahi bolti.\n04. Agar galti se install ho jaye, turant internet connection band karo.\n05. 1930 Cyber Helpline pe turant call karke report karo. Tumhara password safe rakhne ke liye best practice kya hai: Strong alphanumeric password ya Passkey? Paisa Smart • Day 16/100 | Education only, not financial advice. #PaisaSmart #Day16 #TheBizTicker #FinanceInHindi #CyberSafety #CERTIn #ScamDefense #SecureBanking",
+  "scenes": [
+    {
+      "bg": "yellow",
+      "tone": "urgent",
+      "voice": "WhatsApp पर आई फ्री APK फाइल ओपन करने से ₹0 का सेफ ऑप्शन क्या है बनाम सीधे अकाउंट खाली होने का डर?",
+      "caption": [
+        "WhatsApp pe aayi *APK*",
+        "file open karte",
+        "hi *bank* khali!"
+      ],
+      "image_query": "smartphone hacking scam",
+      "visual": {
+        "type": "title",
+        "badge": "DAY 16",
+        "big": "APK & FRAUD",
+        "size": 170,
+        "color": "yel",
+        "sub": "WhatsApp APK file kholte hi bank account zero!",
+        "card": "yel"
+      }
+    },
+    {
+      "bg": "red",
+      "tone": "urgent",
+      "voice": "पहला रूल! कोई भी अनजान .apk फाइल, जैसे कि बिजली बिल या वेडिंग कार्ड ऐप, कभी इंस्टॉल मत करो!",
+      "caption": [
+        "Unknown .apk file kabhi",
+        "download mat karo!"
+      ],
+      "image_query": "malware alert warning",
+      "visual": {
+        "type": "flow",
+        "label": "STEP 1",
+        "label_color": "red",
+        "from": "📱",
+        "to": "⚠️",
+        "sub": "Unknown APK = Malware download risk!"
+      }
+    },
+    {
+      "bg": "purple",
+      "tone": "urgent",
+      "voice": "दूसरा खतरा! स्क्रीन शेयरिंग ऐप्स जैसे AnyDesk या TeamViewer से स्कैमर्स आपका फोन रिमोट पर लेते हैं!",
+      "caption": [
+        "Screen sharing apps",
+        "se door raho!"
+      ],
+      "image_query": "remote desktop hack",
+      "visual": {
+        "type": "hbars",
+        "title": "Fraud Methods",
+        "rows": [
+          {
+            "label": "Fake APK",
+            "value": 65,
+            "text": "65%",
+            "color": "red"
+          },
+          {
+            "label": "Screen Share",
+            "value": 35,
+            "text": "35%",
+            "color": "pur"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "dark",
+      "tone": "urgent",
+      "voice": "तीसरा सच! बैंक या RBI कभी भी फोन पर APK इंस्टॉल करने या स्क्रीन शेयर करने को नहीं कहते!",
+      "caption": [
+        "Bank kabhi APK",
+        "install nahi bolta!"
+      ],
+      "image_query": "bank security warning",
+      "visual": {
+        "type": "check",
+        "sub": "RBI & Banks never ask for APK installation!",
+        "cross": true
+      }
+    },
+    {
+      "bg": "blue",
+      "tone": "urgent",
+      "voice": "चौथा स्टेप! अगर गलती से APK इंस्टॉल हो गई, तो तुरंत फोन का फ्लाइट मोड ऑन करो और इंटरनेट डिस्कनेक्ट करो!",
+      "caption": [
+        "Galti ho toh turant",
+        "internet off karo!"
+      ],
+      "image_query": "emergency smartphone settings",
+      "visual": {
+        "type": "stack",
+        "big": "3 ACTIONS",
+        "size": 150,
+        "color": "blu",
+        "items": [
+          "Turn off internet",
+          "Uninstall malicious app",
+          "Report immediately"
+        ]
+      }
+    },
+    {
+      "bg": "green",
+      "tone": "urgent",
+      "voice": "पाँचवा और सबसे जरूरी नंबर! साइबर फ्रॉड होने पर तुरंत 1930 हेल्पलाइन पर कॉल करो या cybercrime.gov.in पर रिपोर्ट करो!",
+      "caption": [
+        "Cyber fraud hone par",
+        "1930 pe call karo!"
+      ],
+      "image_query": "cyber crime helpline",
+      "visual": {
+        "type": "site",
+        "url": "cybercrime.gov.in",
+        "title": "HELPLINE",
+        "value": "1930",
+        "note": "Report within golden hour"
+      }
+    },
+    {
+      "bg": "orange",
+      "tone": "excited",
+      "voice": "The Biz Ticker पर बताओ, ऑनलाइन ट्रांजैक्शंस के लिए क्या उपयोग करते हो: UPI ऐप या क्रेडिट कार्ड?",
+      "caption": [
+        "Tumhara opinion kya hai",
+        "UPI ya Credit Card?"
+      ],
+      "image_query": "digital payment security",
+      "visual": {
+        "type": "follow",
+        "button": "Following",
+        "sub": "Tumhara payment choice kya hai: UPI ya Credit Card?"
+      }
+    },
+    {
+      "bg": "dark",
+      "tone": "excited",
+      "voice": "कल मिलते हैं Day 17 में! ITR फाइल करने से पहले AIS चेक नहीं किया तो टैक्स नोटिस पक्का!",
+      "caption": [
+        "Kal Day 17",
+        "AIS check karo!"
+      ],
+      "image_query": "tax filing india",
+      "visual": {
+        "type": "next",
+        "badge": "DAY 17 TOMORROW",
+        "icon": "🔥",
+        "sub": "ITR file karne se pehle AIS check nahi kiya toh tax notice pakka!"
+      }
+    }
+  ]
+}
