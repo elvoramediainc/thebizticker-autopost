@@ -1091,6 +1091,574 @@ Return JSON with:
 """
 
 
+
+
+def _ny_override_spec(slot: str, today_date: dt.date) -> dict | None:
+    """One-time New Year 2026->2027 lineup (strictly 31 Dec 2026 & 1 Jan 2027 only)."""
+    if today_date == dt.date(2026, 12, 31):
+        if slot == "1000":
+            return {
+                "skip": False,
+                "style": "newyear",
+                "new_year": True,
+                "lang": "hi",
+                "voice": "female",
+                "story_title": "NYE Money Check: 3 Silent Checks Before 31 Dec (31 Dec 2026)",
+                "story_link": "https://thebizticker.local/nye-checks-2026",
+                "topic": "🎆 NYE CHECK · 31 DEC",
+                "cover_badge": "🎆 31 DEC CHECK",
+                "source_line": "The Biz Ticker New Year Special",
+                "mood": "neutral",
+                "sector": "economy",
+                "scenes": [
+                    {
+                        "kicker": "🎆 31 DEC CHECKLIST",
+                        "headline": "2026 SE PEHLE *3 CHECKS*",
+                        "tone": "urgent",
+                        "min_duration": 4.2,
+                        "voice": "31 दिसंबर से पहले यह 3 छोटे मनी चेक जरूर कर लो!",
+                        "caption": ["31 Dec se pehle", "yeh *3 chhote money*", "checks zaroor karo!"],
+                        "image_query": "new year fireworks night",
+                        "visual": {"type": "photo", "stat": "3 CHECKS", "note": "5 minute mein saal clear"},
+                    },
+                    {
+                        "kicker": "QUICK AUDIT",
+                        "headline": "LEAKS *STOP* KARO",
+                        "tone": "curious",
+                        "min_duration": 6.5,
+                        "voice": "पहला, बेकार ऑटो-पे सब्सक्रिप्शन बंद करो! दूसरा, बैंक अलर्ट चेक करो! तीसरा, नॉमिनी डिटेल्स अपडेट रखो!",
+                        "caption": ["1. Unused *auto-pay* band", "2. Bank alerts check", "3. *Nominee* update rakho!"],
+                        "image_query": "smartphone banking app",
+                        "visual": {"type": "photo", "bullets": ["Cancel unused auto-pay", "Verify bank & nominee"]},
+                    },
+                    {
+                        "kicker": "THE BIZ TICKER",
+                        "headline": "READY FOR *2027*!",
+                        "tone": "friendly",
+                        "min_duration": 4.2,
+                        "voice": "ऐसे ही स्मार्ट अपडेट्स के लिए The Biz Ticker को फॉलो करो और शेयर करो!",
+                        "caption": ["Smart updates ke liye", "*The Biz Ticker* follow", "aur share karo!"],
+                        "image_query": "gold confetti celebration",
+                        "visual": {"type": "outro", "cta": "Follow @thebizticker 🎆"},
+                    },
+                ],
+            }
+        if slot == "1600":
+            return {
+                "skip": False,
+                "style": "newyear",
+                "new_year": True,
+                "lang": "hi",
+                "voice": "female",
+                "story_title": "NYE IPO Gyan: Biggest IPO Lesson of 2026 (31 Dec 2026)",
+                "story_link": "https://thebizticker.local/nye-ipo-2026",
+                "topic": "📊 2026 IPO RECAP",
+                "cover_badge": "📊 IPO LESSON",
+                "source_line": "SEBI / NSE / BSE",
+                "mood": "neutral",
+                "sector": "ipo",
+                "scenes": [
+                    {
+                        "kicker": "HIDDEN FACT",
+                        "headline": "2026 KA *IPO* LESSON",
+                        "tone": "urgent",
+                        "min_duration": 4.2,
+                        "voice": "ज्यादातर लोग नहीं जानते कि 2026 के IPO ने एक बड़ा सबक सिखाया!",
+                        "caption": ["Most Indians missed this", "2026 *IPO* reality", "check lesson!"],
+                        "image_query": "stock market chart screen",
+                        "visual": {"type": "photo", "stat": "GMP ≠ VALUE", "note": "Hype se pehle numbers"},
+                    },
+                    {
+                        "kicker": "RECAP",
+                        "headline": "VALUATION *DEKHO*, HYPE NAHI",
+                        "tone": "curious",
+                        "min_duration": 6.5,
+                        "voice": "लिस्टिंग के बाद GMP का जोश ठंडा पड़ता है! असली फर्क हमेशा वैल्यूएशन और बिजनेस प्रॉफिट से पड़ता है!",
+                        "caption": ["Listing ke baad *GMP*", "hype thanda padta hai —", "*valuation* hi jeetta hai!"],
+                        "image_query": "financial newspaper desk",
+                        "visual": {"type": "photo", "bullets": ["Check peer P/E ratio", "Prefer Fresh Issue growth"]},
+                    },
+                    {
+                        "kicker": "THE BIZ TICKER",
+                        "headline": "SMART *2027* IPOs",
+                        "tone": "friendly",
+                        "min_duration": 4.2,
+                        "voice": "2027 के हर बड़े IPO अपडेट के लिए The Biz Ticker को फॉलो करो!",
+                        "caption": ["2027 ke har IPO", "update ke liye", "*The Biz Ticker* follow karo!"],
+                        "image_query": "mumbai skyline night",
+                        "visual": {"type": "outro", "cta": "Follow @thebizticker 📊"},
+                    },
+                ],
+            }
+        if slot == "1700":
+            return {
+                "skip": False,
+                "style": "newyear",
+                "new_year": True,
+                "lang": "hi",
+                "voice": "male",
+                "series": "PAISA SMART NYE",
+                "story_title": "NYE Special: 5 Money Leaks to Cut Before 2027 (31 Dec 2026)",
+                "story_link": "https://thebizticker.local/nye-leaks-2026",
+                "topic": "🎆 NYE · 5 MONEY LEAKS",
+                "cover_badge": "🎆 YEAR-END SPECIAL",
+                "cover_stat": "5 LEAKS",
+                "cover_headline": "2027 SE PEHLE *BAND* KARO!",
+                "cover_sub": "Silent charges draining your wallet yearly",
+                "source_line": "The Biz Ticker New Year Special",
+                "mood": "bullish",
+                "sector": "economy",
+                "share_to_feed": True,
+                "first_comment": "Aapka sabse bada money leak kaunsa hai — Subscriptions 📱 ya Impulse Orders 🍔? Comment karo 👇",
+                "caption": (
+                    "2026 khatam hone se pehle yeh 5 money leaks band karo! 🎆\n\n"
+                    "1. Unused OTT & app auto-pay\n"
+                    "2. Regular mutual fund commissions (Direct = 0%)\n"
+                    "3. Credit card minimum due interest trap\n"
+                    "4. Idle cash sitting in low-yield savings\n"
+                    "5. Unplanned late-night food & impulse orders\n\n"
+                    "Sabse bada leak kaunsa hai — Subscriptions 📱 ya Impulse Orders 🍔? Comment karo 👇\n\n"
+                    "Follow @thebizticker 📊 | Education only, not financial advice.\n"
+                    "#NewYear2027 #PersonalFinanceIndia #MoneyTips #TheBizTicker #PaisaSmart"
+                ),
+                "scenes": [
+                    {
+                        "kicker": "CHEAPER ALTERNATIVE",
+                        "headline": "5 *MONEY LEAKS* BAND KARO",
+                        "tone": "excited",
+                        "min_duration": 4.2,
+                        "voice": "2026 खत्म होने से पहले यह 5 शांत मनी लीक तुरंत बंद करो!",
+                        "caption": ["2026 khatam hone se", "pehle yeh *5 money*", "leaks band karo!"],
+                        "image_query": "wallet money coins",
+                        "visual": {"type": "photo", "stat": "5 LEAKS", "note": "Chhote leaks, bada nuksan"},
+                    },
+                    {
+                        "kicker": "LEAK 1 & 2",
+                        "headline": "AUTO-PAY & *COMMISSION*",
+                        "tone": "urgent",
+                        "min_duration": 5.0,
+                        "voice": "पहला, बेकार OTT सब्सक्रिप्शन हटाओ! दूसरा, Regular MF के बजाय Direct प्लान चुनो!",
+                        "caption": ["1. Unused *OTT* hatao", "2. Regular nahi, *Direct MF*", "zero commission chuno!"],
+                        "image_query": "credit card smartphone",
+                        "visual": {"type": "photo", "bullets": ["Cancel unused OTT apps", "Direct MF saves commission"]},
+                    },
+                    {
+                        "kicker": "LEAK 3 & 4",
+                        "headline": "CARD TRAP & *IDLE CASH*",
+                        "tone": "urgent",
+                        "min_duration": 5.0,
+                        "voice": "तीसरा, क्रेडिट कार्ड का मिनिमम ड्यू मत भरो! चौथा, एक्स्ट्रा कैश खाली मत छोड़ो!",
+                        "caption": ["3. Card *minimum due*", "kabhi mat bharo!", "4. Idle cash invest karo"],
+                        "image_query": "indian rupee notes",
+                        "visual": {"type": "photo", "bullets": ["Always pay full card bill", "Put idle cash to work"]},
+                    },
+                    {
+                        "kicker": "LEAK 5",
+                        "headline": "IMPULSE *ORDERS* CHECK",
+                        "tone": "curious",
+                        "min_duration": 4.5,
+                        "voice": "पांचवां, देर रात वाले छोटे ऑर्डर महीने के अंत में बड़ा बिल बनाते हैं!",
+                        "caption": ["5. Late-night *impulse* orders", "mahine ke end mein", "bada bill banate hain!"],
+                        "image_query": "online shopping phone",
+                        "visual": {"type": "photo", "stat": "RULE #5", "note": "24-hour pause before buying"},
+                    },
+                    {
+                        "kicker": "YOUR PICK",
+                        "headline": "2027 *CLEAN* START",
+                        "tone": "friendly",
+                        "min_duration": 4.5,
+                        "voice": "आपका सबसे बड़ा लीक क्या है? कमेंट करो और The Biz Ticker को फॉलो करो!",
+                        "caption": ["Aapka sabse bada leak?", "Comment karo aur *The Biz*", "*Ticker* ko follow karo!"],
+                        "image_query": "gold confetti celebration",
+                        "visual": {"type": "outro", "cta": "Save & Follow @thebizticker 🎆"},
+                    },
+                ],
+            }
+        if slot == "2030":
+            return {
+                "skip": False,
+                "style": "newyear",
+                "new_year": True,
+                "lang": "hi",
+                "voice": "male",
+                "series": "NEW YEAR RESET",
+                "story_title": "NYE Explainer: 2027 Wealth Reset & Step-Up SIP (31 Dec 2026)",
+                "story_link": "https://thebizticker.local/nye-reset-2026",
+                "topic": "🎆 2027 WEALTH RESET",
+                "cover_badge": "🎆 2027 BLUEPRINT",
+                "cover_stat": "+10% STEP-UP",
+                "cover_headline": "2027 *WEALTH* RESET RULE",
+                "cover_sub": "Salary badhe to SIP bhi badhao",
+                "source_line": "The Biz Ticker · Illustrative math",
+                "mood": "bullish",
+                "sector": "economy",
+                "share_to_feed": True,
+                "first_comment": "2027 ka #1 money goal kya hai — Emergency Fund 🛡️ ya SIP Step-Up 📈? Comment karo 👇",
+                "caption": (
+                    "2027 mein salary ke saath wealth kaise badhao? 1 simple rule! 🎆\n\n"
+                    "Har saal apni SIP ko sirf 10% step-up karo — bina lifestyle squeeze kiye.\n"
+                    "Example: ₹5,000/month SIP par har saal 10% badhane se long-term corpus kaafi bada banta hai (illustrative, returns not guaranteed).\n\n"
+                    "2027 ka #1 goal: Emergency Fund 🛡️ ya SIP Step-Up 📈? Comment karo 👇\n\n"
+                    "Follow @thebizticker 📊 | Education only, not financial advice.\n"
+                    "#NewYear2027 #SIP #Compounding #PersonalFinanceIndia #TheBizTicker"
+                ),
+                "scenes": [
+                    {
+                        "kicker": "PERSONAL RUPEE RULE",
+                        "headline": "2027 *WEALTH* RESET",
+                        "tone": "excited",
+                        "min_duration": 4.2,
+                        "voice": "2027 में सैलरी के साथ वेल्थ बढ़ाने का सबसे आसान एक रूल जान लो!",
+                        "caption": ["2027 mein salary ke saath", "wealth badhane ka", "sabse *aasaan rule*!"],
+                        "image_query": "new year fireworks city",
+                        "visual": {"type": "photo", "stat": "10% STEP-UP", "note": "Chhota boost, bada asar"},
+                    },
+                    {
+                        "kicker": "WHY FLAT SIP LAGS",
+                        "headline": "INFLATION *SE* AAGE NIKLO",
+                        "tone": "curious",
+                        "min_duration": 4.8,
+                        "voice": "हर साल महंगाई बढ़ती है, पर ज्यादातर लोग अपनी SIP वही पुरानी रखते हैं!",
+                        "caption": ["Mehangai har saal badhti", "hai, par *SIP* wahi", "purani reh jaati hai!"],
+                        "image_query": "rising graph finance",
+                        "visual": {"type": "photo", "bullets": ["Inflation eats flat savings", "Upgrade SIP with hikes"]},
+                    },
+                    {
+                        "kicker": "THE SIMPLE MOVE",
+                        "headline": "HIKE KE SAATH *STEP-UP*",
+                        "tone": "excited",
+                        "min_duration": 4.8,
+                        "voice": "जब सैलरी इंक्रीमेंट मिले, अपनी SIP सिर्फ 10 प्रतिशत बढ़ा दो! टेंशन जीरो!",
+                        "caption": ["Salary increment mile to", "SIP sirf *10% badhao*!", "Zero lifestyle tension!"],
+                        "image_query": "calculator money planning",
+                        "visual": {"type": "photo", "stat": "10% YEARLY", "note": "Illustrative compounding habit"},
+                    },
+                    {
+                        "kicker": "YOUR 2027 GOAL",
+                        "headline": "EMERGENCY YA *SIP*?",
+                        "tone": "friendly",
+                        "min_duration": 4.5,
+                        "voice": "2027 का पहला गोल क्या है? कमेंट करो और The Biz Ticker को फॉलो करो!",
+                        "caption": ["Emergency Fund ya *SIP*?", "Comment karo aur *The Biz*", "*Ticker* follow karo!"],
+                        "image_query": "golden sparkler celebration",
+                        "visual": {"type": "outro", "cta": "Comment your 2027 goal · @thebizticker"},
+                    },
+                ],
+            }
+
+    if today_date == dt.date(2027, 1, 1):
+        if slot == "0900":
+            return {
+                "skip": False,
+                "style": "newyear",
+                "new_year": True,
+                "lang": "hi",
+                "voice": "male",
+                "series": "NEW YEAR 2027",
+                "story_title": "Happy New Year 2027 from The Biz Ticker (1 Jan 2027)",
+                "story_link": "https://thebizticker.local/happy-new-year-2027",
+                "topic": "🎆 HAPPY NEW YEAR 2027",
+                "cover_badge": "🎆 HAPPY 2027",
+                "cover_stat": "2027 READY",
+                "cover_headline": "NAYA SAAL, *SMART* PAISA!",
+                "cover_sub": "Happy New Year wishes from The Biz Ticker",
+                "source_line": "The Biz Ticker · New Year Special 2027",
+                "mood": "bullish",
+                "sector": "economy",
+                "share_to_feed": True,
+                "first_comment": "2027 ke liye aapka #1 resolution kya hai? Save More 💰 ya Learn Investing 📈? Comment karo 👇🎆",
+                "caption": (
+                    "Happy New Year 2027 from The Biz Ticker! 🎆✨\n\n"
+                    "Naya saal, naya mindset — 2027 mein hamare 3 promises:\n"
+                    "1. Clear business news, zero noise\n"
+                    "2. Sharp numbers you can actually use\n"
+                    "3. Smarter personal finance habits every week\n\n"
+                    "2027 ka #1 resolution: Save More 💰 ya Learn Investing 📈? Comment karo 👇\n\n"
+                    "Follow @thebizticker 📊 | Education only, not financial advice.\n"
+                    "#HappyNewYear2027 #NewYear2027 #TheBizTicker #StockMarketIndia #PersonalFinanceIndia"
+                ),
+                "scenes": [
+                    {
+                        "kicker": "🎆 HAPPY NEW YEAR 2027",
+                        "headline": "NAYA SAAL, *SMART* PAISA!",
+                        "tone": "excited",
+                        "min_duration": 4.2,
+                        "voice": "हैप्पी न्यू ईयर 2027! यह नया साल आपके हर रुपये को स्मार्ट बनाए!",
+                        "caption": ["Happy New Year *2027*!", "Naya saal aapke har", "rupaye ko smart banaye!"],
+                        "image_query": "new year 2027 fireworks",
+                        "visual": {"type": "photo", "stat": "2027", "note": "Naya saal, clear mindset"},
+                    },
+                    {
+                        "kicker": "PROMISE #1",
+                        "headline": "NOISE NAHI, *CLEAR* NEWS",
+                        "tone": "curious",
+                        "min_duration": 4.5,
+                        "voice": "2027 में शोर नहीं, सिर्फ काम की बिजनेस न्यूज और सही नंबर मिलेंगे!",
+                        "caption": ["2027 mein shor nahi,", "sirf kaam ki *news*", "aur asli numbers!"],
+                        "image_query": "mumbai skyline sunrise",
+                        "visual": {"type": "photo", "stat": "ZERO NOISE", "bullets": ["Fast Indian business updates", "Verified data first"]},
+                    },
+                    {
+                        "kicker": "PROMISE #2",
+                        "headline": "CALM *COMPOUNDING*",
+                        "tone": "excited",
+                        "min_duration": 4.5,
+                        "voice": "पैनिक और FOMO छोड़कर शांति और डिसिप्लिन से वेल्थ ग्रो करने का साल!",
+                        "caption": ["Panic aur *FOMO* chhodo,", "discipline se *wealth*", "grow karne ka saal!"],
+                        "image_query": "golden sunrise horizon",
+                        "visual": {"type": "photo", "stat": "DISCIPLINE", "note": "Consistency beats hype"},
+                    },
+                    {
+                        "kicker": "THE BIZ TICKER",
+                        "headline": "CHEERS TO *2027*!",
+                        "tone": "friendly",
+                        "min_duration": 4.5,
+                        "voice": "2027 का आपका पहला गोल क्या है? कमेंट करो और The Biz Ticker को फॉलो करो!",
+                        "caption": ["2027 ka #1 *goal*?", "Comment karo aur *The Biz*", "*Ticker* follow karo! 🎆"],
+                        "image_query": "gold confetti celebration",
+                        "visual": {"type": "outro", "cta": "Happy New Year · @thebizticker"},
+                    },
+                ],
+            }
+        if slot == "1000":
+            return {
+                "skip": False,
+                "style": "newyear",
+                "new_year": True,
+                "lang": "hi",
+                "voice": "female",
+                "story_title": "New Year Morning: 3 Small Money Habits for 2027 (1 Jan 2027)",
+                "story_link": "https://thebizticker.local/ny-habits-2027",
+                "topic": "🎆 DAY 1 · 2027",
+                "cover_badge": "🎆 2027 HABITS",
+                "source_line": "The Biz Ticker New Year Special",
+                "mood": "bullish",
+                "sector": "economy",
+                "scenes": [
+                    {
+                        "kicker": "🎆 HAPPY 2027",
+                        "headline": "DAY 1 KE *3 HABITS*",
+                        "tone": "excited",
+                        "min_duration": 4.2,
+                        "voice": "हैप्पी न्यू ईयर! आज 1 जनवरी से बस यह 3 छोटी आदतें शुरू करो!",
+                        "caption": ["Happy New Year! Aaj se", "bas yeh *3 chhoti*", "habits shuru karo!"],
+                        "image_query": "new year morning sunrise",
+                        "visual": {"type": "photo", "stat": "DAY 1 / 365", "note": "Chhoti shuruaat, bada fark"},
+                    },
+                    {
+                        "kicker": "2027 CHECKLIST",
+                        "headline": "PAY *YOURSELF* FIRST",
+                        "tone": "curious",
+                        "min_duration": 6.2,
+                        "voice": "पहला, सैलरी आते ही सेविंग पहले निकालो! दूसरा, एक खर्च लीक ट्रैक करो! तीसरा, टिप्स से दूर रहो!",
+                        "caption": ["1. Save *first* on payday", "2. Track 1 expense leak", "3. Ignore hype tips!"],
+                        "image_query": "notebook coffee morning",
+                        "visual": {"type": "photo", "bullets": ["Automate saving first", "Track 1 weekly leak"]},
+                    },
+                    {
+                        "kicker": "THE BIZ TICKER",
+                        "headline": "WIN *2027*!",
+                        "tone": "friendly",
+                        "min_duration": 4.2,
+                        "voice": "रोज़ स्मार्ट रहने के लिए अभी The Biz Ticker को फॉलो करो और शेयर करो!",
+                        "caption": ["Roz smart rehne ke liye", "*The Biz Ticker* follow", "aur share karo!"],
+                        "image_query": "gold confetti celebration",
+                        "visual": {"type": "outro", "cta": "Follow @thebizticker 🎆"},
+                    },
+                ],
+            }
+        if slot == "1600":
+            return {
+                "skip": False,
+                "style": "newyear",
+                "new_year": True,
+                "lang": "hi",
+                "voice": "female",
+                "story_title": "2027 IPO Checklist: 2 Numbers to Check First (1 Jan 2027)",
+                "story_link": "https://thebizticker.local/ipo-checklist-2027",
+                "topic": "📊 2027 IPO GUIDE",
+                "cover_badge": "📊 2027 IPOs",
+                "source_line": "SEBI / NSE / BSE",
+                "mood": "neutral",
+                "sector": "ipo",
+                "scenes": [
+                    {
+                        "kicker": "SPECIFIC LIST",
+                        "headline": "2027 IPO *2 CHECKS*",
+                        "tone": "urgent",
+                        "min_duration": 4.2,
+                        "voice": "2027 में किसी भी IPO में अप्लाई करने से पहले यह 2 नंबर देखो!",
+                        "caption": ["2027 IPO apply se", "pehle bas yeh *2 numbers*", "zaroor dekho!"],
+                        "image_query": "stock exchange building",
+                        "visual": {"type": "photo", "stat": "2 NUMBERS", "note": "Zero guesswork checklist"},
+                    },
+                    {
+                        "kicker": "SMART CHECK",
+                        "headline": "OFS VS *FRESH* & P/E",
+                        "tone": "curious",
+                        "min_duration": 6.2,
+                        "voice": "पहला, पैसा Fresh Issue से कंपनी में जा रहा है या OFS से बाहर? दूसरा, P/E rivals से सस्ता है?",
+                        "caption": ["1. *Fresh Issue* vs OFS", "2. Peer *P/E* valuation", "fair hai ya mehnga?"],
+                        "image_query": "financial data screen",
+                        "visual": {"type": "photo", "bullets": ["Fresh Issue = growth cash", "Compare peer P/E ratio"]},
+                    },
+                    {
+                        "kicker": "THE BIZ TICKER",
+                        "headline": "SAVE FOR *2027*",
+                        "tone": "friendly",
+                        "min_duration": 4.2,
+                        "voice": "आसान IPO अपडेट्स के लिए The Biz Ticker को फॉलो करो और शेयर करो!",
+                        "caption": ["Aasaan IPO updates ke", "liye *The Biz Ticker*", "follow aur share karo!"],
+                        "image_query": "gold confetti celebration",
+                        "visual": {"type": "outro", "cta": "Follow @thebizticker 📊"},
+                    },
+                ],
+            }
+        if slot == "1700":
+            return {
+                "skip": False,
+                "style": "newyear",
+                "new_year": True,
+                "lang": "hi",
+                "voice": "male",
+                "series": "PAISA SMART 2027",
+                "story_title": "New Year Blueprint: First ₹1 Lakh in 2027 (1 Jan 2027)",
+                "story_link": "https://thebizticker.local/first-lakh-2027",
+                "topic": "💰 FIRST ₹1 LAKH IN 2027",
+                "cover_badge": "💰 2027 GOAL",
+                "cover_stat": "₹1,00,000",
+                "cover_headline": "2027 KA *PEHLA LAKH*!",
+                "cover_sub": "Simple monthly saving math for 12 months",
+                "source_line": "The Biz Ticker · Simple saving math",
+                "mood": "bullish",
+                "sector": "economy",
+                "share_to_feed": True,
+                "first_comment": "2027 mein aapka target ₹1 Lakh hai ya ₹5 Lakh? Comment karo 👇",
+                "caption": (
+                    "2027 mein pehla ₹1 Lakh kaise banayein? Simple math! 💰\n\n"
+                    "₹1,00,000 ÷ 12 months = ₹8,334/month (~₹278/day).\n"
+                    "Separate account + payday auto-transfer = consistency bina willpower ke.\n\n"
+                    "2027 target: ₹1 Lakh ya ₹5 Lakh? Comment karo 👇\n\n"
+                    "Follow @thebizticker 📊 | Education only, not financial advice.\n"
+                    "#FirstLakh #NewYear2027 #SavingGoals #PersonalFinanceIndia #TheBizTicker"
+                ),
+                "scenes": [
+                    {
+                        "kicker": "PERSONAL RUPEE BREAKDOWN",
+                        "headline": "2027 MEIN *₹1 LAKH*",
+                        "tone": "excited",
+                        "min_duration": 4.2,
+                        "voice": "2027 में अपना पहला 1 लाख रुपये कैसे बनाएं? आसान गणित देखो!",
+                        "caption": ["2027 mein apna pehla", "*₹1 Lakh* kaise banayein?", "Simple math dekho!"],
+                        "image_query": "indian rupee bundle",
+                        "visual": {"type": "photo", "stat": "₹1,00,000", "note": "12-month simple breakdown"},
+                    },
+                    {
+                        "kicker": "MONTHLY MATH",
+                        "headline": "SIRF *₹278* ROZ",
+                        "tone": "curious",
+                        "min_duration": 4.8,
+                        "voice": "1 लाख को 12 से बांटो! मतलब हर महीने 8334 रुपये, यानी रोज़ सिर्फ 278!",
+                        "caption": ["₹8,334 every month =", "sirf *₹278* roz", "bina returns jode bhi!"],
+                        "image_query": "piggy bank savings",
+                        "visual": {"type": "photo", "stat": "₹278 / DAY", "note": "Principal-only math"},
+                    },
+                    {
+                        "kicker": "AUTO SYSTEM",
+                        "headline": "ALAG *ACCOUNT* RAKHO",
+                        "tone": "excited",
+                        "min_duration": 4.5,
+                        "voice": "सैलरी आते ही एक अलग सेविंग अकाउंट में ऑटो-ट्रांसफर लगा दो! काम खत्म!",
+                        "caption": ["Salary aate hi alag", "account mein *auto-transfer*", "laga do — sorted!"],
+                        "image_query": "smartphone banking transfer",
+                        "visual": {"type": "photo", "bullets": ["Separate goal account", "Auto-transfer on payday"]},
+                    },
+                    {
+                        "kicker": "YOUR 2027 TARGET",
+                        "headline": "₹1 LAKH YA *₹5 LAKH*?",
+                        "tone": "friendly",
+                        "min_duration": 4.5,
+                        "voice": "आपका 2027 टारगेट क्या है? कमेंट करो और The Biz Ticker को फॉलो करो!",
+                        "caption": ["2027 target ₹1 Lakh", "ya ₹5 Lakh? *The Biz*", "*Ticker* follow karo!"],
+                        "image_query": "gold confetti celebration",
+                        "visual": {"type": "outro", "cta": "Save & Follow @thebizticker 💰"},
+                    },
+                ],
+            }
+        if slot == "2030":
+            return {
+                "skip": False,
+                "style": "newyear",
+                "new_year": True,
+                "lang": "hi",
+                "voice": "male",
+                "series": "NEW YEAR EXPLAINER",
+                "story_title": "New Year Explainer: Why to Avoid FOMO Trading in 2027 (1 Jan 2027)",
+                "story_link": "https://thebizticker.local/avoid-fomo-2027",
+                "topic": "🧠 2027 INVESTOR MINDSET",
+                "cover_badge": "🧠 2027 LESSON",
+                "cover_stat": "NO FOMO",
+                "cover_headline": "FOMO *TRADING* CHHODO!",
+                "cover_sub": "Why calm plans beat viral stock tips",
+                "source_line": "The Biz Ticker · Investor psychology",
+                "mood": "neutral",
+                "sector": "economy",
+                "share_to_feed": True,
+                "first_comment": "Aapko zyada loss kis wajah se hua — FOMO Entry ⚡ ya Late Exit ⏳? Comment karo 👇",
+                "caption": (
+                    "Wait — 2027 mein FOMO trading kyun chhodni chahiye? 🧠\n\n"
+                    "Jab koi stock viral ho raha hota hai, smart money pehle hi position le chuka hota hai.\n"
+                    "Top par buy karke emotional panic selling karne se capital khatam hota hai.\n\n"
+                    "Zyada nuksan kisne diya — FOMO Entry ⚡ ya Late Exit ⏳? Comment karo 👇\n\n"
+                    "Follow @thebizticker 📊 | Education only, not financial advice.\n"
+                    "#FOMO #StockMarketIndia #NewYear2027 #InvestingMindset #TheBizTicker"
+                ),
+                "scenes": [
+                    {
+                        "kicker": "PATTERN INTERRUPT",
+                        "headline": "2027 MEIN *FOMO* CHHODO",
+                        "tone": "urgent",
+                        "min_duration": 4.2,
+                        "voice": "रुको! 2027 में वायरल स्टॉक टिप्स और FOMO ट्रेडिंग से क्यों बचना चाहिए?",
+                        "caption": ["Ruko! 2027 mein viral", "tips aur *FOMO trading*", "se kyun bachna chahiye?"],
+                        "image_query": "stock trader screen red",
+                        "visual": {"type": "photo", "stat": "NO FOMO", "note": "Hype peak = highest risk"},
+                    },
+                    {
+                        "kicker": "HOW TRAPS WORK",
+                        "headline": "VIRAL HONE *PAR* LATE",
+                        "tone": "curious",
+                        "min_duration": 4.8,
+                        "voice": "जब कोई शेयर हर जगह वायरल हो, अक्सर बड़ा मुनाफा पहले ही बन चुका होता है!",
+                        "caption": ["Share viral hone tak", "bada move *pehle hi*", "ho chuka hota hai!"],
+                        "image_query": "candlestick chart laptop",
+                        "visual": {"type": "photo", "bullets": ["Hype draws late buyers", "Small dips trigger panic"]},
+                    },
+                    {
+                        "kicker": "2027 RULE",
+                        "headline": "PLAN *BANAO*, NOISE NAHI",
+                        "tone": "excited",
+                        "min_duration": 4.5,
+                        "voice": "इस साल टिप्स के बजाय अपने बजट और रिस्क लिमिट पर टिके रहो!",
+                        "caption": ["Is saal tips nahi,", "apne *plan* aur risk", "limit par tike raho!"],
+                        "image_query": "calm desk workspace",
+                        "visual": {"type": "photo", "stat": "PLAN > TIPS", "note": "Process protects capital"},
+                    },
+                    {
+                        "kicker": "YOUR EXPERIENCE",
+                        "headline": "FOMO YA *LATE EXIT*?",
+                        "tone": "friendly",
+                        "min_duration": 4.5,
+                        "voice": "आपको ज्यादा नुकसान किससे हुआ? कमेंट करो और The Biz Ticker को फॉलो करो!",
+                        "caption": ["FOMO entry ya late exit?", "Comment karo aur *The Biz*", "*Ticker* follow karo!"],
+                        "image_query": "gold confetti celebration",
+                        "visual": {"type": "outro", "cta": "Share & Follow @thebizticker 🧠"},
+                    },
+                ],
+            }
+    return None
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Autonomous Reel & Video Story runner for @thebizticker")
     ap.add_argument("--slot", required=True, choices=ALL_SLOTS)
@@ -1115,11 +1683,20 @@ def main() -> int:
         print(json.dumps({"ok": True, "skipped": True, "reason": "Within minimum post gap."}))
         return 0
 
-    if args.slot == "1300_xmas":
+    ny_spec = _ny_override_spec(args.slot, today_date)
+    if ny_spec is not None:
+        spec = ny_spec
+    elif args.slot == "1300_xmas":
         spec = xmas_story_24dec()
     elif args.slot == "0900":
         if today_date == dt.date(2026, 12, 25):
             spec = xmas_reel_25dec()
+        elif today_date == dt.date(2026, 12, 31):
+            news = bt_poster.fetch_news("Sensex Nifty Indian stock market year end 2026 today", limit=25, hide_posted=True)
+            spec = call_gemini(
+                prompt_market_open(ctx, news.get("items", []))
+                + "\nNEW YEAR'S EVE SPECIAL (31 DEC 2026): Frame this as '2026 ka aakhri trading day' — Sensex/Nifty snapshot + 1 biggest sector lesson of 2026, ending with '2026 mein market ne sabse bada sabak kya sikhaya?'"
+            )
         else:
             news = bt_poster.fetch_news("Sensex Nifty Indian stock market opening today", limit=25, hide_posted=True)
             spec = call_gemini(prompt_market_open(ctx, news.get("items", [])))
@@ -1171,7 +1748,7 @@ def main() -> int:
         spec["voice"] = "female"
     else:
         spec["voice"] = "male"
-    if is_story:
+    if is_story and not spec.get("new_year"):
         spec["style"] = "story"
 
     today_file = now_ist().strftime("%Y-%m-%d")

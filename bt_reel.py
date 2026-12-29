@@ -32,6 +32,7 @@ import bt_poster as b  # noqa: E402
 ENGINE = HERE / "reel_engine.html"
 VIRAL_ENGINE = HERE / "viral_engine.html"
 CHRISTMAS_ENGINE = HERE / "christmas_engine.html"
+NEWYEAR_ENGINE = HERE / "newyear_engine.html"
 TIKO = HERE / "assets/tiko"
 MUSIC = HERE / "assets/music"
 MUSIC_LOG = HERE / "data/music-log.json"
@@ -318,10 +319,15 @@ def build_html(spec: dict, out_dir: Path) -> Path:
     mood = spec.get("mood", "neutral")
     s = dict(spec)
     santa_tiko = TIKO / "Tiko - Santa Christmas 2026.png"
+    ny_tiko = TIKO / "Tiko - New Year 2027.png"
     if (spec.get("christmas") or spec.get("style") == "christmas") and santa_tiko.exists():
         santa_uri = data_uri(santa_tiko)
         s["tiko"] = santa_uri
         s["tiko_outro"] = santa_uri
+    elif (spec.get("new_year") or spec.get("style") == "newyear") and ny_tiko.exists():
+        ny_uri = data_uri(ny_tiko)
+        s["tiko"] = ny_uri
+        s["tiko_outro"] = ny_uri
     else:
         s["tiko"] = data_uri(TIKO / TIKO_BY_MOOD.get(mood, TIKO_BY_MOOD["neutral"]))
         s["tiko_outro"] = data_uri(TIKO / "Tiko - Welcome and daily news intro posts.png")
@@ -368,6 +374,8 @@ def build_html(spec: dict, out_dir: Path) -> Path:
     engine_path = (
         CHRISTMAS_ENGINE
         if (spec.get("christmas") or spec.get("style") == "christmas") and CHRISTMAS_ENGINE.exists()
+        else NEWYEAR_ENGINE
+        if (spec.get("new_year") or spec.get("style") == "newyear") and NEWYEAR_ENGINE.exists()
         else VIRAL_ENGINE
         if spec.get("style") == "viral"
         else ENGINE
@@ -408,6 +416,9 @@ def _build_cover_html(spec: dict) -> str:
     if spec.get("christmas") or style == "christmas":
         bg_top, bg_bot, accent, badge_bg, badge_fg = "#062118", "#24080C", "#FACC15", "#B91C1C", "#FFFFFF"
         default_badge = "🎄 CHRISTMAS 2026"
+    elif spec.get("new_year") or style == "newyear":
+        bg_top, bg_bot, accent, badge_bg, badge_fg = "#060D21", "#1E1404", "#FACC15", "#D97706", "#FFFFFF"
+        default_badge = "🎆 NEW YEAR 2027"
     elif style == "viral":
         bg_top, bg_bot, accent, badge_bg, badge_fg = "#0B0F1A", "#111827", "#FACC15", "#FACC15", "#090D16"
         default_badge = f"PAISA SMART · DAY {spec.get('day', '')}".strip(" ·")
@@ -472,10 +483,16 @@ def _build_cover_html(spec: dict) -> str:
     )
 
     santa_tiko = TIKO / "Tiko - Santa Christmas 2026.png"
+    ny_tiko = TIKO / "Tiko - New Year 2027.png"
     is_xmas = bool(spec.get("christmas") or style == "christmas")
-    tiko_path = santa_tiko if (is_xmas and santa_tiko.exists()) else TIKO / TIKO_BY_MOOD.get(mood, TIKO_BY_MOOD["neutral"])
-    tiko_width = 270 if (is_xmas and santa_tiko.exists()) else 225
-    tiko_glow = "drop-shadow(0 0 28px rgba(250,204,21,0.45)) drop-shadow(0 16px 32px rgba(0,0,0,0.68))" if is_xmas else "drop-shadow(0 16px 32px rgba(0,0,0,0.65))"
+    is_ny = bool(spec.get("new_year") or style == "newyear")
+    tiko_path = (
+        santa_tiko if (is_xmas and santa_tiko.exists())
+        else ny_tiko if (is_ny and ny_tiko.exists())
+        else TIKO / TIKO_BY_MOOD.get(mood, TIKO_BY_MOOD["neutral"])
+    )
+    tiko_width = 270 if ((is_xmas and santa_tiko.exists()) or (is_ny and ny_tiko.exists())) else 225
+    tiko_glow = "drop-shadow(0 0 28px rgba(250,204,21,0.45)) drop-shadow(0 16px 32px rgba(0,0,0,0.68))" if (is_xmas or is_ny) else "drop-shadow(0 16px 32px rgba(0,0,0,0.65))"
     tiko_html = (
         f'<img src="{data_uri(tiko_path)}" alt="" style="position:absolute;right:56px;bottom:490px;width:{tiko_width}px;height:auto;'
         f'filter:{tiko_glow};opacity:0.98;z-index:2;">'

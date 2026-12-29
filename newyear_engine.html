@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0; padding: 0; width: 1080px; height: 1920px;
+    overflow: hidden; background: #050914;
+    font-family: 'Inter', 'Noto Sans', 'Helvetica Neue', Arial, sans-serif;
+    color: #FFFDF7;
+  }
+  * { box-sizing: border-box; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #bg-grad { position: absolute; inset: 0; }
+  #photo-wrap { position: absolute; inset: 0; overflow: hidden; opacity: 0.62; }
+  #bg-photo {
+    width: 100%; height: 100%; object-fit: cover;
+    transform-origin: center center;
+    filter: contrast(1.1) saturate(1.12) brightness(0.72);
+  }
+  #scrim {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 50% 24%, rgba(250,204,21,0.22), transparent 52%),
+      linear-gradient(180deg, rgba(5,9,20,0.78) 0%, rgba(10,16,32,0.42) 38%, rgba(8,10,18,0.86) 76%, rgba(5,8,14,0.97) 100%);
+  }
+  #confetti { position: absolute; inset: 0; width: 1080px; height: 1920px; z-index: 6; pointer-events: none; }
+  #progress {
+    position: absolute; top: 68px; left: 60px; right: 60px; height: 7px;
+    display: flex; gap: 10px; z-index: 9;
+  }
+  .pseg { flex: 1; height: 100%; border-radius: 999px; background: rgba(255,255,255,0.2); overflow: hidden; }
+  .pfill { height: 100%; width: 0%; background: linear-gradient(90deg, #F59E0B, #FDE047); }
+  #topbar {
+    position: absolute; top: 96px; left: 60px; right: 60px; z-index: 8;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .brand img { width: 58px; height: 58px; border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
+  .brand-name { font-weight: 900; font-size: 28px; letter-spacing: 2.2px; color: #FFF8E7; text-shadow: 0 2px 12px rgba(0,0,0,0.7); }
+  .badge {
+    padding: 12px 24px; border-radius: 999px;
+    background: linear-gradient(135deg, #B45309, #D97706);
+    border: 2px solid #FDE047; color: #FFFDF7;
+    font-weight: 900; font-size: 23px; letter-spacing: 1.4px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.48);
+  }
+  #content {
+    position: absolute; left: 66px; right: 66px; top: 235px; bottom: 430px; z-index: 8;
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 26px;
+  }
+  #kicker {
+    padding: 10px 22px; border-radius: 999px;
+    background: rgba(250,204,21,0.16); border: 2px solid rgba(250,204,21,0.78);
+    color: #FDE047; font-weight: 800; font-size: 25px; letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  #headline {
+    margin: 0; font-weight: 900; font-size: 86px; line-height: 1.04; letter-spacing: -2.2px;
+    color: #FFFFFF; text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    max-width: 940px; word-wrap: break-word; overflow-wrap: break-word;
+  }
+  #card {
+    width: 100%; padding: 34px 36px; border-radius: 30px;
+    background: rgba(8,14,28,0.82); border: 2px solid rgba(250,204,21,0.52);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.55); backdrop-filter: blur(8px);
+  }
+  #stat {
+    font-weight: 900; font-size: 80px; line-height: 1; color: #FACC15;
+    letter-spacing: -2px; margin-bottom: 12px;
+  }
+  #note { font-weight: 700; font-size: 36px; line-height: 1.28; color: #F8FAFC; }
+  .bullet {
+    display: flex; align-items: flex-start; gap: 16px;
+    font-weight: 700; font-size: 34px; line-height: 1.3; color: #F8FAFC;
+    margin-top: 16px;
+  }
+  .bullet:first-child { margin-top: 0; }
+  .bicon { font-size: 34px; line-height: 1.2; flex-shrink: 0; }
+  #tiko-wrap {
+    position: absolute; right: 36px; bottom: 416px; z-index: 8; pointer-events: none;
+  }
+  #tiko-img {
+    width: 268px; height: auto;
+    filter: drop-shadow(0 0 30px rgba(250,204,21,0.48)) drop-shadow(0 18px 34px rgba(0,0,0,0.7));
+    transform-origin: center bottom;
+  }
+  #caption-wrap {
+    position: absolute; left: 66px; right: 66px; bottom: 185px; z-index: 9;
+    display: flex; justify-content: center;
+  }
+  #caption-pill {
+    padding: 20px 34px; border-radius: 24px;
+    background: rgba(6,10,20,0.9); border: 2px solid rgba(250,204,21,0.6);
+    font-weight: 800; font-size: 46px; line-height: 1.2; text-align: center;
+    color: #FFFFFF; box-shadow: 0 18px 42px rgba(0,0,0,0.6); max-width: 940px;
+  }
+  #ticker {
+    position: absolute; left: 0; right: 0; bottom: 86px; height: 70px; z-index: 9;
+    background: linear-gradient(90deg, #1E293B, #0F172A, #1E293B);
+    border-top: 3px solid #FACC15; border-bottom: 3px solid #FACC15;
+    overflow: hidden; display: flex; align-items: center;
+  }
+  #ticker-track {
+    white-space: nowrap; font-weight: 900; font-size: 28px; letter-spacing: 1.6px;
+    color: #FDE047;
+  }
+  .gold { color: #FACC15; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg-grad"></div>
+  <div id="photo-wrap"><img id="bg-photo" alt=""></div>
+  <div id="scrim"></div>
+  <canvas id="confetti" width="1080" height="1920"></canvas>
+  <div id="progress"></div>
+  <div id="topbar">
+    <div class="brand">
+      <img id="bt-logo" alt="">
+      <div class="brand-name">THE BIZ TICKER</div>
+    </div>
+    <div class="badge" id="badge">🎆 NEW YEAR 2027</div>
+  </div>
+  <div id="content">
+    <div id="kicker"></div>
+    <h1 id="headline"></h1>
+    <div id="card"></div>
+  </div>
+  <div id="tiko-wrap"><img id="tiko-img" alt=""></div>
+  <div id="caption-wrap"><div id="caption-pill"></div></div>
+  <div id="ticker"><div id="ticker-track"></div></div>
+</div>
+
+<script>
+const SPEC = /*SPEC*/{};
+const SCENES = SPEC.scenes || [];
+const STARTS = [];
+let TOTAL = 0;
+for (const sc of SCENES) {
+  STARTS.push(TOTAL);
+  TOTAL += Number(sc.duration || 4.5);
+}
+
+const progEl = document.getElementById('progress');
+const PFILLS = [];
+for (let i = 0; i < SCENES.length; i++) {
+  const seg = document.createElement('div');
+  seg.className = 'pseg';
+  const fill = document.createElement('div');
+  fill.className = 'pfill';
+  seg.appendChild(fill);
+  progEl.appendChild(seg);
+  PFILLS.push(fill);
+}
+
+const logoEl = document.getElementById('bt-logo');
+if (SPEC.bt_logo) logoEl.src = SPEC.bt_logo;
+else logoEl.style.display = 'none';
+document.getElementById('badge').textContent = (SPEC.cover_badge || SPEC.topic || '🎆 NEW YEAR 2027').toUpperCase();
+
+const TICKER_TEXT = (SPEC.ticker_text || '🎆 HAPPY NEW YEAR 2027 FROM THE BIZ TICKER  ✦  SMART MONEY ↗  ✦  DISCIPLINED SIP ↗  ✦  CLEAR BUSINESS NEWS ↗  ✦  ZERO NOISE ↗  ✦  ').repeat(3);
+const tickerEl = document.getElementById('ticker-track');
+tickerEl.textContent = TICKER_TEXT;
+
+const CONFETTI_COLORS = ['#FACC15', '#FDE047', '#38BDF8', '#4ADE80', '#FFFFFF'];
+const CONFETTI = [];
+for (let i = 0; i < 52; i++) {
+  const s = (i * 9301 + 49297) % 233280;
+  const r = s / 233280;
+  CONFETTI.push({
+    x: (i * 151.3) % 1080,
+    y0: (i * 271.9) % 1920,
+    speed: 75 + (i % 7) * 20,
+    w: 7 + (i % 4) * 3,
+    h: 14 + (i % 3) * 5,
+    drift: 20 + (i % 5) * 8,
+    phase: r * Math.PI * 2,
+    spin: (i % 2 === 0 ? 1 : -1) * (1.8 + (i % 4) * 0.6),
+    color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+    alpha: 0.45 + (i % 4) * 0.14,
+  });
+}
+
+function esc(s) {
+  return String(s || '').replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+}
+function stars(s) {
+  return esc(s).replace(/\*([^*]+)\*/g, '<span class="gold">$1</span>');
+}
+
+const canvas = document.getElementById('confetti');
+const ctx = canvas.getContext('2d');
+const bgGrad = document.getElementById('bg-grad');
+const photoEl = document.getElementById('bg-photo');
+const photoWrap = document.getElementById('photo-wrap');
+const kickerEl = document.getElementById('kicker');
+const hlEl = document.getElementById('headline');
+const cardEl = document.getElementById('card');
+const tikoEl = document.getElementById('tiko-img');
+const tikoWrap = document.getElementById('tiko-wrap');
+const capEl = document.getElementById('caption-pill');
+const capWrap = document.getElementById('caption-wrap');
+
+let lastSceneIdx = -1;
+const BG_THEMES = [
+  'linear-gradient(160deg, #060D21 0%, #0B1120 55%, #231906 100%)',
+  'linear-gradient(160deg, #1E1404 0%, #0A101E 55%, #071929 100%)',
+  'linear-gradient(160deg, #071525 0%, #0E101D 55%, #2A1D06 100%)',
+];
+
+function applyScene(idx, sc) {
+  bgGrad.style.background = BG_THEMES[idx % BG_THEMES.length];
+  const imgSrc = sc.image || (sc.visual && sc.visual.image) || '';
+  if (imgSrc) {
+    photoEl.src = imgSrc;
+    photoWrap.style.display = 'block';
+  } else {
+    photoWrap.style.display = 'none';
+  }
+  kickerEl.textContent = sc.kicker || '🎆 NEW YEAR 2027';
+  hlEl.innerHTML = stars(sc.headline || '');
+  const hlLen = String(sc.headline || '').replace(/\*/g, '').length;
+  hlEl.style.fontSize = (hlLen <= 18 ? 92 : hlLen <= 28 ? 80 : 68) + 'px';
+
+  const v = sc.visual || {};
+  let html = '';
+  if (v.type === 'outro' || v.type === 'follow') {
+    if (v.stat) html += `<div id="stat">${esc(v.stat)}</div>`;
+    html += `<div id="note">${stars(v.note || v.cta || 'Happy New Year 2027! 🎆')}</div>`;
+    if (v.bullets && v.bullets.length) {
+      for (const b of v.bullets) html += `<div class="bullet"><span class="bicon">✨</span><span>${stars(b)}</span></div>`;
+    }
+  } else {
+    if (v.stat) html += `<div id="stat">${esc(v.stat)}</div>`;
+    if (v.note) html += `<div id="note">${stars(v.note)}</div>`;
+    if (v.bullets && v.bullets.length) {
+      const icons = ['🎆', '✨', '🚀', '📈'];
+      v.bullets.forEach((b, i) => {
+        html += `<div class="bullet"><span class="bicon">${icons[i % icons.length]}</span><span>${stars(b)}</span></div>`;
+      });
+    }
+  }
+  if (html) {
+    cardEl.innerHTML = html;
+    cardEl.style.display = 'block';
+  } else {
+    cardEl.style.display = 'none';
+  }
+
+  const showTiko = (idx === SCENES.length - 1 || idx === 0) && (SPEC.tiko_outro || SPEC.tiko);
+  if (showTiko) {
+    tikoEl.src = idx === SCENES.length - 1 ? (SPEC.tiko_outro || SPEC.tiko) : SPEC.tiko;
+    tikoWrap.style.display = 'block';
+  } else {
+    tikoWrap.style.display = 'none';
+  }
+}
+
+window.ready = function() { return TOTAL; };
+
+window.render = function(t) {
+  t = Math.max(0, Math.min(TOTAL, Number(t || 0)));
+  let idx = 0;
+  for (let i = 0; i < SCENES.length; i++) {
+    if (t >= STARTS[i]) idx = i;
+  }
+  const sc = SCENES[idx];
+  const dur = Number(sc.duration || 4.5);
+  const local = Math.max(0, t - STARTS[idx]);
+  const p = Math.min(1, local / Math.max(0.1, dur));
+
+  if (idx !== lastSceneIdx) {
+    applyScene(idx, sc);
+    lastSceneIdx = idx;
+  }
+
+  const zoom = 1.0 + 0.08 * p;
+  const panY = (idx % 2 === 0 ? -16 : 16) * p;
+  photoEl.style.transform = `scale(${zoom.toFixed(4)}) translateY(${panY.toFixed(1)}px)`;
+
+  const ease = 1 - Math.pow(1 - Math.min(1, local / 0.45), 3);
+  kickerEl.style.opacity = ease;
+  kickerEl.style.transform = `translateY(${((1 - ease) * 18).toFixed(1)}px)`;
+  hlEl.style.opacity = ease;
+  hlEl.style.transform = `translateY(${((1 - ease) * 24).toFixed(1)}px)`;
+  const cardIn = Math.min(1, Math.max(0, (local - 0.12) / 0.4));
+  cardEl.style.opacity = cardIn;
+  cardEl.style.transform = `translateY(${((1 - cardIn) * 28).toFixed(1)}px)`;
+
+  const tikoIn = Math.min(1, local / 0.52);
+  const popScale = tikoIn < 1 ? (0.4 + 0.7 * Math.sin(tikoIn * Math.PI * 0.65)) : 1.0;
+  const hopPhase = Math.abs(Math.sin(t * 4.2));
+  const hopY = -hopPhase * 16;
+  const squashX = 1.0 + (1.0 - hopPhase) * 0.04;
+  const squashY = 1.0 - (1.0 - hopPhase) * 0.04;
+  const swayDeg = Math.sin(t * 3.0) * 4.8;
+  tikoEl.style.transform = `translateY(${hopY.toFixed(1)}px) scale(${(popScale * squashX).toFixed(3)}, ${(popScale * squashY).toFixed(3)}) rotate(${swayDeg.toFixed(2)}deg)`;
+  tikoEl.style.opacity = tikoIn.toFixed(2);
+
+  PFILLS.forEach((fill, i) => {
+    fill.style.width = (i < idx ? 100 : i === idx ? (p * 100) : 0).toFixed(1) + '%';
+  });
+
+  const shift = (t * 145) % 1600;
+  tickerEl.style.transform = `translateX(${-shift.toFixed(1)}px)`;
+
+  const caps = Array.isArray(sc.caption) ? sc.caption : [];
+  if (caps.length) {
+    const vStart = Number(sc.voice_at || 0.25);
+    const vDur = Number(sc.voice_dur || (dur - 0.5));
+    const cp = Math.max(0, Math.min(0.999, (local - vStart) / Math.max(0.2, vDur)));
+    const ci = Math.min(caps.length - 1, Math.floor(cp * caps.length));
+    capEl.innerHTML = stars(caps[ci]);
+    capWrap.style.display = 'flex';
+  } else {
+    capWrap.style.display = 'none';
+  }
+
+  ctx.clearRect(0, 0, 1080, 1920);
+  for (const c of CONFETTI) {
+    const y = (c.y0 + t * c.speed) % 1980 - 30;
+    const x = c.x + Math.sin(t * 1.6 + c.phase) * c.drift;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(t * c.spin + c.phase);
+    ctx.globalAlpha = c.alpha;
+    ctx.fillStyle = c.color;
+    ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+    ctx.restore();
+  }
+
+  if (tikoWrap.style.display !== 'none') {
+    const cx = 908, cy = 1355;
+    for (let i = 0; i < 6; i++) {
+      const ang = t * 1.15 + i * (Math.PI / 3);
+      const rad = 148 + Math.sin(t * 3.1 + i * 1.7) * 18;
+      const sx = cx + Math.cos(ang) * rad;
+      const sy = cy + Math.sin(ang) * (rad * 0.72);
+      const sz = 5 + 5 * (0.5 + 0.5 * Math.sin(t * 6.5 + i * 1.9));
+      const a = (0.35 + 0.6 * (0.5 + 0.5 * Math.sin(t * 6.5 + i * 1.9))).toFixed(2);
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.rotate(t * 1.6 + i);
+      ctx.fillStyle = `rgba(250, 204, 21, ${a})`;
+      ctx.fillRect(-sz, -sz * 0.22, sz * 2, sz * 0.44);
+      ctx.fillRect(-sz * 0.22, -sz, sz * 0.44, sz * 2);
+      ctx.restore();
+    }
+  }
+};
+
+window.render(0);
+</script>
+</body>
+</html>
