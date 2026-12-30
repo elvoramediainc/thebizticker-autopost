@@ -224,7 +224,7 @@ def _hook_patterns_block(slot: str) -> str:
     )
     return f"""FIVE INDIAN HOOK PATTERNS (MANDATORY FOR SCENE 1, COVER & CAPTION HOOK):
 - Assigned primary hook for this slot ({slot}): **{primary_name}** — "{primary_tpl}" (example: "{primary_ex}").
-- Use the assigned primary hook pattern directly whenever the confirmed facts fit naturally. ONLY switch to one of the other 4 patterns below if the story genuinely lacks the data for it (NEVER fall back to a flat news headline):
+- Use the assigned primary hook ONLY if it makes 100% logical sense for this exact story. NEVER force an irrelevant template (e.g. NEVER say "free aur saste vikalp" on a CEO resignation, earnings, or market-open story!). If the assigned pattern doesn't fit naturally, pick **Pattern Interrupt** or **Hidden Fact** instead:
 {all_lines}
 - Apply the chosen pattern to: (a) Scene 1 "voice" (first 1-2s), (b) Scene 1 "caption", (c) "cover_headline" / "cover_sub", and (d) line 1 of the Instagram "caption". Keep every rupee/number 100% grounded in confirmed facts (never invent figures)."""
 
@@ -233,6 +233,7 @@ def _common_reel_rules(slot: str = "1100") -> str:
     return f"""LANGUAGE, ENERGY & VOICE RULES (STRICT):
 - "lang": "hi"
 - Every scene's "voice" MUST sound like a natural, sharp young Indian creator speaking conversational Devanagari Hindi (10-14 words max per scene so the full reel stays crisp and NEVER needs speed-up! Use '!' and '?', write numbers as digits like 500, 75000, keep common English acronyms like IPO, RHP, EV, SIP, EMI, CIBIL, SEBI, RBI, NSE, BSE, GST, UPI in plain English letters instead of clunky Devanagari spellings like "आरएचपी" or "एसआईपी", NEVER repeat the same word twice in a row like "कल कल", and ONLY mention "The Biz Ticker" naturally in the FINAL Follow CTA scene — NEVER tack "द बिज़ टिकर पर" onto hook or middle lines!).
+- SUBSTANCE OVER FILLER (STRICT): Every middle scene MUST add a new concrete fact (company name, person, rupee figure, timeline, percentage, or clear business impact from the news). NEVER write empty filler like "yeh sabse badi khabar hai aaj ki" or "dekhte hain aage kya hoga", and NEVER put a "judte rahiye / follow" CTA in Scene 2, 3, or 4 — ONLY in the final scene!
 - FINAL SCENE ENGAGEMENT & FOLLOW CTA (STRICT): Ask ONE easy either/or or number opinion question viewers can answer in 1 second (e.g. "Tumhara CIBIL 750+ hai ya kam?" / "Aaj Nifty green band hoga ya red?" / "TCS ya Infosys — kiska risk zyada?"), plus a specific-person share hook ("Apne us dost ko bhejo jo...") and Follow CTA to The Biz Ticker. NEVER ask for fake DM keywords like "Comment SALARY" because there is no manual checklist sender!
 - Use "tone": "excited" or "urgent" on hooks and big numbers so the delivery is loud and energetic!
 - Every scene's "caption" (on-screen karaoke subtitles) MUST be an EXACT WORD-FOR-WORD Romanised Hinglish transcription of "voice", grouped into balanced 3-5 word phrase strings (e.g. ["Pehli *salary* aate hi", "ye *3 kaam* karo!"] — NEVER 1 word per array item, NEVER more than 5 words in one chunk, NEVER shorten or summarize the spoken sentence!).
