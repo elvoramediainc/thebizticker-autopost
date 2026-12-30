@@ -1,0 +1,130 @@
+{
+  "skip": false,
+  "style": "boardroom",
+  "series": "BOARDROOM BUZZ",
+  "ep": 3,
+  "lang": "hi",
+  "voice": "male",
+  "story_title": "Boardroom Buzz: Ep 3 — Myntra CEO Nandita Sinha to Step Down (30 Dec 2026)",
+  "story_link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPRVZldncyR0ZRYjliLWZUSmpSNldTNUdVX1ZxbkpxcDhhNTNkQXpualJuZE43emh2T052bGRlN1dUWnVBSmpMU0dCNmxsekRNMS16NnVTUHNUZGo3XzFhR3VSV1RMVXNSNG1iLTNnNy1XWmxjT1pIek9PNjVMWW8wTm42THBOZDZNN0RlOE96QWotc0JkTmc3YQ?oc=5",
+  "topic": "BOARDROOM BUZZ · EP 3",
+  "cover_badge": "BOARDROOM BUZZ · EP 3",
+  "cover_stat": "CEO EXIT",
+  "cover_headline": "Myntra CEO *Nandita Sinha* Steps Down!",
+  "cover_sub": "Major leadership shuffle in Indian retail shaking up fashion e-commerce.",
+  "first_comment": "Kaun hoga Myntra ka agla CEO? Batao comment mein 👇",
+  "source_line": "Source: Indian Retailer",
+  "mood": "neutral",
+  "sector": "Retail & E-commerce",
+  "share_to_feed": true,
+  "caption": "Myntra CEO Nandita Sinha to Step Down Amid Leadership Change 🚨 1. Big shakeup in Indian e-commerce as Myntra leadership sees a major transition.\n2. Nandita Sinha steps down after leading the fashion giant through key growth phases.\n3. Retail sector watches closely as successor announcement is awaited. Kaun banega Myntra ka naya CEO? Batao niche 👇 Follow @thebizticker 📊 | Not financial advice.\nSource: Indian Retailer #BoardroomBuzz #Myntra #IndianRetail #ECommerceIndia #LeadershipChange #TheBizTicker",
+  "scenes": [
+    {
+      "kicker": "LEADERSHIP SHUFFLE",
+      "headline": "Myntra CEO *Nandita Sinha* Quits!",
+      "tone": "urgent",
+      "min_duration": 4.0,
+      "voice": "फ्री और सस्ते विकल्प मिलते हैं, पर Myntra की CEO नंदिता सिन्हा ने छोड़ दिया पद!",
+      "caption": [
+        "Free aur saste option",
+        "milte hain, par Myntra",
+        "ki CEO Nandita Sinha",
+        "ne chhod diya post!"
+      ],
+      "logo_query": "Myntra",
+      "visual": {
+        "type": "photo",
+        "stat": "CEO EXIT",
+        "note": "Myntra leadership change",
+        "bullets": [
+          "Nandita Sinha steps down",
+          "Major retail leadership shift"
+        ]
+      }
+    },
+    {
+      "kicker": "TOP EXECUTIVE",
+      "headline": "A Big *Exit* In Fashion Retail",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "देखिए, फैशन ई-कॉमर्स की दुनिया में यह सबसे बड़ी खबर है आज की!",
+      "caption": [
+        "Dekhiye, fashion e-commerce ki",
+        "duniya mein yeh sabse",
+        "badi khabar hai aaj ki!"
+      ],
+      "person_query": "Nandita Sinha",
+      "visual": {
+        "type": "photo",
+        "stat": "TOP EXIT",
+        "note": "Fashion giant transition",
+        "bullets": [
+          "Unexpected leadership shuffle",
+          "Industry experts watching closely"
+        ]
+      }
+    },
+    {
+      "kicker": "MARKET WATCH",
+      "headline": "*What Next* For Myntra?",
+      "tone": "curious",
+      "min_duration": 4.0,
+      "voice": "अब सवाल यह है कि अगला नया चेहरा कौन होगा इस बड़े ब्रांड पर?",
+      "caption": [
+        "Ab sawal yeh hai",
+        "ki agla naya chehra",
+        "kaun hoga is",
+        "bade brand par?"
+      ],
+      "image_query": "fashion e-commerce warehouse India",
+      "visual": {
+        "type": "photo",
+        "stat": "NEW HEAD",
+        "note": "Successor announcement pending",
+        "bullets": [
+          "Strategy shift expected",
+          "High stakes in retail"
+        ]
+      }
+    },
+    {
+      "kicker": "BOARDROOM BUZZ",
+      "headline": "*Stay Tuned* For Updates",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "ऐसी ही सारी कॉर्पोरेट अपडेट्स के लिए जुड़ते रहिए हमारे साथ!",
+      "caption": [
+        "Aisi hi saari corporate",
+        "updates ke liye judte",
+        "rahiye hamare sath!"
+      ],
+      "image_query": "corporate boardroom meeting india",
+      "visual": {
+        "type": "photo",
+        "stat": "EPISODE 3",
+        "note": "Catch all boardroom moves",
+        "bullets": [
+          "Twice-weekly updates",
+          "Never miss a corporate shift"
+        ]
+      }
+    },
+    {
+      "kicker": "FINAL VERDICT",
+      "headline": "Drop Your *Opinion* Below!",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "नंदिता सिन्हा के बाद Myntra का नया CEO कौन होना चाहिए? जल्दी से कमेंट करो!",
+      "caption": [
+        "Nandita Sinha ke baad",
+        "Myntra ka naya CEO",
+        "kaun hona chahiye? Jaldi",
+        "se comment karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker"
+      }
+    }
+  ]
+}
