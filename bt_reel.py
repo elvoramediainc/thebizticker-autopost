@@ -189,16 +189,13 @@ def _gemini_tts_request(text: str, voice_name: str, tone_key: str) -> tuple[byte
         raise RuntimeError("GEMINI_API_KEY not set")
     gender = "female" if voice_name == GEMINI_FEMALE_VOICE else "male"
     if tone_key == "batch":
-        style = (
-            f"Warm, conversational young Indian {gender} creator speaking Hindi naturally. "
-            "Read each paragraph clearly and pause for one full second between paragraphs:"
-        )
+        style = f"Natural Indian {gender} Hindi voice:"
     elif tone_key in ("excited", "urgent"):
-        style = f"Natural, energetic young Indian {gender} creator speaking Hindi clearly:"
+        style = f"Energetic Indian {gender} Hindi voice:"
     elif tone_key in ("serious", "calm"):
-        style = f"Clear, steady young Indian {gender} creator speaking Hindi naturally:"
+        style = f"Steady Indian {gender} Hindi voice:"
     else:
-        style = f"Warm, conversational young Indian {gender} creator speaking Hindi naturally:"
+        style = f"Natural Indian {gender} Hindi voice:"
 
     candidate_models = (
         [_LOCKED_TTS_MODEL]
@@ -471,15 +468,22 @@ def make_voices(spec: dict, out_dir: Path) -> list[dict]:
     batched_pcm: dict[int, tuple[bytes, int]] = {}
     if hindi and len(voiced_indices) > 1:
         texts = [hindi_clean((spec["scenes"][i].get("voice") or "").strip()) for i in voiced_indices]
-        joined = "\n\n...\n\n".join(texts)
-        print(f"[make_voices] batching {len(voiced_indices)} scenes in 1 call ({spec['voice_used']})...", file=sys.stderr, flush=True)
+        joined = "\n\n".join(texts)
+        total_words = sum(len(t.split()) for t in texts)
+        max_expected_s = max(14.0, total_words * 0.72 + len(voiced_indices) * 2.2)
+        print(f"[make_voices] batching {len(voiced_indices)} scenes ({total_words}w, cap {max_expected_s:.0f}s) in 1 call ({spec['voice_used']})...", file=sys.stderr, flush=True)
         pcm, sr, used_model = _gemini_tts_request(joined, gemini_voice, "batch")
+        audio_dur = len(pcm) / float(sr * 2)
+        if audio_dur > max_expected_s:
+            print(f"[make_voices] WARNING: Gemini TTS returned bloated audio ({audio_dur:.1f}s > {max_expected_s:.1f}s for {total_words} words) — retrying once...", file=sys.stderr, flush=True)
+            pcm, sr, used_model = _gemini_tts_request(joined, gemini_voice, "batch")
+            audio_dur = len(pcm) / float(sr * 2)
         spec["voice_used"] = f"gemini:{gemini_voice}@{used_model}"
         chunks = _split_pcm_at_silences(pcm, sr, texts)
         if chunks:
             for idx, chunk in zip(voiced_indices, chunks):
                 batched_pcm[idx] = (chunk, sr)
-            print(f"[make_voices] cleanly split single call into {len(chunks)} scene clips", file=sys.stderr, flush=True)
+            print(f"[make_voices] cleanly split {audio_dur:.1f}s single call into {len(chunks)} scene clips", file=sys.stderr, flush=True)
         else:
             print("[make_voices] silence split unclear — falling back to spaced per-scene calls on locked model", file=sys.stderr, flush=True)
 
