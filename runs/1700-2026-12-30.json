@@ -1,0 +1,167 @@
+{
+  "skip": false,
+  "style": "viral",
+  "lang": "hi",
+  "voice": "male",
+  "series": "PAISA SMART",
+  "day": 17,
+  "concept": "AIS & TIS Check Before ITR",
+  "cover_badge": "PAISA SMART · DAY 17",
+  "cover_stat": "₹0",
+  "cover_headline": "Wait — ITR file karne se pehle *AIS check* nahi kiya?",
+  "cover_sub": "Tax notice pakka aa sakta hai!",
+  "topic": "PAISA SMART · DAY 17",
+  "story_title": "Paisa Smart: Day 17 — AIS & TIS Check Before ITR",
+  "story_link": "https://thebizticker.local/paisa-smart/day-17",
+  "source_line": "Sources: Income Tax Portal",
+  "mood": "neutral",
+  "caption": "Wait — ITR file karne se pehle AIS check nahi kiya toh tax notice pakka aa sakta hai! 👇 01. Income Tax e-filing portal par login karein\n02. e-File menu se Annual Information Statement (AIS) kholein\n03. Salary, dividend, interest aur stock transactions cross-check karein\n04. Form 26AS se TDS data ka milan karein\n05. Koi galat entry ho toh online feedback ya correction submit karein Aap apna ITR khud file karte hain ya CA se karwate hain? Paisa Smart • Day 17/100 | Education only, not financial advice. #PaisaSmart #Day17 #TheBizTicker #FinanceInHindi #IncomeTax #ITR #AIS #TaxNotice",
+  "scenes": [
+    {
+      "bg": "red",
+      "tone": "urgent",
+      "voice": "रुको! आईटीआर फाइल करने से पहले एआईएस चेक नहीं किया तो टैक्स नोटिस पक्का आ सकता है!",
+      "caption": [
+        "Wait — ITR file",
+        "karne se pehle AIS",
+        "check nahi kiya?"
+      ],
+      "image_query": "income tax notice",
+      "visual": {
+        "type": "title",
+        "badge": "DAY 17",
+        "big": "AIS & TIS CHECK",
+        "size": 140,
+        "color": "yel",
+        "sub": "ITR file karne se pehle ye check karo!",
+        "card": "yel"
+      }
+    },
+    {
+      "bg": "dark",
+      "tone": "excited",
+      "voice": "सबसे पहले इनकम टैक्स ई-फाइलिंग पोर्टल पर लॉगिन करके सर्विसेज टैब में जाओ!",
+      "caption": [
+        "Income Tax portal par",
+        "login karke Services tab kholo"
+      ],
+      "image_query": "government portal login",
+      "visual": {
+        "type": "flow",
+        "label": "STEP 1",
+        "label_color": "blu",
+        "from": "💻",
+        "to": "🔐",
+        "sub": "Income Tax e-Filing Portal Login"
+      }
+    },
+    {
+      "bg": "purple",
+      "tone": "excited",
+      "voice": "वहां एनुअल इंफॉर्मेशन स्टेटमेंट यानी एआईएस पर क्लिक करो!",
+      "caption": [
+        "Annual Information Statement yani",
+        "AIS par click karo"
+      ],
+      "image_query": "financial data check",
+      "visual": {
+        "type": "chips",
+        "label": "PORTAL MENU",
+        "label_color": "pur",
+        "items": [
+          {
+            "text": "e-File Menu",
+            "color": "blu"
+          },
+          {
+            "text": "AIS Report",
+            "color": "grn"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "blue",
+      "tone": "urgent",
+      "voice": "आपका पूरा फाइनेंसियल डेटा जैसे सैलरी, डिविडेंड और इंटरेस्ट यहां दिखेगा!",
+      "caption": [
+        "Salary, dividend aur interest",
+        "data yahan check karo"
+      ],
+      "image_query": "bank statement analysis",
+      "visual": {
+        "type": "stack",
+        "big": "DATA",
+        "size": 150,
+        "color": "blu",
+        "items": [
+          "Salary & Bonus",
+          "Bank Interest",
+          "Stock Dividends"
+        ]
+      }
+    },
+    {
+      "bg": "green",
+      "tone": "excited",
+      "voice": "फॉर्म 26AS के साथ टीडीएस डिटेल्स को जरूर मैच करके देखो!",
+      "caption": [
+        "Form 26AS se TDS",
+        "details match zaroor karo"
+      ],
+      "image_query": "tax calculation",
+      "visual": {
+        "type": "check",
+        "sub": "Cross-verify TDS with Form 26AS",
+        "cross": false
+      }
+    },
+    {
+      "bg": "orange",
+      "tone": "urgent",
+      "voice": "अगर कोई गलत ट्रांजैक्शन दिखे, तो तुरंत ऑनलाइन फीडबैक सबमिट करो!",
+      "caption": [
+        "Galat transaction dikhe toh",
+        "turant feedback submit karo"
+      ],
+      "image_query": "error correction",
+      "visual": {
+        "type": "number",
+        "n": "100%",
+        "label": "ACCURACY REQUIRED",
+        "sub": "Avoid mismatch notices"
+      }
+    },
+    {
+      "bg": "dark",
+      "tone": "excited",
+      "voice": "The Biz Ticker पर ऐसे ही इम्पोर्टेन्टैक्स अपडेट्स रोज देखते रहो!",
+      "caption": [
+        "The Biz Ticker par",
+        "aise updates roz dekhte raho"
+      ],
+      "image_query": "financial news digital",
+      "visual": {
+        "type": "follow",
+        "button": "Following",
+        "sub": "Aap apna ITR khud file karte ho ya CA se?"
+      }
+    },
+    {
+      "bg": "red",
+      "tone": "excited",
+      "voice": "कल हम बात करेंगे कि ऐप से डिजिटल गोल्ड खरीदने पर तुरंत 6% लॉस कैसे होता है!",
+      "caption": [
+        "Digital gold kharidne par",
+        "6% loss kaise?"
+      ],
+      "image_query": "digital gold app",
+      "visual": {
+        "type": "next",
+        "badge": "DAY 18 TOMORROW",
+        "icon": "🔥",
+        "sub": "App se Digital Gold kharidne pe turant 6% loss kaise hota hai?"
+      }
+    }
+  ]
+}
