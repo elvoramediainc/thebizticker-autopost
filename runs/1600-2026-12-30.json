@@ -1,0 +1,75 @@
+{
+  "skip": false,
+  "style": "story",
+  "lang": "hi",
+  "voice": "female",
+  "story_title": "IPO Gyan Story: ASBA & UPI Mandate Blocking (30 Dec 2026)",
+  "story_link": "https://thebizticker.local/ipo-gyan/2026-12-30",
+  "topic": "IPO GYAN · 30 Dec 2026",
+  "source_line": "Source: SEBI / NSE / BSE",
+  "mood": "neutral",
+  "sector": "ipo",
+  "cover_headline": "Most Indians don't know ki IPO apply karte waqt paisa bank se kat-ta nahi hai!",
+  "cover_sub": "Janiye ASBA aur UPI mandate ka sach.",
+  "caption": "Most Indians don't know ki IPO apply karte waqt paisa bank se kat-ta nahi hai! 💸 Janiye ASBA aur UPI mandate ka asal sach jo har investor ko pata hona chahiye. Save karo yeh reel taaki aapko allotment process hamesha yaad rahe! 📌 #IPO #ASBA #UPIMandate #StockMarket #TheBizTicker",
+  "scenes": [
+    {
+      "kicker": "IPO GYAN",
+      "headline": "PAISA ACCOUNT MEIN REHTA HAI",
+      "tone": "urgent",
+      "min_duration": 4.5,
+      "voice": "ज्यादातर भारतीयों को नहीं पता कि आईपीओ में अप्लाई करते ही पैसा बैंक से नहीं कटता!?",
+      "caption": [
+        "Most Indians don't know",
+        "ki IPO mein apply",
+        "karte hi *paisa bank",
+        "se nahi kat-ta*!?"
+      ],
+      "image_query": "indian bank app phone UPI notification",
+      "visual": {
+        "type": "photo",
+        "stat": "₹0 Debit",
+        "note": "Blocked not debited"
+      }
+    },
+    {
+      "kicker": "FULL UPDATE",
+      "headline": "ASBA & UPI MANDATE TRICK",
+      "tone": "curious",
+      "min_duration": 8.0,
+      "voice": "एएसबीए या यूपीआई मैंडेट से सिर्फ अमाउंट ब्लॉक होता है। जब तक शेयर अलॉट नहीं होते, तब तक आपके बैंक बैलेंस पर ब्याज मिलता रहता है!",
+      "caption": [
+        "ASBA ya UPI mandate",
+        "se *sirf amount block*",
+        "hota hai. Jab tak",
+        "shares allot nahi hote",
+        "*interest milta rehta hai*!"
+      ],
+      "image_query": "banking financial growth graph smartphone",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "Amount remains blocked in bank account",
+          "Continues earning savings bank interest"
+        ]
+      }
+    },
+    {
+      "kicker": "FOLLOW",
+      "headline": "SAVE & *SHARE* KARO",
+      "tone": "friendly",
+      "min_duration": 4.0,
+      "voice": "ऐसे ही तेज मार्केट और आईपीओ अपडेट्स रोज पाने के लिए अभी The Biz Ticker को फॉलो करो और शेयर करो!",
+      "caption": [
+        "Aise hi tez market",
+        "updates ke liye *The",
+        "Biz Ticker* ko Follow",
+        "karo aur *share* karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker"
+      }
+    }
+  ]
+}
