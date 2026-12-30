@@ -1,0 +1,181 @@
+{
+  "skip": false,
+  "style": "explainer",
+  "lang": "hi",
+  "voice": "male",
+  "concept": "Share Buyback Mechanics & Tax",
+  "story_title": "Explainer: Share Buyback Mechanics & Tax (30 Dec 2026)",
+  "story_link": "https://thebizticker.local/explainer/2026-12-30",
+  "topic": "Explainer · Markets & Taxation",
+  "source_line": "Sources: SEBI & Income Tax Rules · 30 Dec 2026",
+  "mood": "neutral",
+  "sector": "FINANCE",
+  "share_to_feed": true,
+  "cover_badge": "TAX & STOCKS",
+  "cover_stat": "20% TAX",
+  "cover_headline": "Share Buyback *Tax* Badlaav",
+  "cover_sub": "Investors par ab kya padega asar?",
+  "first_comment": "Buyback pasand hai ya dividend? Buyback 🟢 ya Dividend 🔵 नीचे बताओ 👇",
+  "caption": "2 rules jo har share buyback mein investor ko pata hone chahiye! 🛑 Jab company apna share wapas kharidti hai, toh pehle company 20% buyback tax deti thi aur shareholders ke liye paisa tax-free hota tha. Lekin ab naye rules ke mutabiq, dividend ki tarah ye income investor ke haath mein taxable ho gayi hai! Kya aapko buyback milne par tax slab ke hisaab se pay karna padta hai? Is video mein samjhiye pure mechanics. Buyback better hai ya dividend? Niche comment karke batao 👇 Apne us dost ko bhejo jo stock market investing karta hai! Follow @thebizticker 📊 | Not financial advice.\nSource: SEBI & Income Tax Rules #ShareBuyback #StockMarketIndia #TaxRules #InvestingTips #TheBizTicker",
+  "scenes": [
+    {
+      "bg": "black",
+      "kicker": "EXPLAINER",
+      "headline": "2 Rules *Buyback* Tax Ke",
+      "source": "SEBI & IT Act",
+      "tone": "urgent",
+      "min_duration": 6.0,
+      "voice": "2 नियम जो हर शेयर बायबैक में निवेशक को पता होने चाहिए!",
+      "caption": [
+        "2 rules jo har",
+        "share buyback mein investor",
+        "ko pata hone chahiye!"
+      ],
+      "image_query": "stock market trading chart finance",
+      "visual": {
+        "type": "photo",
+        "stat": "20% Tax",
+        "note": "Badlaav buyback rules mein",
+        "bullets": [
+          "Company buyback mechanism",
+          "Investor tax impact"
+        ]
+      }
+    },
+    {
+      "bg": "blue",
+      "kicker": "THE CONCEPT",
+      "headline": "Pehle Kya *Rules* The?",
+      "source": "Income Tax",
+      "tone": "curious",
+      "min_duration": 7.0,
+      "voice": "पहले कंपनी 20 प्रतिशत बायबैक कर देती थी और निवेशक को कर नहीं लगता था।",
+      "caption": [
+        "Pehle company 20 percent",
+        "buyback tax deti thi",
+        "aur investor ko tax",
+        "nahi lagta tha."
+      ],
+      "image_query": "indian currency rupees cash",
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": "Old Tax",
+            "value": 20,
+            "prefix": "",
+            "suffix": "% Company Paid"
+          },
+          {
+            "label": "Investor",
+            "value": 0,
+            "prefix": "",
+            "suffix": "% Tax-free"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "paper",
+      "kicker": "THE CHANGE",
+      "headline": "Ab *Dividend* Jaisa Tax",
+      "source": "Finance Act",
+      "tone": "urgent",
+      "min_duration": 7.0,
+      "voice": "लेकिन अब यह आय लाभांश की तरह निवेशक के कर स्लैब पर कर योग्य है!",
+      "caption": [
+        "Lekin ab ye income",
+        "dividend ki tarah investor",
+        "ke income slab",
+        "par taxable hai!"
+      ],
+      "image_query": "calculator financial planning tax",
+      "visual": {
+        "type": "strike",
+        "not": "Tax-free payout",
+        "but": "Taxable as dividend income",
+        "highlight": 1,
+        "reveal_at": 2.2
+      }
+    },
+    {
+      "bg": "blue",
+      "kicker": "IMPACT",
+      "headline": "Capital Gains *Kaise* Count Hoga?",
+      "source": "Tax Rules",
+      "tone": "curious",
+      "min_duration": 7.0,
+      "voice": "शेयर की मूलागत अब पूंजीगत घाटे या लागत में समायोजित होगी।",
+      "caption": [
+        "Share ki original cost",
+        "of acquisition ab capital",
+        "loss ya cost",
+        "mein adjust hogi."
+      ],
+      "image_query": "business professional laptop analysis",
+      "visual": {
+        "type": "photo",
+        "stat": "Cost Adj.",
+        "note": "Capital gains adjustment",
+        "bullets": [
+          "Original cost calculation",
+          "Capital loss benefit"
+        ]
+      }
+    },
+    {
+      "bg": "paper",
+      "kicker": "BENEFIT",
+      "headline": "Company Ke Liye *Kya* Fayda?",
+      "source": "Corporate Action",
+      "tone": "excited",
+      "min_duration": 7.0,
+      "voice": "कंपनी के लिए शेयर कम होते हैं और ईपीएस यानी प्रति शेयर आय बढ़ जाती है!",
+      "caption": [
+        "Company ke liye shares",
+        "kam hote hain aur",
+        "EPS yaani earnings per",
+        "share badh jati hai!"
+      ],
+      "image_query": "stock market growth graph upward",
+      "visual": {
+        "type": "formula",
+        "parts": [
+          "Fewer Shares",
+          "Constant Profit"
+        ],
+        "ops": [
+          "="
+        ],
+        "result": "Higher EPS",
+        "result_label": "Shareholder value boost",
+        "note": "Buyback maths"
+      }
+    },
+    {
+      "bg": "black",
+      "kicker": "CONCLUSION",
+      "headline": "Buyback Lo Ya *Skip* Karo?",
+      "source": "The Biz Ticker",
+      "tone": "excited",
+      "min_duration": 8.0,
+      "voice": "बायबैक पसंद है या लाभांश? अपने दोस्त को भेजो और The Biz Ticker को फॉलो करो!",
+      "caption": [
+        "Buyback pasand hai ya",
+        "dividend? Apne dost ko",
+        "bhejo aur The Biz",
+        "Ticker ko follow karo!"
+      ],
+      "image_query": "smartphone social media follow",
+      "visual": {
+        "type": "question",
+        "text": "Buyback pasand hai ya dividend? Buyback 🟢 ya Dividend 🔴",
+        "recap": [
+          "Taxable as dividend income",
+          "EPS boost for company"
+        ],
+        "disclaimer": "Not financial advice. Follow @thebizticker"
+      }
+    }
+  ]
+}
