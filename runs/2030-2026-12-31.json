@@ -1,0 +1,96 @@
+{
+  "skip": false,
+  "style": "newyear",
+  "new_year": true,
+  "lang": "hi",
+  "voice": "male",
+  "series": "NEW YEAR RESET",
+  "story_title": "NYE Explainer: 2027 Wealth Reset & Step-Up SIP (31 Dec 2026)",
+  "story_link": "https://thebizticker.local/nye-reset-2026",
+  "topic": "🎆 2027 WEALTH RESET",
+  "cover_badge": "🎆 2027 BLUEPRINT",
+  "cover_stat": "+10% STEP-UP",
+  "cover_headline": "2027 *WEALTH* RESET RULE",
+  "cover_sub": "Salary badhe to SIP bhi badhao",
+  "source_line": "The Biz Ticker · Illustrative math",
+  "mood": "bullish",
+  "sector": "economy",
+  "share_to_feed": true,
+  "first_comment": "2027 ka #1 money goal kya hai — Emergency Fund 🛡️ ya SIP Step-Up 📈? Comment karo 👇",
+  "caption": "2027 mein salary ke saath wealth kaise badhao? 1 simple rule! 🎆 Har saal apni SIP ko sirf 10% step-up karo — bina lifestyle squeeze kiye.\nExample: ₹5,000/month SIP par har saal 10% badhane se long-term corpus kaafi bada banta hai (illustrative, returns not guaranteed). 2027 ka #1 goal: Emergency Fund 🛡️ ya SIP Step-Up 📈? Comment karo 👇 Follow @thebizticker 📊 | Education only, not financial advice.\n#NewYear2027 #SIP #Compounding #PersonalFinanceIndia #TheBizTicker",
+  "scenes": [
+    {
+      "kicker": "PERSONAL RUPEE RULE",
+      "headline": "2027 *WEALTH* RESET",
+      "tone": "excited",
+      "min_duration": 4.2,
+      "voice": "2027 में सैलरी के साथ वेल्थ बढ़ाने का सबसे आसान एक रूल जान लो!",
+      "caption": [
+        "2027 mein salary ke",
+        "saath wealth badhane ka",
+        "sabse *aasaan rule*!"
+      ],
+      "image_query": "new year fireworks city",
+      "visual": {
+        "type": "photo",
+        "stat": "10% STEP-UP",
+        "note": "Chhota boost, bada asar"
+      }
+    },
+    {
+      "kicker": "WHY FLAT SIP LAGS",
+      "headline": "INFLATION *SE* AAGE NIKLO",
+      "tone": "curious",
+      "min_duration": 4.8,
+      "voice": "हर साल महंगाई बढ़ती है, पर ज्यादातर लोग अपनी SIP वही पुरानी रखते हैं!",
+      "caption": [
+        "Mehangai har saal badhti",
+        "hai, par *SIP* wahi",
+        "purani reh jaati hai!"
+      ],
+      "image_query": "rising graph finance",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "Inflation eats flat savings",
+          "Upgrade SIP with hikes"
+        ]
+      }
+    },
+    {
+      "kicker": "THE SIMPLE MOVE",
+      "headline": "HIKE KE SAATH *STEP-UP*",
+      "tone": "excited",
+      "min_duration": 4.8,
+      "voice": "जब सैलरी इंक्रीमेंट मिले, अपनी SIP सिर्फ 10 प्रतिशत बढ़ा दो! टेंशन जीरो!",
+      "caption": [
+        "Salary increment mile to",
+        "SIP sirf *10% badhao*!",
+        "Zero lifestyle tension!"
+      ],
+      "image_query": "calculator money planning",
+      "visual": {
+        "type": "photo",
+        "stat": "10% YEARLY",
+        "note": "Illustrative compounding habit"
+      }
+    },
+    {
+      "kicker": "YOUR 2027 GOAL",
+      "headline": "EMERGENCY YA *SIP*?",
+      "tone": "friendly",
+      "min_duration": 4.5,
+      "voice": "2027 का पहला गोल क्या है? कमेंट करो और The Biz Ticker को फॉलो करो!",
+      "caption": [
+        "Emergency Fund ya *SIP*?",
+        "Comment karo aur *The",
+        "Biz* *Ticker* follow karo!"
+      ],
+      "image_query": "golden sparkler celebration",
+      "visual": {
+        "type": "outro",
+        "cta": "Comment your 2027 goal · @thebizticker"
+      }
+    }
+  ]
+}
