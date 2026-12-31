@@ -1,0 +1,152 @@
+{
+  "skip": false,
+  "lang": "hi",
+  "voice": "male",
+  "story_title": "Pre-Market 31 December 2026: GIFT Nifty Hints at Negative Opening as Sensex, Nifty Extend Year-End Losses",
+  "story_link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPUWw2bF9OOTRXSGVoNE9Yc0tub01DQXBQcjdyZExwSWFzS1VKX3JpcEEtNDFQYWt1Z2VuUnVUQk5mTDRrSURERDlObUx5R1JZNjl2aUIxSGRtdXZUY0JHcFJtZUJoZDl1a2hsUTdKUXlVeGZyOFhjcnBDeURrYkdVRmozblVYMlFiODhNejh0V1NUY1RWaWhobURXZVlQUm1VcktNUUE1bmZUZkw3MFh0SGt0OTZmTWx2Z2tRY2Z0bzQwYTRzQnllUDltRVc2eUlxcUtTS1E1WlRLUTFLMWl3?oc=5",
+  "topic": "Market Open · 31 Dec 2026",
+  "source_line": "Source: Kotak Neo",
+  "mood": "bearish",
+  "sector": "economy",
+  "share_to_feed": true,
+  "cover_badge": "MARKET OPEN",
+  "cover_stat": "543 PTS",
+  "cover_headline": "2026 Ka *Aakhri* Din?",
+  "cover_sub": "Sensex Nifty year-end losses aur GIFT Nifty ke negative signals!",
+  "first_comment": "Aaj Nifty green band hoga ya red? Green 💚 ya Red 🔴 comment karo 👇",
+  "caption": "Most Indians don't know ki 2026 ka aakhri trading day negative note par khul raha hai! GIFT Nifty ne negative opening ke signals diye hain aur Sensex-Nifty year-end losses extend kar rahe hain. Aaj 31 December 2026 ko market mein kya halchal hai, jaano! Aaj Nifty green band hoga ya red? Green 💚 ya Red 🔴 Apne us dost ko bhejo jo roz market track karta hai! 👇\nFollow @thebizticker 📊 | Not financial advice.\nSource: Kotak Neo #StockMarketIndia #Nifty50 #ShareMarketHindi #TheBizTicker #Sensex #YearEnd2026",
+  "scenes": [
+    {
+      "kicker": "YEAR-END OPEN",
+      "headline": "2026 Ka *Aakhri* Din!",
+      "tone": "urgent",
+      "min_duration": 4.0,
+      "voice": "ज्यादातर भारतीयों को नहीं पता कि 2026 का आखिरी ट्रेडिंग दिनेगेटिव नोट पर खुल रहा है!",
+      "caption": [
+        "Most Indians don't know",
+        "ki 2026 ka aakhri",
+        "din negative hai!"
+      ],
+      "image_query": "indian stock market red ticker",
+      "visual": {
+        "type": "photo",
+        "stat": "543 PTS",
+        "note": "Year-end losses extend",
+        "bullets": [
+          "GIFT Nifty negative cues",
+          "Sensex pressure continues"
+        ]
+      }
+    },
+    {
+      "kicker": "GIFT NIFTY CUES",
+      "headline": "Negative *Opening* Signal",
+      "tone": "serious",
+      "min_duration": 4.0,
+      "voice": "GIFT Nifty ne saaf संकेत diye hain ki aaj morning mein market red open hoga!",
+      "caption": [
+        "GIFT Nifty ne saaf",
+        "संकेत diye ki aaj",
+        "market red open hoga!"
+      ],
+      "image_query": "stock trading terminal red charts",
+      "visual": {
+        "type": "photo",
+        "stat": "25,100",
+        "note": "Nifty under pressure",
+        "bullets": [
+          "Global cues weigh heavy",
+          "FII selling trend persists"
+        ]
+      }
+    },
+    {
+      "kicker": "YEARLY REVIEW",
+      "headline": "First *Annual* Loss?",
+      "tone": "serious",
+      "min_duration": 4.0,
+      "voice": "ग्लोबल झटकों की वजह से इंडियन इक्विटी मार्केट दशक में पहली बार एनुअल लॉस फेस कर रहा है!",
+      "caption": [
+        "Global shocks ki wajah",
+        "se market annual loss",
+        "face kar raha hai!"
+      ],
+      "image_query": "mumbai stock exchange building down",
+      "visual": {
+        "type": "photo",
+        "stat": "2026",
+        "note": "Decade's rare trend",
+        "bullets": [
+          "First annual dip in years",
+          "Bank sell-off impacts indices"
+        ]
+      }
+    },
+    {
+      "kicker": "STOCKS IN FOCUS",
+      "headline": "Yes Bank & *BHEL* Watch",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "आज के सेशन में Yes Bank, BHEL और Adani Group के शेयर्स पर सबकी नजर रहेगी!",
+      "caption": [
+        "Aaj ke session mein",
+        "Yes Bank aur BHEL",
+        "par sabki nazar rahegi!"
+      ],
+      "image_query": "trader looking at multiple screens",
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "icon": "🏦",
+            "text": "Yes Bank in focus"
+          },
+          {
+            "icon": "⚡",
+            "text": "BHEL & Adani active"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "THE BIZ TICKER",
+      "headline": "Market *Outlook* 2027",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "एनालिस्ट्स कहते हैं कि 2027 में Nifty 30,000 क्रॉस कर सकता है!",
+      "caption": [
+        "Analysts kahte hain ki",
+        "2027 mein Nifty 30,000",
+        "touch kar sakta hai!"
+      ],
+      "image_query": "bullish stock market green upward arrow",
+      "visual": {
+        "type": "photo",
+        "stat": "30,000",
+        "note": "2027 Nifty target projection",
+        "bullets": [
+          "Long term outlook positive",
+          "Expect strong recovery"
+        ]
+      }
+    },
+    {
+      "kicker": "ENGAGEMENT",
+      "headline": "Comment & *Follow*",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "2026 में मार्केट ने सबसे बड़ा सबक क्या सिखाया? कमेंट में बताओ और फॉलो करो The Biz Ticker!",
+      "caption": [
+        "2026 mein sabse bada",
+        "sabak kya raha? Comment",
+        "karo aur follow karo",
+        "The Biz Ticker!"
+      ],
+      "image_query": "mobile phone social media follow button",
+      "visual": {
+        "type": "outro",
+        "cta": "Save, Share & Follow @thebizticker"
+      }
+    }
+  ]
+}
