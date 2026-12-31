@@ -1,0 +1,116 @@
+{
+  "skip": false,
+  "style": "newyear",
+  "new_year": true,
+  "lang": "hi",
+  "voice": "male",
+  "series": "PAISA SMART NYE",
+  "story_title": "NYE Special: 5 Money Leaks to Cut Before 2027 (31 Dec 2026)",
+  "story_link": "https://thebizticker.local/nye-leaks-2026",
+  "topic": "🎆 NYE · 5 MONEY LEAKS",
+  "cover_badge": "🎆 YEAR-END SPECIAL",
+  "cover_stat": "5 LEAKS",
+  "cover_headline": "2027 SE PEHLE *BAND* KARO!",
+  "cover_sub": "Silent charges draining your wallet yearly",
+  "source_line": "The Biz Ticker New Year Special",
+  "mood": "bullish",
+  "sector": "economy",
+  "share_to_feed": true,
+  "first_comment": "Aapka sabse bada money leak kaunsa hai — Subscriptions 📱 ya Impulse Orders 🍔? Comment karo 👇",
+  "caption": "2026 khatam hone se pehle yeh 5 money leaks band karo! 🎆 1. Unused OTT & app auto-pay\n2. Regular mutual fund commissions (Direct = 0%)\n3. Credit card minimum due interest trap\n4. Idle cash sitting in low-yield savings\n5. Unplanned late-night food & impulse orders Sabse bada leak kaunsa hai — Subscriptions 📱 ya Impulse Orders 🍔? Comment karo 👇 Follow @thebizticker 📊 | Education only, not financial advice.\n#NewYear2027 #PersonalFinanceIndia #MoneyTips #TheBizTicker #PaisaSmart",
+  "scenes": [
+    {
+      "kicker": "CHEAPER ALTERNATIVE",
+      "headline": "5 *MONEY LEAKS* BAND KARO",
+      "tone": "excited",
+      "min_duration": 4.2,
+      "voice": "2026 खत्म होने से पहले यह 5 शांत मनी लीक तुरंत बंद करो!",
+      "caption": [
+        "2026 khatam hone se",
+        "pehle yeh *5 money*",
+        "leaks band karo!"
+      ],
+      "image_query": "wallet money coins",
+      "visual": {
+        "type": "photo",
+        "stat": "5 LEAKS",
+        "note": "Chhote leaks, bada nuksan"
+      }
+    },
+    {
+      "kicker": "LEAK 1 & 2",
+      "headline": "AUTO-PAY & *COMMISSION*",
+      "tone": "urgent",
+      "min_duration": 5.0,
+      "voice": "पहला, बेकार OTT सब्सक्रिप्शन हटाओ! दूसरा, Regular MF के बजाय Direct प्लान चुनो!",
+      "caption": [
+        "1. Unused *OTT* hatao",
+        "2. Regular nahi, *Direct",
+        "MF* zero commission chuno!"
+      ],
+      "image_query": "credit card smartphone",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "Cancel unused OTT apps",
+          "Direct MF saves commission"
+        ]
+      }
+    },
+    {
+      "kicker": "LEAK 3 & 4",
+      "headline": "CARD TRAP & *IDLE CASH*",
+      "tone": "urgent",
+      "min_duration": 5.0,
+      "voice": "तीसरा, क्रेडिट कार्ड का मिनिमम ड्यू मत भरो! चौथा, एक्स्ट्रा कैश खाली मत छोड़ो!",
+      "caption": [
+        "3. Card *minimum due*",
+        "kabhi mat bharo! 4.",
+        "Idle cash invest karo"
+      ],
+      "image_query": "indian rupee notes",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "Always pay full card bill",
+          "Put idle cash to work"
+        ]
+      }
+    },
+    {
+      "kicker": "LEAK 5",
+      "headline": "IMPULSE *ORDERS* CHECK",
+      "tone": "curious",
+      "min_duration": 4.5,
+      "voice": "पांचवां, देरात वाले छोटे ऑर्डर महीने के अंत में बड़ा बिल बनाते हैं!",
+      "caption": [
+        "5. Late-night *impulse* orders",
+        "mahine ke end mein",
+        "bada bill banate hain!"
+      ],
+      "image_query": "online shopping phone",
+      "visual": {
+        "type": "photo",
+        "stat": "RULE #5",
+        "note": "24-hour pause before buying"
+      }
+    },
+    {
+      "kicker": "YOUR PICK",
+      "headline": "2027 *CLEAN* START",
+      "tone": "friendly",
+      "min_duration": 4.5,
+      "voice": "आपका सबसे बड़ा लीक्या है? कमेंट करो और The Biz Ticker को फॉलो करो!",
+      "caption": [
+        "Aapka sabse bada leak?",
+        "Comment karo aur *The",
+        "Biz* *Ticker* ko follow karo!"
+      ],
+      "image_query": "gold confetti celebration",
+      "visual": {
+        "type": "outro",
+        "cta": "Save & Follow @thebizticker 🎆"
+      }
+    }
+  ]
+}
