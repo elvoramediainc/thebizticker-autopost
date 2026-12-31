@@ -1747,6 +1747,7 @@ def main() -> int:
     spec["lang"] = "hi"
     if is_story:
         spec["voice"] = "female"
+        spec["is_story"] = True
     else:
         spec["voice"] = "male"
     if is_story and not spec.get("new_year"):

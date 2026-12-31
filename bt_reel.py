@@ -897,7 +897,7 @@ def render(spec: dict, upload: bool = True) -> dict:
     scenes = spec.get("scenes") or []
     style = spec.get("style")
     viral = style == "viral"
-    is_story = style == "story"
+    is_story = bool(style == "story" or spec.get("is_story"))
     min_sc, max_sc, max_s = (3, 5, 30) if is_story else (4, 16, 90) if viral else (4, 10, 90)
     if not min_sc <= len(scenes) <= max_sc:
         raise RuntimeError(f"Needs {min_sc}-{max_sc} scenes (got {len(scenes)})")
