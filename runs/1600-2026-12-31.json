@@ -1,0 +1,71 @@
+{
+  "skip": false,
+  "style": "newyear",
+  "new_year": true,
+  "lang": "hi",
+  "voice": "female",
+  "story_title": "NYE IPO Gyan: Biggest IPO Lesson of 2026 (31 Dec 2026)",
+  "story_link": "https://thebizticker.local/nye-ipo-2026",
+  "topic": "📊 2026 IPO RECAP",
+  "cover_badge": "📊 IPO LESSON",
+  "source_line": "SEBI / NSE / BSE",
+  "mood": "neutral",
+  "sector": "ipo",
+  "scenes": [
+    {
+      "kicker": "HIDDEN FACT",
+      "headline": "2026 KA *IPO* LESSON",
+      "tone": "urgent",
+      "min_duration": 4.2,
+      "voice": "ज्यादातर लोग नहीं जानते कि 2026 के IPO ने एक बड़ा सबक सिखाया!",
+      "caption": [
+        "Most Indians missed this",
+        "2026 *IPO* reality check lesson!"
+      ],
+      "image_query": "stock market chart screen",
+      "visual": {
+        "type": "photo",
+        "stat": "GMP ≠ VALUE",
+        "note": "Hype se pehle numbers"
+      }
+    },
+    {
+      "kicker": "RECAP",
+      "headline": "VALUATION *DEKHO*, HYPE NAHI",
+      "tone": "curious",
+      "min_duration": 6.5,
+      "voice": "लिस्टिंग के बाद GMP का जोश ठंडा पड़ता है! असली फर्क हमेशा वैल्यूएशन और बिजनेस प्रॉफिट से पड़ता है!",
+      "caption": [
+        "Listing ke baad *GMP*",
+        "hype thanda padta hai",
+        "— *valuation* hi jeetta hai!"
+      ],
+      "image_query": "financial newspaper desk",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "Check peer P/E ratio",
+          "Prefer Fresh Issue growth"
+        ]
+      }
+    },
+    {
+      "kicker": "THE BIZ TICKER",
+      "headline": "SMART *2027* IPOs",
+      "tone": "friendly",
+      "min_duration": 4.2,
+      "voice": "2027 के हर बड़े IPO अपडेट के लिए The Biz Ticker को फॉलो करो!",
+      "caption": [
+        "2027 ke har IPO",
+        "update ke liye *The",
+        "Biz Ticker* follow karo!"
+      ],
+      "image_query": "mumbai skyline night",
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker 📊"
+      }
+    }
+  ],
+  "is_story": true
+}
