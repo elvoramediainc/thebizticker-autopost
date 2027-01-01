@@ -1,0 +1,96 @@
+{
+  "skip": false,
+  "style": "newyear",
+  "new_year": true,
+  "lang": "hi",
+  "voice": "male",
+  "series": "PAISA SMART 2027",
+  "story_title": "New Year Blueprint: First ₹1 Lakh in 2027 (1 Jan 2027)",
+  "story_link": "https://thebizticker.local/first-lakh-2027",
+  "topic": "💰 FIRST ₹1 LAKH IN 2027",
+  "cover_badge": "💰 2027 GOAL",
+  "cover_stat": "₹1,00,000",
+  "cover_headline": "2027 KA *PEHLA LAKH*!",
+  "cover_sub": "Simple monthly saving math for 12 months",
+  "source_line": "The Biz Ticker · Simple saving math",
+  "mood": "bullish",
+  "sector": "economy",
+  "share_to_feed": true,
+  "first_comment": "2027 mein aapka target ₹1 Lakh hai ya ₹5 Lakh? Comment karo 👇",
+  "caption": "2027 mein pehla ₹1 Lakh kaise banayein? Simple math! 💰 ₹1,00,000 ÷ 12 months = ₹8,334/month (~₹278/day).\nSeparate account + payday auto-transfer = consistency bina willpower ke. 2027 target: ₹1 Lakh ya ₹5 Lakh? Comment karo 👇 Follow @thebizticker 📊 | Education only, not financial advice.\n#FirstLakh #NewYear2027 #SavingGoals #PersonalFinanceIndia #TheBizTicker",
+  "scenes": [
+    {
+      "kicker": "PERSONAL RUPEE BREAKDOWN",
+      "headline": "2027 MEIN *₹1 LAKH*",
+      "tone": "excited",
+      "min_duration": 4.2,
+      "voice": "2027 में अपना पहला 1 लाख रुपये कैसे बनाएं? आसान गणित देखो!",
+      "caption": [
+        "2027 mein apna pehla",
+        "*₹1 Lakh* kaise banayein?",
+        "Simple math dekho!"
+      ],
+      "image_query": "indian rupee bundle",
+      "visual": {
+        "type": "photo",
+        "stat": "₹1,00,000",
+        "note": "12-month simple breakdown"
+      }
+    },
+    {
+      "kicker": "MONTHLY MATH",
+      "headline": "SIRF *₹278* ROZ",
+      "tone": "curious",
+      "min_duration": 4.8,
+      "voice": "1 लाख को 12 से बांटो! मतलब हर महीने 8334 रुपये, यानी रोज़ सिर्फ 278!",
+      "caption": [
+        "₹8,334 every month =",
+        "sirf *₹278* roz bina",
+        "returns jode bhi!"
+      ],
+      "image_query": "piggy bank savings",
+      "visual": {
+        "type": "photo",
+        "stat": "₹278 / DAY",
+        "note": "Principal-only math"
+      }
+    },
+    {
+      "kicker": "AUTO SYSTEM",
+      "headline": "ALAG *ACCOUNT* RAKHO",
+      "tone": "excited",
+      "min_duration": 4.5,
+      "voice": "सैलरी आते ही एक अलग सेविंग अकाउंट में ऑटो-ट्रांसफर लगा दो! काम खत्म!",
+      "caption": [
+        "Salary aate hi alag",
+        "account mein *auto-transfer* laga",
+        "do — sorted!"
+      ],
+      "image_query": "smartphone banking transfer",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "Separate goal account",
+          "Auto-transfer on payday"
+        ]
+      }
+    },
+    {
+      "kicker": "YOUR 2027 TARGET",
+      "headline": "₹1 LAKH YA *₹5 LAKH*?",
+      "tone": "friendly",
+      "min_duration": 4.5,
+      "voice": "आपका 2027 टारगेट क्या है? कमेंट करो और The Biz Ticker को फॉलो करो!",
+      "caption": [
+        "2027 target ₹1 Lakh",
+        "ya ₹5 Lakh? *The",
+        "Biz* *Ticker* follow karo!"
+      ],
+      "image_query": "gold confetti celebration",
+      "visual": {
+        "type": "outro",
+        "cta": "Save & Follow @thebizticker 💰"
+      }
+    }
+  ]
+}
