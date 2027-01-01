@@ -1,0 +1,73 @@
+{
+  "skip": false,
+  "style": "newyear",
+  "new_year": true,
+  "lang": "hi",
+  "voice": "female",
+  "story_title": "New Year Morning: 3 Small Money Habits for 2027 (1 Jan 2027)",
+  "story_link": "https://thebizticker.local/ny-habits-2027",
+  "topic": "🎆 DAY 1 · 2027",
+  "cover_badge": "🎆 2027 HABITS",
+  "source_line": "The Biz Ticker New Year Special",
+  "mood": "bullish",
+  "sector": "economy",
+  "scenes": [
+    {
+      "kicker": "🎆 HAPPY 2027",
+      "headline": "DAY 1 KE *3 HABITS*",
+      "tone": "excited",
+      "min_duration": 4.2,
+      "voice": "हैप्पी न्यू ईयर! आज 1 जनवरी से बस यह 3 छोटी आदतें शुरू करो!",
+      "caption": [
+        "Happy New Year! Aaj",
+        "se bas yeh *3",
+        "chhoti* habits shuru karo!"
+      ],
+      "image_query": "new year morning sunrise",
+      "visual": {
+        "type": "photo",
+        "stat": "DAY 1 / 365",
+        "note": "Chhoti shuruaat, bada fark"
+      }
+    },
+    {
+      "kicker": "2027 CHECKLIST",
+      "headline": "PAY *YOURSELF* FIRST",
+      "tone": "curious",
+      "min_duration": 6.2,
+      "voice": "पहला, सैलरी आते ही सेविंग पहले निकालो! दूसरा, एक खर्च लीक ट्रैक करो! तीसरा, टिप्से दूर रहो!",
+      "caption": [
+        "1. Save *first* on",
+        "payday 2. Track 1",
+        "expense leak 3.",
+        "Ignore hype tips!"
+      ],
+      "image_query": "notebook coffee morning",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "Automate saving first",
+          "Track 1 weekly leak"
+        ]
+      }
+    },
+    {
+      "kicker": "THE BIZ TICKER",
+      "headline": "WIN *2027*!",
+      "tone": "friendly",
+      "min_duration": 4.2,
+      "voice": "रोज़ स्मार्ट रहने के लिए अभी The Biz Ticker को फॉलो करो और शेयर करो!",
+      "caption": [
+        "Roz smart rehne ke",
+        "liye *The Biz Ticker*",
+        "follow aur share karo!"
+      ],
+      "image_query": "gold confetti celebration",
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker 🎆"
+      }
+    }
+  ],
+  "is_story": true
+}
