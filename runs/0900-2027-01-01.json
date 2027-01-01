@@ -1,0 +1,97 @@
+{
+  "skip": false,
+  "style": "newyear",
+  "new_year": true,
+  "lang": "hi",
+  "voice": "male",
+  "series": "NEW YEAR 2027",
+  "story_title": "Happy New Year 2027 from The Biz Ticker (1 Jan 2027)",
+  "story_link": "https://thebizticker.local/happy-new-year-2027",
+  "topic": "🎆 HAPPY NEW YEAR 2027",
+  "cover_badge": "🎆 HAPPY 2027",
+  "cover_stat": "2027 READY",
+  "cover_headline": "NAYA SAAL, *SMART* PAISA!",
+  "cover_sub": "Happy New Year wishes from The Biz Ticker",
+  "source_line": "The Biz Ticker · New Year Special 2027",
+  "mood": "bullish",
+  "sector": "economy",
+  "share_to_feed": true,
+  "first_comment": "2027 ke liye aapka #1 resolution kya hai? Save More 💰 ya Learn Investing 📈? Comment karo 👇🎆",
+  "caption": "Happy New Year 2027 from The Biz Ticker! 🎆✨ Naya saal, naya mindset — 2027 mein hamare 3 promises:\n1. Clear business news, zero noise\n2. Sharp numbers you can actually use\n3. Smarter personal finance habits every week 2027 ka #1 resolution: Save More 💰 ya Learn Investing 📈? Comment karo 👇 Follow @thebizticker 📊 | Education only, not financial advice.\n#HappyNewYear2027 #NewYear2027 #TheBizTicker #StockMarketIndia #PersonalFinanceIndia",
+  "scenes": [
+    {
+      "kicker": "🎆 HAPPY NEW YEAR 2027",
+      "headline": "NAYA SAAL, *SMART* PAISA!",
+      "tone": "excited",
+      "min_duration": 4.2,
+      "voice": "हैप्पी न्यू ईयर 2027! यह नया साल आपके हर रुपये को स्मार्ट बनाए!",
+      "caption": [
+        "Happy New Year *2027*!",
+        "Naya saal aapke har",
+        "rupaye ko smart banaye!"
+      ],
+      "image_query": "new year 2027 fireworks",
+      "visual": {
+        "type": "photo",
+        "stat": "2027",
+        "note": "Naya saal, clear mindset"
+      }
+    },
+    {
+      "kicker": "PROMISE #1",
+      "headline": "NOISE NAHI, *CLEAR* NEWS",
+      "tone": "curious",
+      "min_duration": 4.5,
+      "voice": "2027 में शोर नहीं, सिर्फ काम की बिजनेस न्यूज और सही नंबर मिलेंगे!",
+      "caption": [
+        "2027 mein shor nahi",
+        "sirf kaam ki *news*",
+        "aur asli numbers!"
+      ],
+      "image_query": "mumbai skyline sunrise",
+      "visual": {
+        "type": "photo",
+        "stat": "ZERO NOISE",
+        "bullets": [
+          "Fast Indian business updates",
+          "Verified data first"
+        ]
+      }
+    },
+    {
+      "kicker": "PROMISE #2",
+      "headline": "CALM *COMPOUNDING*",
+      "tone": "excited",
+      "min_duration": 4.5,
+      "voice": "पैनिक और FOMO छोड़कर शांति और डिसिप्लिन से वेल्थ ग्रो करने का साल!",
+      "caption": [
+        "Panic aur *FOMO* chhodo",
+        "discipline se *wealth* grow",
+        "karne ka saal!"
+      ],
+      "image_query": "golden sunrise horizon",
+      "visual": {
+        "type": "photo",
+        "stat": "DISCIPLINE",
+        "note": "Consistency beats hype"
+      }
+    },
+    {
+      "kicker": "THE BIZ TICKER",
+      "headline": "CHEERS TO *2027*!",
+      "tone": "friendly",
+      "min_duration": 4.5,
+      "voice": "2027 का आपका पहला गोल क्या है? कमेंट करो और The Biz Ticker को फॉलो करो!",
+      "caption": [
+        "2027 ka #1 *goal*?",
+        "Comment karo aur *The",
+        "Biz* *Ticker* follow karo! 🎆"
+      ],
+      "image_query": "gold confetti celebration",
+      "visual": {
+        "type": "outro",
+        "cta": "Happy New Year · @thebizticker"
+      }
+    }
+  ]
+}
