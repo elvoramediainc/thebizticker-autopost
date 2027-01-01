@@ -1,0 +1,72 @@
+{
+  "skip": false,
+  "style": "newyear",
+  "new_year": true,
+  "lang": "hi",
+  "voice": "female",
+  "story_title": "2027 IPO Checklist: 2 Numbers to Check First (1 Jan 2027)",
+  "story_link": "https://thebizticker.local/ipo-checklist-2027",
+  "topic": "📊 2027 IPO GUIDE",
+  "cover_badge": "📊 2027 IPOs",
+  "source_line": "SEBI / NSE / BSE",
+  "mood": "neutral",
+  "sector": "ipo",
+  "scenes": [
+    {
+      "kicker": "SPECIFIC LIST",
+      "headline": "2027 IPO *2 CHECKS*",
+      "tone": "urgent",
+      "min_duration": 4.2,
+      "voice": "2027 में किसी भी IPO में अप्लाई करने से पहले यह 2 नंबर देखो!",
+      "caption": [
+        "2027 IPO apply se",
+        "pehle bas yeh *2",
+        "numbers* zaroor dekho!"
+      ],
+      "image_query": "stock exchange building",
+      "visual": {
+        "type": "photo",
+        "stat": "2 NUMBERS",
+        "note": "Zero guesswork checklist"
+      }
+    },
+    {
+      "kicker": "SMART CHECK",
+      "headline": "OFS VS *FRESH* & P/E",
+      "tone": "curious",
+      "min_duration": 6.2,
+      "voice": "पहला, पैसा Fresh Issue से कंपनी में जा रहा है या OFS से बाहर? दूसरा, P/E rivals से सस्ता है?",
+      "caption": [
+        "1. *Fresh Issue* vs",
+        "OFS 2. Peer *P/E*",
+        "valuation fair hai ya mehnga?"
+      ],
+      "image_query": "financial data screen",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "Fresh Issue = growth cash",
+          "Compare peer P/E ratio"
+        ]
+      }
+    },
+    {
+      "kicker": "THE BIZ TICKER",
+      "headline": "SAVE FOR *2027*",
+      "tone": "friendly",
+      "min_duration": 4.2,
+      "voice": "आसान IPO अपडेट्स के लिए The Biz Ticker को फॉलो करो और शेयर करो!",
+      "caption": [
+        "Aasaan IPO updates ke",
+        "liye *The Biz Ticker*",
+        "follow aur share karo!"
+      ],
+      "image_query": "gold confetti celebration",
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker 📊"
+      }
+    }
+  ],
+  "is_story": true
+}
