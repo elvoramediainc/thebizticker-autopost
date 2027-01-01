@@ -1,0 +1,96 @@
+{
+  "skip": false,
+  "style": "newyear",
+  "new_year": true,
+  "lang": "hi",
+  "voice": "male",
+  "series": "NEW YEAR EXPLAINER",
+  "story_title": "New Year Explainer: Why to Avoid FOMO Trading in 2027 (1 Jan 2027)",
+  "story_link": "https://thebizticker.local/avoid-fomo-2027",
+  "topic": "🧠 2027 INVESTOR MINDSET",
+  "cover_badge": "🧠 2027 LESSON",
+  "cover_stat": "NO FOMO",
+  "cover_headline": "FOMO *TRADING* CHHODO!",
+  "cover_sub": "Why calm plans beat viral stock tips",
+  "source_line": "The Biz Ticker · Investor psychology",
+  "mood": "neutral",
+  "sector": "economy",
+  "share_to_feed": true,
+  "first_comment": "Aapko zyada loss kis wajah se hua — FOMO Entry ⚡ ya Late Exit ⏳? Comment karo 👇",
+  "caption": "Wait — 2027 mein FOMO trading kyun chhodni chahiye? 🧠 Jab koi stock viral ho raha hota hai, smart money pehle hi position le chuka hota hai.\nTop par buy karke emotional panic selling karne se capital khatam hota hai. Zyada nuksan kisne diya — FOMO Entry ⚡ ya Late Exit ⏳? Comment karo 👇 Follow @thebizticker 📊 | Education only, not financial advice.\n#FOMO #StockMarketIndia #NewYear2027 #InvestingMindset #TheBizTicker",
+  "scenes": [
+    {
+      "kicker": "PATTERN INTERRUPT",
+      "headline": "2027 MEIN *FOMO* CHHODO",
+      "tone": "urgent",
+      "min_duration": 4.2,
+      "voice": "रुको! 2027 में वायरल स्टॉक टिप्स और FOMO ट्रेडिंग से क्यों बचना चाहिए?",
+      "caption": [
+        "Ruko! 2027 mein viral",
+        "tips aur *FOMO trading*",
+        "se kyun bachna chahiye?"
+      ],
+      "image_query": "stock trader screen red",
+      "visual": {
+        "type": "photo",
+        "stat": "NO FOMO",
+        "note": "Hype peak = highest risk"
+      }
+    },
+    {
+      "kicker": "HOW TRAPS WORK",
+      "headline": "VIRAL HONE *PAR* LATE",
+      "tone": "curious",
+      "min_duration": 4.8,
+      "voice": "जब कोई शेयर हर जगह वायरल हो, अक्सर बड़ा मुनाफा पहले ही बन चुका होता है!",
+      "caption": [
+        "Share viral hone tak",
+        "bada move *pehle hi*",
+        "ho chuka hota hai!"
+      ],
+      "image_query": "candlestick chart laptop",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "Hype draws late buyers",
+          "Small dips trigger panic"
+        ]
+      }
+    },
+    {
+      "kicker": "2027 RULE",
+      "headline": "PLAN *BANAO*, NOISE NAHI",
+      "tone": "excited",
+      "min_duration": 4.5,
+      "voice": "इस साल टिप्स के बजाय अपने बजट और रिस्क लिमिट पर टिके रहो!",
+      "caption": [
+        "Is saal tips nahi",
+        "apne *plan* aur risk",
+        "limit par tike raho!"
+      ],
+      "image_query": "calm desk workspace",
+      "visual": {
+        "type": "photo",
+        "stat": "PLAN > TIPS",
+        "note": "Process protects capital"
+      }
+    },
+    {
+      "kicker": "YOUR EXPERIENCE",
+      "headline": "FOMO YA *LATE EXIT*?",
+      "tone": "friendly",
+      "min_duration": 4.5,
+      "voice": "आपको ज्यादा नुकसान किससे हुआ? कमेंट करो और The Biz Ticker को फॉलो करो!",
+      "caption": [
+        "FOMO entry ya late",
+        "exit? Comment karo aur",
+        "*The Biz* *Ticker* follow karo!"
+      ],
+      "image_query": "gold confetti celebration",
+      "visual": {
+        "type": "outro",
+        "cta": "Share & Follow @thebizticker 🧠"
+      }
+    }
+  ]
+}
