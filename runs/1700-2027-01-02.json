@@ -1,0 +1,152 @@
+{
+  "skip": false,
+  "style": "viral",
+  "lang": "hi",
+  "voice": "male",
+  "series": "PAISA SMART",
+  "day": 18,
+  "concept": "Digital Gold Hidden 3% GST + Spread",
+  "cover_badge": "PAISA SMART · DAY 18",
+  "cover_stat": "6% Loss",
+  "cover_headline": "*3 cheezein* jo digital gold kharidne se pehle jaan lo!",
+  "cover_sub": "App se kharidte hi turant nuksaan kyun hota hai?",
+  "topic": "PAISA SMART · DAY 18",
+  "story_title": "Paisa Smart: Day 18 — Digital Gold Hidden 3% GST + Spread",
+  "story_link": "https://thebizticker.local/paisa-smart/day-18",
+  "source_line": "Sources: GST / Market Data",
+  "mood": "neutral",
+  "caption": "3 cheezein jo digital gold kharidne se pehle jaan lo! 👇 01. 3 percent ka seedha GST lagta hai.\n02. Buying aur selling price mein 2 to 3 percent ka spread hota hai.\n03. Storage charges aur locking period bhi apply hote hain.\n04. Physical gold delivery ke hidden charges alag hain.\n05. Isse behtar low-cost alternatives jaise Gold ETF ya Sovereign Gold Bond hain. Aap digital gold mein invest karte ho ya physical gold mein? Paisa Smart • Day 18/100 | Education only, not financial advice. #PaisaSmart #Day18 #TheBizTicker #FinanceInHindi #DigitalGold #GoldInvestment #PersonalFinance #SmartMoney",
+  "scenes": [
+    {
+      "bg": "yellow",
+      "tone": "urgent",
+      "voice": "3 ऐसी बातें जो डिजिटल गोल्ड खरीदने से पहले आपको पता होनी चाहिए!",
+      "caption": [
+        "3 aisi baatein digital",
+        "gold se pehle jaan lo!"
+      ],
+      "image_query": "digital gold app smartphone",
+      "visual": {
+        "type": "title",
+        "badge": "DAY 18",
+        "big": "3 GOLD TRAPS",
+        "size": 170,
+        "color": "yel",
+        "sub": "App se kharidte hi turant nuksaan kyun?",
+        "card": "yel"
+      }
+    },
+    {
+      "bg": "red",
+      "tone": "urgent",
+      "voice": "सबसे पहला, जैसे ही आप डिजिटल गोल्ड खरीदते हैं, आपको 3 प्रतिशत का जीएसटी देना पड़ता है!",
+      "caption": [
+        "Pehla hidden charge 3",
+        "percent GST turant lagta hai!"
+      ],
+      "image_query": "gold tax gst invoice",
+      "visual": {
+        "type": "number",
+        "n": "3%",
+        "label": "GST ON DIGITAL GOLD",
+        "sub": "Added instantly on purchase"
+      }
+    },
+    {
+      "bg": "dark",
+      "tone": "urgent",
+      "voice": "दूसरा, बाइंग रेट और सेलिंग रेट में 2 से 3 प्रतिशत का स्प्रेड यानी फर्क होता है।",
+      "caption": [
+        "Buying aur selling mein",
+        "2 se 3 percent",
+        "ka hota hai spread!"
+      ],
+      "image_query": "gold price chart drop",
+      "visual": {
+        "type": "hbars",
+        "title": "BUY VS SELL PRICE SPREAD",
+        "rows": [
+          {
+            "label": "Buying Rate",
+            "value": 100,
+            "text": "₹6,000",
+            "color": "grn"
+          },
+          {
+            "label": "Selling Rate",
+            "value": 97,
+            "text": "₹5,820",
+            "color": "red"
+          }
+        ]
+      }
+    },
+    {
+      "bg": "purple",
+      "tone": "neutral",
+      "voice": "तीसरा, ऐप्स आपको डिजिटल गोल्ड स्टोर करने के लिए सालों बाद एक्स्ट्रा चार्ज या लॉकिंग रिस्ट्रिक्शंस भी देते हैं।",
+      "caption": [
+        "Storage fees aur locking",
+        "limits bhi hote hain!"
+      ],
+      "image_query": "smartphone app lock secure",
+      "visual": {
+        "type": "stack",
+        "big": "HIDDEN COSTS",
+        "size": 150,
+        "color": "pur",
+        "items": [
+          "Storage Charges",
+          "Lock-in Period",
+          "Delivery Fees"
+        ]
+      }
+    },
+    {
+      "bg": "green",
+      "tone": "excited",
+      "voice": "इससे बेहतर ऑप्शंस हैं गोल्ड ईटीएफ्स या सॉवरिन गोल्ड बॉन्ड्स, जहां यह सब छिपे खर्चे नहीं होते!",
+      "caption": [
+        "Behtar vikalp Gold ETF",
+        "ya SGB hai behtar!"
+      ],
+      "image_query": "sovereign gold bond etf",
+      "visual": {
+        "type": "check",
+        "sub": "SGB & Gold ETFs save extra cost",
+        "cross": false
+      }
+    },
+    {
+      "bg": "blue",
+      "tone": "neutral",
+      "voice": "The Biz Ticker पर ऐसे ही स्मार्ट फाइनेंशियल सीक्रेट्स रोजानने के लिए जुड़े रहो।",
+      "caption": [
+        "Aap digital gold ya",
+        "SGB mein kya chunte ho?"
+      ],
+      "image_query": "indian investor thinking",
+      "visual": {
+        "type": "follow",
+        "button": "Following",
+        "sub": "Digital Gold ya SGB: Tumhara choice kya hai?"
+      }
+    },
+    {
+      "bg": "orange",
+      "tone": "excited",
+      "voice": "कल हम बात करेंगे कि कम प्रीमियम में 25 लाख का हेल्थ कवर कैसे बनाएं।",
+      "caption": [
+        "Day 19 tomorrow Health",
+        "insurance super top-up!"
+      ],
+      "image_query": "health insurance medical policy",
+      "visual": {
+        "type": "next",
+        "badge": "DAY 19 TOMORROW",
+        "icon": "🔥",
+        "sub": "Kam premium mein 25 lakh ka health cover kaise banayein?"
+      }
+    }
+  ]
+}
