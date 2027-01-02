@@ -1,0 +1,151 @@
+{
+  "skip": false,
+  "lang": "hi",
+  "voice": "male",
+  "story_title": "Stock Market Highlights: Sensex falls 95 points, Nifty ends below 25,300 on 2027's 1st day; Adani Ports, SBI Life drop up to 3%",
+  "story_link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxPVU1lY1BVU3JPY2l2a3BNY1JlUWp6b3VSMDYzV0tGemZpcDlwQ3dvd0hOcDE2YzFGNHRPNUVJVEhuSGh3dXJWdTFwQXY4Zkg5ZTlfajZvelV3dTFzV2NPeVpwQWZkdlFvd3Z2YW5icUQyTVA4UU0xb3ZXT2VQNWl2aHdldm52YW9NaGlRWW1leTZ5Q0J4Nl9GYkxod3ZoWF9vc0pPb3dpbUR5MkpZNXZVNGtucGZLZlB4cjhhQ2pFc1htSGNtaTFrX2JvUm1wRHJHN0lBeDBEOUk5cEpVanZVaW9NOHB0OWt5VkwwSHE2ZGQ0QnE5RnVwSTFCUUdabkZYa3Vyb1FzbWRVZE4yZnfSAZMCQVVfeXFMT2x2a1JlRE5DUkVyMllYTDJjNmtRR2FfZzFJUUp2WEhQX1dFVmF0dU02ZE1mQ3poY1IxYlBDc3BCeXpRbzBiVmUtX3FuNE9pOHRZbHZIX0Q1MVI4TXY4S0doMGEwQkRvZTRjOVRBeGwzQi0wT19VeXlUSERhTzVCU3kzU2lmQjhaV2tFQUktZzdFV3RfRWh0RndIb29lZHlQMXRVVjlCX3o5VjVHek5NSk11RHhQT3NIZnVXTEhmNzF2QjJSbFZueE5mWmtSUy16ZUE5ZmlqaGdEUUxFYVdKRG5XdE9MNWI4ZUdwNkxqQmo3bVJlcTRJYlFFSFVaTkdJVEhMMENRclltNUJvT2syU0lUdlU?oc=5",
+  "topic": "Market Open · 02 Jan 2027",
+  "source_line": "Source: The Economic Times",
+  "mood": "bearish",
+  "sector": "economy",
+  "share_to_feed": true,
+  "caption": "Wait — 2027 ki shuruwat me Nifty 25300 ke neeche kyun band hua? 📉 Naye saal ke pehle din Sensex 95 points gir kar band hua. Adani Ports aur SBI Life me 3 percent tak ki giravat dekhne ko mili. Oil prices me sharp rally aur global cues ne market sentiment ko thoda asar kiya hai. Aaj market me recovery hogi ya aur giravat? Green 💚 ya Red 🔴 Follow @thebizticker 📊 | Not financial advice.\nSource: The Economic Times #StockMarketIndia #Nifty50 #ShareMarketHindi #Sensex #TheBizTicker",
+  "cover_badge": "MARKET OPEN",
+  "cover_stat": "95 PTS",
+  "cover_headline": "Nifty *25300 Neeche* Kyun Band?",
+  "cover_sub": "2027 ke pehle din market me kya raha haal?",
+  "first_comment": "Aaj market recover karega ya aur girega? Green 💚 ya Red 🔴",
+  "scenes": [
+    {
+      "kicker": "MARKET OPEN CUE",
+      "headline": "Wait — 2027 Ki Shuruwat *Bearish*?",
+      "tone": "urgent",
+      "min_duration": 4.0,
+      "voice": "रुको — 2027 का पहला दिन ही मंदी के सुर में क्यों बंद हुआ?",
+      "caption": [
+        "Wait — 2027 ka",
+        "pehla din hi bearish",
+        "note par kyun band hua?"
+      ],
+      "image_query": "stock market ticker india",
+      "visual": {
+        "type": "photo",
+        "stat": "25,300",
+        "note": "Nifty ends below mark on day one",
+        "bullets": [
+          "Bearish start to 2027",
+          "Sensex drops 95 points"
+        ]
+      }
+    },
+    {
+      "kicker": "SENSEX & NIFTY UPDATE",
+      "headline": "Sensex *95 Points* Gir Kar Band!",
+      "tone": "serious",
+      "min_duration": 4.0,
+      "voice": "सेंसेक्स 95 अंक टूटा और निफ्टी 25300 के नीचे बंद हुआ!",
+      "caption": [
+        "Sensex 95 points tuta",
+        "aur Nifty 25300 ke",
+        "neeche close hua!"
+      ],
+      "image_query": "bombay stock exchange bse",
+      "visual": {
+        "type": "photo",
+        "stat": "95 PTS",
+        "note": "Benchmarks finish in red",
+        "bullets": [
+          "Sensex ends lower on Jan 1",
+          "Nifty slips below key level"
+        ]
+      }
+    },
+    {
+      "kicker": "TOP DRAGS",
+      "headline": "Adani Ports Aur SBI Life *3% Down*!",
+      "tone": "serious",
+      "min_duration": 4.0,
+      "voice": "अदानी पोर्ट्स और एसबीआई लाइफ में तीन प्रतिशत तक की गिरावट आई।",
+      "caption": [
+        "Adani Ports aur SBI",
+        "Life me teen percent",
+        "tak ki giravat aayi."
+      ],
+      "image_query": "indian stock exchange screen",
+      "visual": {
+        "type": "list",
+        "items": [
+          {
+            "icon": "📉",
+            "text": "Adani Ports down up to 3%"
+          },
+          {
+            "icon": "🔻",
+            "text": "SBI Life drops significantly"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "GLOBAL & OIL CUES",
+      "headline": "Oil Prices Me *Sharp Rally* Ka Asar!",
+      "tone": "serious",
+      "min_duration": 4.0,
+      "voice": "तेल कीमतों में तेज़ उछाल और वैश्विक संकेतों की वजह से माहौल दबाव में रहा।",
+      "caption": [
+        "Oil prices me sharp",
+        "rally aur global cues",
+        "ki wajah se sentiment",
+        "dabav me raha."
+      ],
+      "image_query": "oil crude prices chart",
+      "visual": {
+        "type": "photo",
+        "stat": "CRUDE UP",
+        "note": "Global oil prices surge",
+        "bullets": [
+          "Oil price rally hits sentiment",
+          "Geopolitical worries impact trading"
+        ]
+      }
+    },
+    {
+      "kicker": "EXPERT OUTLOOK",
+      "headline": "Aaj Market Me *Recovery* Hogi?",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "क्या आज बाज़ार में सुधार देखने को मिलेगा या दबाव बना रहेगा?",
+      "caption": [
+        "Kya aaj market me",
+        "recovery dekhne ko milegi",
+        "ya pressure ban rahega?"
+      ],
+      "image_query": "bull and bear stock statues",
+      "visual": {
+        "type": "counter",
+        "to": 25300,
+        "prefix": "",
+        "suffix": " pts",
+        "label": "Nifty threshold to watch"
+      }
+    },
+    {
+      "kicker": "JOIN THE CONVERSATION",
+      "headline": "Green Ya Red? *Comment Now*!",
+      "tone": "excited",
+      "min_duration": 4.0,
+      "voice": "आज बाज़ार हरा बंद होगा या लाल? अपना जवाब टिप्पणी करो और The Biz Ticker को फॉलो करो!",
+      "caption": [
+        "Aaj market green band",
+        "hoga ya red? Apna",
+        "jawab comment karo",
+        "aur follow karo!"
+      ],
+      "image_query": "smartphone stock trading app",
+      "visual": {
+        "type": "outro",
+        "cta": "Save, Share & Follow @thebizticker"
+      }
+    }
+  ]
+}
