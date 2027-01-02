@@ -1,0 +1,133 @@
+{
+  "skip": false,
+  "style": "versus",
+  "series": "FACE-OFF",
+  "lang": "hi",
+  "voice": "male",
+  "story_title": "Face-Off: Jio vs Airtel (02 Jan 2027)",
+  "story_link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQb0t3eFVaUkswcTZrUjBJdTBReGFhdVVrMUdYR0MtYnVaMEpPMGxWM21USU53OXNfNHJaZGEwV29MeFZuNWdhaUpNWVhjZktQVzM4U29GNkFVa1oxZ0pxSEt4Z1p3UEZsQkFPMTZ2eUUxRWpOX2Q1aUxaRmJQNEtPcVJRRWlGYkRFREVBZExjYWRic19XWTZtZFR3TGhTRDFXNjdwdmxZZGhRWV9kOTBiend2dmpkS0tUZnRnbTZOUzY3dElNTkNNanJWR0Ntci1heEHSAdoBQVVfeXFMUHNiUzZiMXJSSXBVQlljbGZjQkpRdGViOXBoZlRMVXZCMmdRRzVBbU1icnhjTFN2VEhKYUpaaFZBeWFjT3hqcE5GVWphYi0zOTBNdGRQSFVrb0hzdm1CY2NmQkRKd2N4V2RmOXlkSTQ3cUEtVzhFSmxFMjlzeHBUVlBsQ1ZQemZtU09PV1QwbmpnQ1VWdDBSeXdkR0oxN2pOa2RKSHJyZlk5SUFEakNjeHRhMFl6UE1CT3JhV2JzMWt4YURJSURoTUZBUHAtY3IyRnloTjNrc21LS3c",
+  "topic": "⚔️ FACE-OFF · JIO VS AIRTEL",
+  "cover_badge": "⚔️ FACE-OFF",
+  "cover_stat": "JIO VS AIRTEL",
+  "cover_headline": "ASLI *KING* KAUN HAI?",
+  "cover_sub": "3 numbers that decide Jio vs Airtel",
+  "first_comment": "Honest vote — Team Jio 🔥 ya Team Airtel ⚡? Sirf naam comment karo 👇",
+  "source_line": "Sources: NDTV Profit / Economic Times",
+  "mood": "neutral",
+  "sector": "economy",
+  "share_to_feed": true,
+  "caption": "Most Indians don't know ki Jio aur Airtel ka as আসল telecom empire battle kahan khada hai! ⚔️ 1️⃣ Scale & Revenue Share: CLSA data ke mutabiq, dominant duo ka revenue share FY29 tak 86% pahunchne wala hai!\n2️⃣ ARPU & Profit: Airtel ne recent quarters mein 33% profit surge ke sath ARPU growth mein lead banayi hai.\n3️⃣ Market Valuation: Airtel aur Jio mein India ki most valuable company ka spot lene ke liye kadi takkar chalti hai. Team Jio ya Team Airtel? Comment mein sirf apna team naam likho 👇 Apne investor dost ko bhejo!\nFollow @thebizticker 📊 | Education only, not financial advice.\nSource: NDTV Profit / Economic Times #FaceOff #Jio #Airtel #TheBizTicker #TelecomBattle #ShareMarketIndia",
+  "scenes": [
+    {
+      "kicker": "⚔️ FACE-OFF",
+      "headline": "JIO *VS* AIRTEL!",
+      "tone": "excited",
+      "min_duration": 3.8,
+      "voice": "ज्यादातर भारतीयों को नहीं पता कि जियो और एयरटेल की इस टेलीकॉम जंग में असली किंग कौन है!",
+      "caption": [
+        "Most Indians don't know",
+        "ki Jio aur Airtel",
+        "ki is telecom jung",
+        "mein asli king kaun hai!"
+      ],
+      "logo_query": "Jio",
+      "visual": {
+        "type": "photo",
+        "stat": "3 NUMBERS",
+        "note": "Asli winner kaun?"
+      }
+    },
+    {
+      "kicker": "NUMBER 1 · REVENUE",
+      "headline": "86% REVENUE SHARE BY FY29!",
+      "tone": "urgent",
+      "min_duration": 5.0,
+      "voice": "सीएलएसए के मुताबिक, डोमिनेंट डुओ का टेलीकॉम रेवेन्यू शेयर एफवाई29 तक 86 प्रतिशत हो जाएगा।",
+      "caption": [
+        "CLSA ke mutabiq dominant",
+        "duo ka revenue share",
+        "FY29 tak 86% ho jayega."
+      ],
+      "visual": {
+        "type": "versus",
+        "left": {
+          "name": "Jio",
+          "label": "Market Share",
+          "value": "Leader",
+          "color": "yel"
+        },
+        "right": {
+          "name": "Airtel",
+          "label": "Revenue Growth",
+          "value": "Strong",
+          "color": "dark"
+        }
+      }
+    },
+    {
+      "kicker": "NUMBER 2 · PROFIT",
+      "headline": "AIRTEL PROFIT SURGES 33%!",
+      "tone": "excited",
+      "min_duration": 5.0,
+      "voice": "एयरटेल का प्रॉफिट 33 प्रतिशत बढ़कर 9,015 करोड़ पहुंचा, एआरपीयू ग्रोथ में आगे।",
+      "caption": [
+        "Airtel ka profit 33%",
+        "badh kar 9,015 crore",
+        "pahuncha ARPU growth mein aage."
+      ],
+      "logo_query": "Airtel",
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "label": "Airtel ARPU",
+            "value": 90,
+            "prefix": "₹",
+            "suffix": " High"
+          },
+          {
+            "label": "Jio Users",
+            "value": 100,
+            "prefix": "Scale",
+            "suffix": " Max"
+          }
+        ]
+      }
+    },
+    {
+      "kicker": "NUMBER 3 · VALUATION",
+      "headline": "THE MARKET CAP BATTLE!",
+      "tone": "curious",
+      "min_duration": 5.0,
+      "voice": "एयरटेल ने मार्केट कैप में टॉप स्पॉट्स के लिए जबरदस्त टक्कर दी है!",
+      "caption": [
+        "Airtel ne market cap",
+        "mein top spots ke",
+        "liye zabardast takkar di hai!"
+      ],
+      "image_query": "telecom towers india city skyline",
+      "visual": {
+        "type": "photo",
+        "stat": "TOP 2 SPOT",
+        "note": "Fierce market cap rivalry"
+      }
+    },
+    {
+      "kicker": "YOUR VOTE",
+      "headline": "TEAM *JIO* YA *AIRTEL*?",
+      "tone": "excited",
+      "min_duration": 4.5,
+      "voice": "टीम जियो या टीम एयरटेल? कमेंट में सिर्फ अपना टीम नाम लिखो! अपने इन्वेस्टर दोस्त को भेजो!",
+      "caption": [
+        "Team Jio ya Team",
+        "Airtel? Comment mein sirf",
+        "apna team naam likho!",
+        "Apne investor dost ko bhejo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Comment your team · @thebizticker"
+      }
+    }
+  ]
+}
