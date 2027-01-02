@@ -1,0 +1,75 @@
+{
+  "skip": false,
+  "style": "story",
+  "lang": "hi",
+  "voice": "female",
+  "story_title": "IPO Gyan Story: Cut-Off Price & Lot Size (02 Jan 2027)",
+  "story_link": "https://thebizticker.local/ipo-gyan/2027-01-02",
+  "topic": "IPO GYAN · 02 Jan 2027",
+  "source_line": "Source: SEBI / NSE / BSE",
+  "mood": "neutral",
+  "sector": "ipo",
+  "scenes": [
+    {
+      "kicker": "IPO GYAN",
+      "headline": "Wait — Allotment Kyon Nahi Mila?",
+      "tone": "urgent",
+      "min_duration": 5.0,
+      "voice": "रुको — लोअर बैंड पर अप्लाई करके क्यों चूक जाते हैं लोग आईपीओ अलॉटमेंट?",
+      "caption": [
+        "Wait — *lower band*",
+        "par apply karke kyun",
+        "chook jaate hain log IPO?"
+      ],
+      "image_query": "stock market red candle chart",
+      "visual": {
+        "type": "photo",
+        "stat": "Cut-Off Risk",
+        "note": "Lower band application risk"
+      }
+    },
+    {
+      "kicker": "FULL UPDATE",
+      "headline": "Cut-Off Price & Lot Size",
+      "tone": "curious",
+      "min_duration": 10.0,
+      "voice": "जब आप प्राइस बैंड के लोअर एंड पर बिड करते हैं, तो संस्थागत मांग अधिक होने पर आवेदन खारिज हो जाता है! हमेशा कट-ऑफ प्राइस चुनें।",
+      "caption": [
+        "Jab aap price band",
+        "ke lower end par",
+        "bid karte hain, toh",
+        "demand high hone par",
+        "application reject ho jaati",
+        "hai! Hamesha cut-off",
+        "price select karein."
+      ],
+      "image_query": "person using smartphone trading app",
+      "visual": {
+        "type": "photo",
+        "bullets": [
+          "Lower band bids risk rejection",
+          "Always select cut-off price"
+        ]
+      }
+    },
+    {
+      "kicker": "FOLLOW",
+      "headline": "SAVE & *SHARE* KARO",
+      "tone": "friendly",
+      "min_duration": 4.0,
+      "voice": "ऐसे ही तेज बाजार और आईपीओ अपडेट रोज पाने के लिए अभी The Biz Ticker को फॉलो करो और शेयर करो!",
+      "caption": [
+        "Aise hi tez market",
+        "aur IPO updates roz",
+        "paane ke liye abhi",
+        "The Biz Ticker",
+        "ko Follow karo!"
+      ],
+      "visual": {
+        "type": "outro",
+        "cta": "Follow @thebizticker"
+      }
+    }
+  ],
+  "is_story": true
+}
